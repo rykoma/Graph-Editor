@@ -1338,7 +1338,8 @@ namespace Graph_Editor.Pages.SampleQuery
                 "threatAssessmentRequests", "retentionLabels", "authorities", "citations", "departments", "filePlanReferences",
                 "subcategories", "availableAccessPackages", "intelligenceProfileIndicators",
                 "lists", "pages", "webParts", "sets", "terms", "termStores",
-                "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults"
+                "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults",
+                "userConfigurations", "teamsApps", "enabledApps"
             };
             
             foreach (var endpoint in endpoints)
@@ -1383,7 +1384,8 @@ namespace Graph_Editor.Pages.SampleQuery
                 "vulnerabilities", "components",
                 "documentSetVersions", "horizontalSections", "columns",
                 "buckets",
-                "snapshots", "notes", "tasks"
+                "snapshots", "notes", "tasks",
+                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods"
             };
 
             foreach (var endpoint in endpoints)
