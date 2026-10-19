@@ -63679,8 +63679,8 @@
               "Id": "1ce54e35-f0dc-5bdc-986d-add4e4e2c5b4",
               "Type": 1,
               "Name": "Get progress task board format",
-              "Method": "",
-              "Url": "",
+              "Method": "GET",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}/progressTaskBoardFormat",
               "Headers": {},
               "Body": "",
               "Children": [],
@@ -63690,10 +63690,13 @@
               "Id": "f1b4c51a-0c90-5b5e-852b-3327a1f4e902",
               "Type": 1,
               "Name": "Update progress task board format",
-              "Method": "",
-              "Url": "",
-              "Headers": {},
-              "Body": "",
+              "Method": "PATCH",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}/progressTaskBoardFormat",
+              "Headers": {
+                "Prefer": "return=representation",
+                "If-Match": "W/\u0022JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAWCc=\u0022"
+              },
+              "Body": "{\n  \u0022orderHint\u0022: \u0022A6673H Ejkl!\u0022\n}",
               "Children": [],
               "IsBuiltIn": true
             }
@@ -63709,10 +63712,10 @@
               "Id": "dc5c220e-6629-531b-a866-d8f3264e3153",
               "Type": 1,
               "Name": "Create",
-              "Method": "",
-              "Url": "",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks",
               "Headers": {},
-              "Body": "",
+              "Body": "{\n  \u0022planId\u0022: \u0022xqQg5FS2LkCp935s-FIFm2QAFkHM\u0022,\n  \u0022bucketId\u0022: \u0022hsOf2dhOJkqyYYZEtdzDe2QAIUCR\u0022,\n  \u0022title\u0022: \u0022Update client list\u0022,\n  \u0022assignments\u0022: {\n    \u0022fbab97d0-4932-4511-b675-204639209557\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.plannerAssignment\u0022,\n      \u0022orderHint\u0022: \u0022 !\u0022\n    }\n  }\n}",
               "Children": [],
               "IsBuiltIn": true
             },
@@ -63720,8 +63723,8 @@
               "Id": "5b39b1ed-e07a-501a-8396-c78cdcbc6b29",
               "Type": 1,
               "Name": "Get",
-              "Method": "",
-              "Url": "",
+              "Method": "GET",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}",
               "Headers": {},
               "Body": "",
               "Children": [],
@@ -63731,10 +63734,13 @@
               "Id": "82d800a0-6655-583e-9618-ae171f0e7bc2",
               "Type": 1,
               "Name": "Update",
-              "Method": "",
-              "Url": "",
-              "Headers": {},
-              "Body": "",
+              "Method": "PATCH",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}",
+              "Headers": {
+                "Prefer": "return=representation",
+                "If-Match": "W/\u0022JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAWCc=\u0022"
+              },
+              "Body": "{\n  \u0022assignments\u0022: {\n    \u0022fbab97d0-4932-4511-b675-204639209557\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.plannerAssignment\u0022,\n      \u0022orderHint\u0022: \u0022N9917 U2883!\u0022\n    }\n  },\n  \u0022appliedCategories\u0022: {\n    \u0022category3\u0022: true,\n    \u0022category4\u0022: false\n  }\n}",
               "Children": [],
               "IsBuiltIn": true
             },
@@ -63742,9 +63748,11 @@
               "Id": "155798e4-4076-5f22-9db6-7a2551d6b070",
               "Type": 1,
               "Name": "Delete",
-              "Method": "",
-              "Url": "",
-              "Headers": {},
+              "Method": "DELETE",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}",
+              "Headers": {
+                "If-Match": "W/\u0022JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAWCc=\u0022"
+              },
               "Body": "",
               "Children": [],
               "IsBuiltIn": true
@@ -63761,8 +63769,8 @@
               "Id": "cd267294-6c20-5986-9cb3-211d68f86aa4",
               "Type": 1,
               "Name": "Get task details",
-              "Method": "",
-              "Url": "",
+              "Method": "GET",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}/details",
               "Headers": {},
               "Body": "",
               "Children": [],
@@ -63772,10 +63780,13 @@
               "Id": "a2229c6a-3290-5da0-b453-8fcc0032f478",
               "Type": 1,
               "Name": "Update task details",
-              "Method": "",
-              "Url": "",
-              "Headers": {},
-              "Body": "",
+              "Method": "PATCH",
+              "Url": "https://graph.microsoft.com/v1.0/planner/tasks/{id}/details",
+              "Headers": {
+                "Prefer": "return=representation",
+                "If-Match": "W/\u0022JzEtVGFzayAgQEBAQEBAQEBAQEBAQEBAWCc=\u0022"
+              },
+              "Body": "{\n  \u0022previewType\u0022: \u0022noPreview\u0022,\n  \u0022references\u0022: {\n    \u0022http%3A//developer%2Emicrosoft%2Ecom\u0022:{\n      \u0022@odata.type\u0022: \u0022microsoft.graph.plannerExternalReference\u0022,\n      \u0022alias\u0022: \u0022Documentation\u0022,\n      \u0022previewPriority\u0022: \u0022 !\u0022,\n      \u0022type\u0022: \u0022Other\u0022\n    },\n    \u0022https%3A//developer%2Emicrosoft%2Ecom/en-us/graph/graph-explorer\u0022:{\n      \u0022@odata.type\u0022: \u0022microsoft.graph.plannerExternalReference\u0022,\n      \u0022previewPriority\u0022: \u0022  !!\u0022,\n    },\n    \u0022http%3A//www%2Ebing%2Ecom\u0022: null\n  },\n  \u0022checklist\u0022: {\n    \u002295e27074-6c4a-447a-aa24-9d718a0b86fa\u0022:{\n      \u0022@odata.type\u0022: \u0022microsoft.graph.plannerChecklistItem\u0022,\n      \u0022title\u0022: \u0022Update task details\u0022,\n      \u0022isChecked\u0022: true\n    },\n    \u0022d280ed1a-9f6b-4f9c-a962-fb4d00dc50ff\u0022:{\n      \u0022@odata.type\u0022: \u0022microsoft.graph.plannerChecklistItem\u0022,\n      \u0022isChecked\u0022: true,\n    },\n    \u0022a93c93c5-10a6-4167-9551-8bafa09967a7\u0022: null\n  }\n}",
               "Children": [],
               "IsBuiltIn": true
             }

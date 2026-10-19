@@ -1383,7 +1383,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 "vulnerabilities", "components",
                 "documentSetVersions", "horizontalSections", "columns",
                 "buckets",
-                "snapshots", "notes"
+                "snapshots", "notes", "tasks"
             };
 
             foreach (var endpoint in endpoints)
