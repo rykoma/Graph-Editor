@@ -1385,7 +1385,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 "documentSetVersions", "horizontalSections", "columns",
                 "buckets",
                 "snapshots", "notes", "tasks",
-                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods"
+                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps", "teams"
             };
 
             foreach (var endpoint in endpoints)

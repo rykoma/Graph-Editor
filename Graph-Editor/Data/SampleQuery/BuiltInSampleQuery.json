@@ -37835,6 +37835,25 @@
               "Name": "Role management",
               "Children": [
                 {
+                  "Id": "21df485c-3647-580a-a7ca-08edad2ba667",
+                  "Type": 0,
+                  "Name": "Directory role management deleted item container",
+                  "Children": [
+                    {
+                      "Id": "c11a2518-db97-5642-9352-3066e13258b2",
+                      "Type": 1,
+                      "Name": "List roleDefinitions",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/roleManagement/directory/deletedItems/roleDefinitions",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
                   "Id": "dcfe4d00-b0c2-57fd-a749-a62fd8d137a5",
                   "Type": 0,
                   "Name": "Role definition",
@@ -37960,6 +37979,17 @@
                           "IsBuiltIn": true
                         }
                       ],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "5479bf3b-669a-5424-aced-6d9090fcdb4c",
+                      "Type": 1,
+                      "Name": "unifiedRoleDefinition: restore",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/roleManagement/directory/deletedItems/roleDefinitions/{id}/restore",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
                       "IsBuiltIn": true
                     }
                   ],
@@ -42126,6 +42156,183 @@
               "Name": "Privileged Identity Management",
               "Children": [
                 {
+                  "Id": "dc39db87-6c16-5e77-9a2f-ef732b1332d1",
+                  "Type": 0,
+                  "Name": "Custom extensions",
+                  "Children": [
+                    {
+                      "Id": "c7a6d458-666f-521f-af1d-4b78ed110176",
+                      "Type": 0,
+                      "Name": "Role management custom callout extension",
+                      "Children": [
+                        {
+                          "Id": "f03a5451-523a-51c5-8159-9c52c4d3196d",
+                          "Type": 1,
+                          "Name": "List",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "cf975980-6779-5776-bb8d-6ddaaf0ef635",
+                          "Type": 1,
+                          "Name": "Create",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions",
+                          "Headers": {},
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.roleManagementCustomCalloutExtension\u0022,\n  \u0022displayName\u0022: \u0022Role assignment ticket validation\u0022,\n  \u0022description\u0022: \u0022Validates ticket information against the service desk\u0022,\n  \u0022resourceType\u0022: \u0022entraRoles\u0022,\n  \u0022type\u0022: \u0022preApproval\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022],\n  \u0022endpointConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.httpRequestEndpoint\u0022,\n    \u0022targetUrl\u0022: \u0022https://api.contoso.com/webhooks/role-assignments\u0022\n  },\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 10000,\n    \u0022maximumRetries\u0022: 3\n  },\n  \u0022authenticationConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.azureAdTokenAuthentication\u0022,\n    \u0022resourceId\u0022: \u0022api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444\u0022\n  }\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "d1d804fc-e233-5efe-bf9e-9540cc1c7d65",
+                          "Type": 1,
+                          "Name": "Get",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "c38f6f05-dd74-5dfd-8991-5cc374c64601",
+                          "Type": 1,
+                          "Name": "Update",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022description\u0022: \u0022Validates ticket information and cost center\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022, \u0022employeeType\u0022],\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 20000,\n    \u0022maximumRetries\u0022: 5\n  }\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "c6a3ebc1-54e3-50a4-8b53-1c5e29ff48e9",
+                          "Type": 1,
+                          "Name": "Delete",
+                          "Method": "DELETE",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "920e12c0-2db5-5249-9043-e0f630299ae0",
+                      "Type": 0,
+                      "Name": "Complex types",
+                      "Children": [
+                        {
+                          "Id": "aba7b321-74b4-5281-9b24-896af1f4888b",
+                          "Type": 0,
+                          "Name": "Unified role management policy custom extension rule",
+                          "Children": [
+                            {
+                              "Id": "9b0aca31-3a50-50a0-bb5e-3d49d473b084",
+                              "Type": 0,
+                              "Name": "List",
+                              "Children": [
+                                {
+                                  "Id": "7bd1ce9f-deb2-5f82-9c82-ee01d086dae1",
+                                  "Type": 1,
+                                  "Name": "Retrieve rules of a policy in PIM for Microsoft Entra roles",
+                                  "Method": "GET",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules",
+                                  "Headers": {},
+                                  "Body": "",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                },
+                                {
+                                  "Id": "805a3d64-74c3-5f6b-8814-2220e17d18b4",
+                                  "Type": 1,
+                                  "Name": "Retrieve rules of a policy in PIM for Groups",
+                                  "Method": "GET",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules",
+                                  "Headers": {},
+                                  "Body": "",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                }
+                              ],
+                              "IsBuiltIn": true
+                            },
+                            {
+                              "Id": "916a3dad-cfab-5ed1-8832-e91858f345d0",
+                              "Type": 0,
+                              "Name": "Get",
+                              "Children": [
+                                {
+                                  "Id": "76e3f1d6-073c-5dd8-ab50-2a570f6ff9e1",
+                                  "Type": 1,
+                                  "Name": "Retrieve a rule defined for a policy in PIM for Microsoft Entra roles",
+                                  "Method": "GET",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules/{id}",
+                                  "Headers": {},
+                                  "Body": "",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                },
+                                {
+                                  "Id": "b90e3c6e-f127-5bde-b1b9-5d625b43ce9a",
+                                  "Type": 1,
+                                  "Name": "Retrieve a rule defined for a policy in PIM for Groups",
+                                  "Method": "GET",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules/{id}",
+                                  "Headers": {},
+                                  "Body": "",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                }
+                              ],
+                              "IsBuiltIn": true
+                            },
+                            {
+                              "Id": "342ddeaf-77e3-55d4-954a-c614c5de1e92",
+                              "Type": 0,
+                              "Name": "Update",
+                              "Children": [
+                                {
+                                  "Id": "326b129c-ae9f-5d9d-a85a-b728565ae0f0",
+                                  "Type": 1,
+                                  "Name": "Update a rule defined for a policy in PIM for Microsoft Entra roles",
+                                  "Method": "PATCH",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules/{id}",
+                                  "Headers": {},
+                                  "Body": "{\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.unifiedRoleManagementPolicyExpirationRule\u0022,\n    \u0022id\u0022: \u0022Expiration_EndUser_Assignment\u0022,\n    \u0022isExpirationRequired\u0022: true,\n    \u0022maximumDuration\u0022: \u0022PT1H45M\u0022,\n    \u0022target\u0022: {\n        \u0022@odata.type\u0022: \u0022microsoft.graph.unifiedRoleManagementPolicyRuleTarget\u0022,\n        \u0022caller\u0022: \u0022EndUser\u0022,\n        \u0022operations\u0022: [\n            \u0022All\u0022\n        ],\n        \u0022level\u0022: \u0022Assignment\u0022,\n        \u0022inheritableSettings\u0022: [],\n        \u0022enforcedSettings\u0022: []\n    }\n}",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                },
+                                {
+                                  "Id": "b23321d8-f1d6-52fe-8759-10ca69e5d6d1",
+                                  "Type": 1,
+                                  "Name": "Update a rule defined for a policy in PIM for Groups",
+                                  "Method": "PATCH",
+                                  "Url": "https://graph.microsoft.com/v1.0/policies/roleManagementPolicies/{id}/rules/{id}",
+                                  "Headers": {},
+                                  "Body": "{\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.unifiedRoleManagementPolicyExpirationRule\u0022,\n    \u0022id\u0022: \u0022Expiration_EndUser_Assignment\u0022,\n    \u0022isExpirationRequired\u0022: true,\n    \u0022maximumDuration\u0022: \u0022PT1H45M\u0022,\n    \u0022target\u0022: {\n        \u0022caller\u0022: \u0022EndUser\u0022,\n        \u0022operations\u0022: [\n            \u0022All\u0022\n        ],\n        \u0022level\u0022: \u0022Assignment\u0022,\n        \u0022inheritableSettings\u0022: [],\n        \u0022enforcedSettings\u0022: []\n    }\n}",
+                                  "Children": [],
+                                  "IsBuiltIn": true
+                                }
+                              ],
+                              "IsBuiltIn": true
+                            }
+                          ],
+                          "IsBuiltIn": true
+                        }
+                      ],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
                   "Id": "42a699b4-d76a-57ce-80e3-e8fbb7cf8772",
                   "Type": 0,
                   "Name": "PIM for Microsoft Entra roles",
@@ -42225,6 +42432,17 @@
                           "Url": "https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/filterByCurrentUser(on=\u0027principal\u0027)",
                           "Headers": {},
                           "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "ea986a56-1baa-539c-b7f1-c9d7e37a3823",
+                          "Type": 1,
+                          "Name": "unifiedRoleAssignmentScheduleRequest: updateRequest",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/{id}/updateRequest",
+                          "Headers": {},
+                          "Body": "{\n  \u0022evaluationId\u0022: \u0022d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f7a\u0022,\n  \u0022evaluationOutcome\u0022: \u0022approved\u0022,\n  \u0022reason\u0022: \u0022The ticket information is valid.\u0022,\n  \u0022scheduleInfo\u0022: {\n    \u0022startDateTime\u0022: \u00222026-09-16T19:00:00Z\u0022,\n    \u0022expiration\u0022: {\n      \u0022type\u0022: \u0022afterDuration\u0022,\n      \u0022duration\u0022: \u0022PT8H\u0022\n    }\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -42970,6 +43188,17 @@
                           "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{id}/cancel",
                           "Headers": {},
                           "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "361783d0-d685-518b-a784-4101f1d01266",
+                          "Type": 1,
+                          "Name": "privilegedAccessGroupAssignmentScheduleRequest: updateRequest",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{id}/updateRequest",
+                          "Headers": {},
+                          "Body": "{\n  \u0022evaluationId\u0022: \u0022d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f7a\u0022,\n  \u0022evaluationOutcome\u0022: \u0022approved\u0022,\n  \u0022reason\u0022: \u0022The ticket information is valid.\u0022,\n  \u0022scheduleInfo\u0022: {\n    \u0022startDateTime\u0022: \u00222026-09-16T19:00:00Z\u0022,\n    \u0022expiration\u0022: {\n      \u0022type\u0022: \u0022afterDuration\u0022,\n      \u0022duration\u0022: \u0022PT8H\u0022\n    }\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -64467,8 +64696,8 @@
                       "Id": "4a131a1e-2c7c-5fb2-9e28-39f8f96e0fdf",
                       "Type": 1,
                       "Name": "List installed apps",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64478,8 +64707,8 @@
                       "Id": "b7083e9f-ca82-58d7-9f99-f7a7ce477954",
                       "Type": 1,
                       "Name": "Get the names and other details of installed apps",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps?$expand=teamsAppDefinition",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64489,8 +64718,8 @@
                       "Id": "606ceab5-99f5-595b-b76e-0a4a98febf06",
                       "Type": 1,
                       "Name": "Get the app installation resource based on the manifest ID of the associated app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps?$expand=teamsApp,teamsAppDefinition\u0026$filter=teamsApp/externalId eq \u0027cf1ba4c7-f94e-4d80-ba90-5594b641a8ee\u0027",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64500,8 +64729,8 @@
                       "Id": "ffe077a7-8688-553e-b633-6b206cc6e028",
                       "Type": 1,
                       "Name": "Get the set of resource specific permissions consented for the apps installed in the specified team",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps?$select=consentedPermissionSet,id",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64519,8 +64748,8 @@
                       "Id": "2bca5464-fc56-5a9e-8c40-ec58d6fa5412",
                       "Type": 1,
                       "Name": "Get the installed app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64530,8 +64759,8 @@
                       "Id": "5bfa2146-1c02-5d0f-8f05-ce89afaa2cbb",
                       "Type": 1,
                       "Name": "Get the names and other details of the installed app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps/{id}?$expand=teamsAppDefinition",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64541,8 +64770,8 @@
                       "Id": "d77e027e-de8d-5086-9ab5-dfee0f572385",
                       "Type": 1,
                       "Name": "Get the resource specific permissions consented for the app installed in the specified team",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps/{id}?$select=consentedPermissionSet,id",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -64560,10 +64789,10 @@
                       "Id": "78dac7a5-6956-5495-aa6c-b31ab13e2752",
                       "Type": 1,
                       "Name": "Install an app in a team",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n   \u0022teamsApp@odata.bind\u0022:\u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/12345678-9abc-def0-123456789a\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -64571,10 +64800,10 @@
                       "Id": "94f195ab-9bdc-55b2-baeb-d5b512354860",
                       "Type": 1,
                       "Name": "Install an app in a team with consent to the resource-specific permissions required by the app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022teamsApp@odata.bind\u0022 : \u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/7023576d-9e40-47ca-9cf2-daae6838e785\u0022,\n    \u0022consentedPermissionSet\u0022: {\n        \u0022resourceSpecificPermissions\u0022: [\n        {\n          \u0022permissionValue\u0022: \u0022OnlineMeeting.ReadBasic.Chat\u0022,\n          \u0022permissionType\u0022: \u0022delegated\u0022\n        },\n        {\n          \u0022permissionValue\u0022: \u0022ChatMessage.Read.Chat\u0022,\n          \u0022permissionType\u0022: \u0022application\u0022\n        }]\n      }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -64585,10 +64814,10 @@
                   "Id": "5629a0be-d551-549d-86fb-64534356a033",
                   "Type": 1,
                   "Name": "Upgrade app installed in team",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps/{id}/upgrade",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022consentedPermissionSet\u0022: {\n    \u0022resourceSpecificPermissions\u0022: [\n      {\n        \u0022permissionValue\u0022: \u0022Channel.Create.Group\u0022,\n        \u0022permissionType\u0022: \u0022application\u0022\n      },\n      {\n        \u0022permissionValue\u0022: \u0022ChannelMeeting.ReadBasic.Group\u0022,\n        \u0022permissionType\u0022: \u0022delegated\u0022\n      }\n    ]\n  }\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -64596,8 +64825,8 @@
                   "Id": "ac4ceb4b-93aa-5e3f-8f9a-bd19745664aa",
                   "Type": 1,
                   "Name": "Remove app from team",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/installedApps/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
