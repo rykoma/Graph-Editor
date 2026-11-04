@@ -193,6 +193,7 @@ publish/
 PublishScripts/
 
 # NuGet Packages
+/NuGet.Config
 *.nupkg
 # NuGet Symbol Packages
 *.snupkg
