@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Graph Editor (WinApp)",
+      "type": "winapp",
+      "request": "launch",
+      "debuggerType": "coreclr",
+      "preLaunchTask": "build Graph Editor (Debug x64)"
+    }
+  ]
+}

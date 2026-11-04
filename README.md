@@ -51,6 +51,24 @@ The App Library feature for managing multiple Microsoft Entra ID application reg
 
 **What you can do:** Manually enter your application credentials in the Access Token wizard. Consider documenting your application details in a secure location for quick reference.
 
+## Development
+
+### Visual Studio Code
+
+Use Windows x64 with the .NET 10 SDK installed.
+
+1. Open the repository root folder in Visual Studio Code.
+2. Install the recommended **C# Dev Kit** and **WinApp** extensions.
+3. In **Run and Debug**, select **Graph Editor (WinApp)** and press **F5**.
+
+F5 builds the project in Debug x64, launches it with package identity using WinApp, and attaches the C# debugger.
+
+The project currently targets .NET 8, so the .NET 8 runtime is also required until the target is upgraded to .NET 10.
+
+If the Microsoft Store version is installed, it can conflict with the development package because they share the same package identity. Back up any data you need and uninstall the Store version before debugging.
+
+Custom queries are available only in Debug builds for testing sample queries. They are not available in Release builds.
+
 ## Third-party libraries
 
 This application includes the following third-party library:

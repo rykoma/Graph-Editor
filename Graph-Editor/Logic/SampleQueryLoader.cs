@@ -44,6 +44,24 @@ namespace Graph_Editor.Logic
             string defaultRequestAndResponseLoggingFolderPath = Path.Join(documentsPath, "Graph Editor");
             string path = Path.Join(defaultRequestAndResponseLoggingFolderPath, "CustomSampleQuery.json");
 
+            if (!File.Exists(path))
+            {
+                Directory.CreateDirectory(defaultRequestAndResponseLoggingFolderPath);
+
+                var root = new SampleQueryItem()
+                {
+                    Name = "Custom query",
+                    Type = SampleQueryItem.SampleQueryType.Category,
+                    IsBuiltIn = false,
+                    Children = { }
+                };
+
+                using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+                {
+                    JsonSerializer.Serialize(stream, root, SourceGenerationContext.Default.SampleQueryItem);
+                }
+            }
+
             var json = File.ReadAllText(path);
 
             var records = JsonSerializer.Deserialize(json, typeof(SampleQueryItem), SourceGenerationContext.Default) as SampleQueryItem;
