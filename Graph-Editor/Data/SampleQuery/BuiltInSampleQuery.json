@@ -2120,6 +2120,36 @@
               "IsBuiltIn": true
             },
             {
+              "Id": "baad6108-d15e-59de-bce7-225c7f8b2a43",
+              "Type": 0,
+              "Name": "Personal distribution lists",
+              "Children": [
+                {
+                  "Id": "11bec482-e488-5c41-9b0b-3da329fb56ed",
+                  "Type": 1,
+                  "Name": "List distribution lists",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/me/distributionLists",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "44933fdd-3a98-5c7f-9cdc-c279038426a7",
+                  "Type": 1,
+                  "Name": "Create distribution list",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/me/distributionLists",
+                  "Headers": {},
+                  "Body": "{\n  \u0022displayName\u0022: \u0022Project Team\u0022\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
               "Id": "8f2876c7-d65a-5711-8a39-308f15074f54",
               "Type": 0,
               "Name": "Profile photo",
@@ -8966,13 +8996,43 @@
                 },
                 {
                   "Id": "fcd31c20-c336-5d09-a047-6452af058c6e",
-                  "Type": 1,
+                  "Type": 0,
                   "Name": "Get",
-                  "Method": "GET",
-                  "Url": "https://graph.microsoft.com/v1.0/users/microsoft.graph.agentUser/{id}",
-                  "Headers": {},
-                  "Body": "",
-                  "Children": [],
+                  "Children": [
+                    {
+                      "Id": "362c9bde-89d4-5681-96f7-4fb54935907f",
+                      "Type": 1,
+                      "Name": "Get an agent user",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/microsoft.graph.agentUser/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "00f88080-bbea-5f3c-a168-0e48f37b03d1",
+                      "Type": 1,
+                      "Name": "Get manager applications",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/microsoft.graph.agentUser?$select=id,managerApplications",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "73c18d84-a444-593e-bcaf-88033b307d09",
+                      "Type": 1,
+                      "Name": "Get manager applications when none are configured",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/microsoft.graph.agentUser?$select=managerApplications",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
                   "IsBuiltIn": true
                 },
                 {
@@ -9294,6 +9354,25 @@
           "Type": 0,
           "Name": "Microsoft 365 backup and storage",
           "Children": [
+            {
+              "Id": "3fe5bb55-ca2c-5808-a7cc-1172dc7b01da",
+              "Type": 0,
+              "Name": "Backup report",
+              "Children": [
+                {
+                  "Id": "e10cbba3-a57a-5410-b32b-c43330065c2a",
+                  "Type": 1,
+                  "Name": "Get statistics by policy",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/reports/getStatisticsByPolicy(policyId=\u002798a71fd2-00f7-413f-a908-370acfb2983f\u0027)",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
             {
               "Id": "68d8acac-97d4-52ef-9ad7-be632e901055",
               "Type": 0,
@@ -10976,7 +11055,7 @@
                   "Type": 1,
                   "Name": "List",
                   "Method": "GET",
-                  "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/restorePoints?$expand=protectionUnit($filter=id eq \u0027{id}\u0027)\u0026$filter=protectionDateTime lt ${DateTime1DayLater0Utc}",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/restorePoints?$expand=protectionUnit\u0026$filter=protectionDateTime lt ${DateTime1DayLater0Utc} and protectionUnit/id eq \u0027{id}\u0027 and protectionUnit/policyId eq \u0027{id}\u0027",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -10994,7 +11073,7 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/restorePoints/search",
                       "Headers": {},
-                      "Body": "{\n    \u0022protectionUnitIds\u0022: [\u002223014d8c-71fe-4d00-a01a-31850bc5b42a\u0022, \u002243014d8c-71fe-4d00-a01a-31850bc5b42b\u0022, \u002263014d8c-71fe-4d00-a01a-31850bc5b42c\u0022, \u002283014d8c-71fe-4d00-a01a-31850bc5b42d\u0022],\n    \u0022protectionTimePeriod\u0022: {\n        \u0022startDateTime\u0022: \u00222021-01-01T00:00:00Z\u0022,\n        \u0022endDateTime\u0022: \u00222021-01-08T00:00:00Z\u0022\n    },\n    \u0022restorePointPreference\u0022: \u0022latest\u0022,\n    \u0022tags\u0022: \u0022fastRestore\u0022\n}",
+                      "Body": "{\n    \u0022policyId\u0022: \u00229fec8e78-bce4-4aaf-ab1b-5451cc387264\u0022,\n    \u0022protectionUnitIds\u0022: [\u002223014d8c-71fe-4d00-a01a-31850bc5b42a\u0022, \u002243014d8c-71fe-4d00-a01a-31850bc5b42b\u0022, \u002263014d8c-71fe-4d00-a01a-31850bc5b42c\u0022, \u002283014d8c-71fe-4d00-a01a-31850bc5b42d\u0022],\n    \u0022protectionTimePeriod\u0022: {\n        \u0022startDateTime\u0022: \u00222021-01-01T00:00:00Z\u0022,\n        \u0022endDateTime\u0022: \u00222021-01-08T00:00:00Z\u0022\n    },\n    \u0022restorePointPreference\u0022: \u0022latest\u0022,\n    \u0022tags\u0022: \u0022fastRestore\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -11081,7 +11160,7 @@
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions",
                           "Headers": {},
-                          "Body": "{\n  \u0022driveRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022policyId\u0022: \u002299999999-aaaa-bbbb-cccc-dddddddddddd\u0022,\n  \u0022driveRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -11133,7 +11212,7 @@
                           "Method": "PATCH",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}",
                           "Headers": {},
-                          "Body": "{\n  \u0022driveRestoreArtifacts@delta\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 }, //Create a new drive restore artifact and add it under the Restore Session.\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00223b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00224b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022policyId\u0022: \u002299999999-aaaa-bbbb-cccc-dddddddddddd\u0022,\n  \u0022driveRestoreArtifacts@delta\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 }, //Create a new drive restore artifact and add it under the Restore Session.\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00223b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00224b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022new\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -11171,7 +11250,7 @@
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeRestoreSessions",
                           "Headers": {},
-                          "Body": "{\n  \u0022mailboxRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022policyId\u0022: \u002299999999-aaaa-bbbb-cccc-dddddddddddd\u0022,\n  \u0022mailboxRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -11207,7 +11286,7 @@
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeRestoreSessions/{id}",
                       "Headers": {},
-                      "Body": "{\n  \u0022mailboxRestoreArtifacts@delta\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 }, //Create a new mailbox restore artifact and add it under the Restore Session.\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00223b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00224b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
+                      "Body": "{\n  \u0022policyId\u0022: \u002299999999-aaaa-bbbb-cccc-dddddddddddd\u0022,\n  \u0022mailboxRestoreArtifacts@delta\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 }, //Create a new mailbox restore artifact and add it under the Restore Session.\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00223b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00224b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -11231,7 +11310,7 @@
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions",
                           "Headers": {},
-                          "Body": "{\n  \u0022siteRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022policyId\u0022: \u002299999999-aaaa-bbbb-cccc-dddddddddddd\u0022,\n  \u0022siteRestoreArtifacts\u0022: [\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888279\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022restorePoint\u0022: { \u0022id\u0022: \u00221f1fccc3-a642-4f61-bf49-f37b9a888280\u0022 },\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -14313,7 +14392,7 @@
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/places/{id}",
                       "Headers": {},
-                      "Body": "{\n  \u0022@odata.type\u0022: \u0022microsoft.graph.building\u0022,\n  \u0022tags\u0022: [\u0022most popular building\u0022]\n}",
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022microsoft.graph.building\u0022,\n  \u0022customProperties\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.stringDictionary\u0022,\n    \u0022costCenter\u0022: \u0022CC-1042\u0022,\n    \u0022campusCode\u0022: \u0022SEA\u0022\n  },\n  \u0022tags\u0022: [\u0022most popular building\u0022]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -42171,7 +42250,9 @@
                           "Name": "List",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions",
-                          "Headers": {},
+                          "Headers": {
+                            "Prefer": "include-unknown-enum-members"
+                          },
                           "Body": "",
                           "Children": [],
                           "IsBuiltIn": true
@@ -42183,7 +42264,7 @@
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions",
                           "Headers": {},
-                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.roleManagementCustomCalloutExtension\u0022,\n  \u0022displayName\u0022: \u0022Role assignment ticket validation\u0022,\n  \u0022description\u0022: \u0022Validates ticket information against the service desk\u0022,\n  \u0022resourceType\u0022: \u0022entraRoles\u0022,\n  \u0022type\u0022: \u0022preApproval\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022],\n  \u0022endpointConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.httpRequestEndpoint\u0022,\n    \u0022targetUrl\u0022: \u0022https://api.contoso.com/webhooks/role-assignments\u0022\n  },\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 10000,\n    \u0022maximumRetries\u0022: 3\n  },\n  \u0022authenticationConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.azureAdTokenAuthentication\u0022,\n    \u0022resourceId\u0022: \u0022api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444\u0022\n  }\n}",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.roleManagementCustomCalloutExtension\u0022,\n  \u0022displayName\u0022: \u0022Role assignment ticket validation\u0022,\n  \u0022description\u0022: \u0022Validates ticket information against the service desk\u0022,\n  \u0022resourceType\u0022: \u0022entraRoles\u0022,\n  \u0022type\u0022: \u0022preApproval\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022],\n  \u0022isEnabled\u0022: true,\n  \u0022endpointConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.httpRequestEndpoint\u0022,\n    \u0022targetUrl\u0022: \u0022https://api.contoso.com/webhooks/role-assignments\u0022\n  },\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 10000,\n    \u0022maximumRetries\u0022: 3\n  },\n  \u0022authenticationConfiguration\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.azureAdTokenAuthentication\u0022,\n    \u0022resourceId\u0022: \u0022api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444\u0022\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -42193,7 +42274,9 @@
                           "Name": "Get",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions/{id}",
-                          "Headers": {},
+                          "Headers": {
+                            "Prefer": "include-unknown-enum-members"
+                          },
                           "Body": "",
                           "Children": [],
                           "IsBuiltIn": true
@@ -42205,7 +42288,7 @@
                           "Method": "PATCH",
                           "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/customExtensions/{id}",
                           "Headers": {},
-                          "Body": "{\n  \u0022description\u0022: \u0022Validates ticket information and cost center\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022, \u0022employeeType\u0022],\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 20000,\n    \u0022maximumRetries\u0022: 5\n  }\n}",
+                          "Body": "{\n  \u0022description\u0022: \u0022Validates ticket information and cost center\u0022,\n  \u0022customAttributes\u0022: [\u0022department\u0022, \u0022costCenter\u0022, \u0022employeeType\u0022],\n  \u0022isEnabled\u0022: true,\n  \u0022clientConfiguration\u0022: {\n    \u0022timeoutInMilliseconds\u0022: 20000,\n    \u0022maximumRetries\u0022: 5\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -43112,6 +43195,36 @@
                   "Type": 0,
                   "Name": "PIM for Groups",
                   "Children": [
+                    {
+                      "Id": "78081b75-a2dd-5946-9a00-8b57cd12d3df",
+                      "Type": 0,
+                      "Name": "Group resource",
+                      "Children": [
+                        {
+                          "Id": "bbc3eda5-0e97-5338-9093-3b8a68c25768",
+                          "Type": 1,
+                          "Name": "Get",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/resources/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "c61401bb-4d20-55b3-92e1-247c4a02edc0",
+                          "Type": 1,
+                          "Name": "List",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/resources",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
+                      "IsBuiltIn": true
+                    },
                     {
                       "Id": "954a68d1-06e9-5c16-9699-c6cd22de43bc",
                       "Type": 0,
@@ -45747,7 +45860,7 @@
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/voice",
                       "Headers": {},
-                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.voiceAuthenticationMethodConfiguration\u0022,\n  \u0022isOfficePhoneAllowed\u0022: \u0022false\u0022\n}",
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.voiceAuthenticationMethodConfiguration\u0022,\n  \u0022isOfficePhoneAllowed\u0022: \u0022false\u0022,\n  \u0022telecomProviderSettings\u0022: {\n    \u0022url\u0022: \u0022https://provider.contoso.com/voice\u0022,\n    \u0022appId\u0022: \u0022b0e2c4d6-1a3b-4c5d-8e9f-0a1b2c3d4e5f\u0022,\n    \u0022isEvaluationModeEnabled\u0022: false,\n    \u0022migrationPercentage\u0022: 100\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -48188,6 +48301,36 @@
                           "IsBuiltIn": true
                         }
                       ],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "74f46772-3f1e-55d4-bccd-3ef2f688e2d6",
+                  "Type": 0,
+                  "Name": "Federated token validation policy",
+                  "Children": [
+                    {
+                      "Id": "00b9c871-46e8-536e-814f-a8d5968d1bb1",
+                      "Type": 1,
+                      "Name": "Get",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/policies/federatedTokenValidationPolicy",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "8c1ecb11-ccf4-5089-870d-5c81a2642c59",
+                      "Type": 1,
+                      "Name": "Update",
+                      "Method": "PUT",
+                      "Url": "https://graph.microsoft.com/v1.0/policies/federatedTokenValidationPolicy",
+                      "Headers": {},
+                      "Body": "{\n  \u0022validatingDomains\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.enumeratedDomains\u0022,\n    \u0022rootDomains\u0022: \u0022enumerated\u0022,\n    \u0022domainNames\u0022: [\u0022contoso.com\u0022, \u0022fabrikam.com\u0022]\n  }\n}",
+                      "Children": [],
                       "IsBuiltIn": true
                     }
                   ],
@@ -52660,7 +52803,7 @@
               "Type": 1,
               "Name": "Delete",
               "Method": "DELETE",
-              "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders/{id}/$ref",
+              "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders/{id}",
               "Headers": {},
               "Body": "",
               "Children": [],
@@ -54454,6 +54597,91 @@
           "IsBuiltIn": true
         },
         {
+          "Id": "d4f5108f-bc31-5c1b-b292-6221c7827422",
+          "Type": 0,
+          "Name": "Distribution list",
+          "Children": [
+            {
+              "Id": "28bdd9f0-b165-57bc-9be5-d72a4142ecd3",
+              "Type": 1,
+              "Name": "List",
+              "Method": "GET",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists",
+              "Headers": {},
+              "Body": "",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "2bf6e449-0600-57c9-9cc3-978a5b942e85",
+              "Type": 1,
+              "Name": "Create",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists",
+              "Headers": {},
+              "Body": "{\n  \u0022displayName\u0022: \u0022Project Team\u0022\n}",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "1efb33f5-d2cd-5c6a-980c-f3ea42212339",
+              "Type": 1,
+              "Name": "Get",
+              "Method": "GET",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists/{id}",
+              "Headers": {},
+              "Body": "",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "b11b6315-eab9-561c-ad15-36e1e403ebc2",
+              "Type": 1,
+              "Name": "Update",
+              "Method": "PATCH",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists/{id}",
+              "Headers": {},
+              "Body": "{\n  \u0022displayName\u0022: \u0022Updated Project Team\u0022\n}",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "c1e264cb-a78f-59ac-be79-e11db47c3603",
+              "Type": 1,
+              "Name": "Delete",
+              "Method": "DELETE",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists/{id}",
+              "Headers": {},
+              "Body": "",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "64a82267-3daf-58e6-b1e7-16309f5aca1a",
+              "Type": 1,
+              "Name": "Add members",
+              "Method": "",
+              "Url": "",
+              "Headers": {},
+              "Body": "",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "6c11fcb4-51b4-57b2-bef3-f41ce757b508",
+              "Type": 1,
+              "Name": "Delete members",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/me/distributionLists/{id}/deleteMembers",
+              "Headers": {},
+              "Body": "{\n  \u0022members\u0022: [\n    {\n      \u0022key\u0022: \u0022${SampleInternalUser5Address}\u0022,\n      \u0022type\u0022: \u0022mailbox\u0022\n    }\n  ]\n}",
+              "Children": [],
+              "IsBuiltIn": true
+            }
+          ],
+          "IsBuiltIn": true
+        },
+        {
           "Id": "66e7bbd0-fb1f-51d7-9816-8fa4891075f3",
           "Type": 0,
           "Name": "Outlook category",
@@ -56183,6 +56411,25 @@
       "Name": "Partner billing reports",
       "Children": [
         {
+          "Id": "5d350998-5b7e-58ec-a473-ebf6cda28f59",
+          "Type": 0,
+          "Name": "Billed aggregated usage",
+          "Children": [
+            {
+              "Id": "7bfee3fc-e044-5d4d-b99a-39e15eb7f917",
+              "Type": 1,
+              "Name": "Export",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/reports/partners/billing/aggregatedUsage/billed/export",
+              "Headers": {},
+              "Body": "{\n  \u0022invoiceId\u0022: \u0022G000000\u0022\n}",
+              "Children": [],
+              "IsBuiltIn": true
+            }
+          ],
+          "IsBuiltIn": true
+        },
+        {
           "Id": "2659b61c-f923-534a-a02e-471cc7654aa8",
           "Type": 0,
           "Name": "Billed reconciliation",
@@ -57429,6 +57676,77 @@
                   "Name": "List",
                   "Method": "GET",
                   "Url": "https://graph.microsoft.com/v1.0/security/auditLog/queries",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            }
+          ],
+          "IsBuiltIn": true
+        },
+        {
+          "Id": "36d33bda-c547-5e1e-8bf0-6c77224c8820",
+          "Type": 0,
+          "Name": "Custom detection rules",
+          "Children": [
+            {
+              "Id": "168aeecd-1b09-5528-9fc8-802dfb2217c5",
+              "Type": 0,
+              "Name": "Detection rule",
+              "Children": [
+                {
+                  "Id": "ac00dd8c-af8f-5eeb-bb44-7b1580174cfd",
+                  "Type": 1,
+                  "Name": "List",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/security/rules/detectionRules",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "d39754e7-8670-59a4-9fe0-f96a1a472cea",
+                  "Type": 1,
+                  "Name": "Create",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/security/rules/detectionRules",
+                  "Headers": {},
+                  "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.security.detectionRule\u0022,\n  \u0022id\u0022: \u0022office-encoded-powershell\u0022,\n  \u0022displayName\u0022: \u0022Suspicious encoded PowerShell from Office\u0022,\n  \u0022description\u0022: \u0022Detects encoded PowerShell processes launched by Office applications, a common phishing payload pattern.\u0022,\n  \u0022status\u0022: \u0022enabled\u0022,\n  \u0022queryCondition\u0022: {\n    \u0022queryText\u0022: \u0022DeviceProcessEvents | where InitiatingProcessFileName in~ (\u0027winword.exe\u0027,\u0027excel.exe\u0027,\u0027outlook.exe\u0027) | where FileName == \u0027powershell.exe\u0027 | where ProcessCommandLine has \u0027-enc\u0027\u0022\n  },\n  \u0022schedule\u0022: {\n    \u0022frequency\u0022: \u0022PT1H\u0022\n  },\n  \u0022detectionAction\u0022: {\n    \u0022alertTemplate\u0022: {\n      \u0022title\u0022: \u0022Suspicious encoded PowerShell from Office\u0022,\n      \u0022description\u0022: \u0022An Office app launched an encoded PowerShell command, which may indicate phishing-driven code execution.\u0022,\n      \u0022severity\u0022: \u0022high\u0022,\n      \u0022recommendedActions\u0022: \u0022Investigate the parent Office document, isolate the device, and review the user\u0027s recent email activity.\u0022,\n      \u0022entityMappings\u0022: {\n        \u0022accounts\u0022: [\n          {\n            \u0022nameColumn\u0022: \u0022AccountName\u0022,\n            \u0022ntDomainColumn\u0022: \u0022AccountDomain\u0022,\n            \u0022sidColumn\u0022: \u0022AccountSid\u0022\n          }\n        ],\n        \u0022hosts\u0022: [\n          {\n            \u0022deviceIdColumn\u0022: \u0022DeviceId\u0022,\n            \u0022nameColumn\u0022: \u0022DeviceName\u0022\n          }\n        ],\n        \u0022files\u0022: [\n          {\n            \u0022nameColumn\u0022: \u0022FileName\u0022,\n            \u0022sha1Column\u0022: \u0022SHA1\u0022,\n            \u0022sha256Column\u0022: \u0022SHA256\u0022\n          }\n        ]\n      },\n      \u0022tactics\u0022: [\n        {\n          \u0022tactic\u0022: \u0022Execution\u0022,\n          \u0022techniques\u0022: [\n            {\n              \u0022technique\u0022: \u0022T1059.001\u0022\n            }\n          ]\n        }\n      ]\n    }\n  }\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "e5e8e2b2-31b0-51b8-a2c7-c46f0c3cb53d",
+                  "Type": 1,
+                  "Name": "Get",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/security/rules/detectionRules/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "065ac07e-1a78-5ec5-95dd-6cf98d73b098",
+                  "Type": 1,
+                  "Name": "Update",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/security/rules/detectionRules/{id}",
+                  "Headers": {},
+                  "Body": "{\n  \u0022status\u0022: \u0022disabled\u0022,\n  \u0022queryCondition\u0022: {\n    \u0022queryText\u0022: \u0022DeviceProcessEvents | where InitiatingProcessFileName in~ (\u0027winword.exe\u0027,\u0027excel.exe\u0027,\u0027outlook.exe\u0027) | where FileName == \u0027powershell.exe\u0027 | where ProcessCommandLine has \u0027-enc\u0027\u0022\n  }\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "2b19a875-a51e-5d58-8c13-c378cec8ab59",
+                  "Type": 1,
+                  "Name": "Delete",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/security/rules/detectionRules/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75162,6 +75480,192 @@
           "IsBuiltIn": true
         },
         {
+          "Id": "7a85e50e-970b-5437-8d8a-c4a6a97040d9",
+          "Type": 0,
+          "Name": "Cross-tenant migration",
+          "Children": [
+            {
+              "Id": "505f8926-a0de-5b47-aa49-ec06f11274c5",
+              "Type": 0,
+              "Name": "Cross-tenant migration job",
+              "Children": [
+                {
+                  "Id": "13facf62-b871-5769-80cb-07efa91132c7",
+                  "Type": 1,
+                  "Name": "List",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "853bb186-0832-5a2d-9f82-9b288b02e0d4",
+                  "Type": 1,
+                  "Name": "Create",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs",
+                  "Headers": {},
+                  "Body": "{\n  \u0022displayName\u0022: \u0022xtmigration_user_req_1\u0022,\n  \u0022completeAfterDateTime\u0022: \u00222024-12-09T22:48:03.092Z\u0022,\n  \u0022sourceTenantId\u0022: \u002212345678-1234-1234-1234-123456789012\u0022,\n  \u0022exchangeSettings\u0022: {\n    \u0022targetDeliveryDomain\u0022: \u0022xtmigration.onmicrosoft.com\u0022,\n    \u0022sourceEndpoint\u0022: \u0022sampleEndpointText\u0022\n  },\n  \u0022resources\u0022: [\n    \u00224dd550d9-9ea2-4e71-a16b-60b1d1c4f506\u0022,\n    \u002263f15b55-f61a-49cb-a599-2e3d233afb2c\u0022,\n    \u002241d94bac-3a53-47d6-a89e-583830104e15\u0022\n  ],\n  \u0022resourceType\u0022: \u0022Users\u0022,\n  \u0022workloads\u0022: [\n    \u0022Teams\u0022,\n    \u0022Exchange\u0022,\n    \u0022ODSP\u0022\n  ]\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "293342db-515a-59ee-83e7-65fdd364e39c",
+                  "Type": 1,
+                  "Name": "Get",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "4aa9262b-00f5-55f2-9143-316937e635d9",
+                  "Type": 1,
+                  "Name": "Update",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}",
+                  "Headers": {},
+                  "Body": "{\n  \u0022completeAfterDateTime\u0022: \u00222025-05-22T17:14:52Z\u0022\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "7c042e69-e2fc-5d2e-8e65-2f2c4c22901c",
+                  "Type": 1,
+                  "Name": "Delete",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "6fdfe1d9-b510-5cb7-ab2a-7990468b00a6",
+                  "Type": 1,
+                  "Name": "List users",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/users",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "50dd37fe-dac6-50dd-b6e4-28af1a1e60c3",
+                  "Type": 1,
+                  "Name": "Cancel",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/cancel",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "c987b3e7-d3d8-5698-ae42-6955f8887ddd",
+                  "Type": 1,
+                  "Name": "Migrate",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/migrate",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "2317618c-2bd9-5d71-aad9-4e4bd4669dd1",
+                  "Type": 1,
+                  "Name": "Validate",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/validate",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "8c474fdd-60c4-5a6a-9991-e140569899be",
+              "Type": 0,
+              "Name": "Cross-tenant migration task",
+              "Children": [
+                {
+                  "Id": "4bdeaf8e-c418-5e42-9934-ccf027ed4c48",
+                  "Type": 1,
+                  "Name": "List",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/users",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "0f066862-a546-574b-84cd-79888ca8c1a7",
+                  "Type": 1,
+                  "Name": "Get",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/users/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "25276786-0b8f-5a5e-8efb-a3e78d98b5ba",
+                  "Type": 1,
+                  "Name": "Cancel",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs/{id}/users/{id}/cancel",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "342ac455-d7ae-5f39-b89d-a1485fbc16f3",
+              "Type": 0,
+              "Name": "Migrations root",
+              "Children": [
+                {
+                  "Id": "f4802acc-8084-5889-bc5e-6982dce9d089",
+                  "Type": 1,
+                  "Name": "List crossTenantMigrationJobs",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "e18d92ad-000b-5c14-b757-41ce8ac99c62",
+                  "Type": 1,
+                  "Name": "Create crossTenantMigrationJob",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/solutions/migrations/crossTenantMigrationJobs",
+                  "Headers": {},
+                  "Body": "{\n  \u0022displayName\u0022: \u0022xtmigration_user_req_1\u0022,\n  \u0022completeAfterDateTime\u0022: \u00222024-12-09T22:48:03.092Z\u0022,\n  \u0022sourceTenantId\u0022: \u002212345678-1234-1234-1234-123456789012\u0022,\n  \u0022exchangeSettings\u0022: {\n    \u0022targetDeliveryDomain\u0022: \u0022xtmigration.onmicrosoft.com\u0022,\n    \u0022sourceEndpoint\u0022: \u0022sampleEndpointText\u0022\n  },\n  \u0022resources\u0022: [\n    \u00224dd550d9-9ea2-4e71-a16b-60b1d1c4f506\u0022,\n    \u002263f15b55-f61a-49cb-a599-2e3d233afb2c\u0022,\n    \u002241d94bac-3a53-47d6-a89e-583830104e15\u0022\n  ],\n  \u0022resourceType\u0022: \u0022Users\u0022,\n  \u0022workloads\u0022: [\n    \u0022Teams\u0022,\n    \u0022Exchange\u0022,\n    \u0022ODSP\u0022\n  ]\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            }
+          ],
+          "IsBuiltIn": true
+        },
+        {
           "Id": "4ce5ed12-6f90-59ef-8478-253bfa8a8f5d",
           "Type": 0,
           "Name": "Multitenant organization",
@@ -75418,8 +75922,8 @@
                   "Id": "343a141d-f245-5583-8973-8019e1c6c116",
                   "Type": 1,
                   "Name": "List",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceInvitations",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75429,10 +75933,10 @@
                   "Id": "103bc348-1a4e-5e04-9322-c43ab883d355",
                   "Type": 1,
                   "Name": "Create",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceInvitations",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022governingTenantId\u0022: \u0022aaaabbbb-0000-cccc-1111-dddd2222eeee\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -75440,8 +75944,8 @@
                   "Id": "92eb2470-dde3-53be-b8eb-0a409de267c7",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceInvitations/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75451,8 +75955,8 @@
                   "Id": "1a96b753-e316-571b-a84d-ec9e9202038b",
                   "Type": 1,
                   "Name": "Delete",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceInvitations/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75470,8 +75974,8 @@
                   "Id": "a4a207f8-16f9-5897-bc2d-465f17cf9538",
                   "Type": 1,
                   "Name": "List",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRelationships",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75481,8 +75985,8 @@
                   "Id": "cf0217f9-48c7-52be-8102-4ca7ccc65176",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRelationships/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75492,10 +75996,10 @@
                   "Id": "28b3744e-3003-54a2-8d9e-6398434ac68b",
                   "Type": 1,
                   "Name": "Update",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRelationships/{id}",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022status\u0022: \u0022terminated\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 }
@@ -75511,8 +76015,8 @@
                   "Id": "08a038b5-3881-598c-8554-59af67cd7cf8",
                   "Type": 1,
                   "Name": "List",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRequests",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75522,10 +76026,10 @@
                   "Id": "f330d7b4-3462-5561-87f9-a09ce37946f7",
                   "Type": 1,
                   "Name": "Create",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRequests",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022governedTenantId\u0022: \u0022bbbbcccc-1111-dddd-2222-eeee3333ffff\u0022,\n  \u0022tenantGovernancePolicyTemplate@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/d3d3d3d3-eeee-ffff-aaaa-b4b4b4b4b4b4\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -75533,8 +76037,8 @@
                   "Id": "7bba1d64-aee6-56ee-b1d3-fe55930aeeaf",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRequests/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75544,10 +76048,10 @@
                   "Id": "43a93450-a7e4-5fc6-9b84-8eb4a21ac7e7",
                   "Type": 1,
                   "Name": "Update",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRequests/{id}",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022status\u0022: \u0022accepted\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 }
@@ -75563,8 +76067,8 @@
                   "Id": "25c4180e-14e9-5269-befa-93f85a6a84a4",
                   "Type": 1,
                   "Name": "List",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/relatedTenants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75574,8 +76078,8 @@
                   "Id": "404b90e8-a79b-5d6f-b0f5-6cf148bdc7bb",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/relatedTenants/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75585,8 +76089,19 @@
                   "Id": "3671335c-c879-5fca-abcb-ab8a46e55bda",
                   "Type": 1,
                   "Name": "Refresh",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/relatedTenants/refresh",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "6e37c918-97e0-50ea-9741-96119eaf1dc0",
+                  "Type": 1,
+                  "Name": "Refresh status",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/relatedTenants/refreshStatus",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75604,8 +76119,8 @@
                   "Id": "3c1d108b-a1d7-57b7-a307-9c4847aabc36",
                   "Type": 1,
                   "Name": "List",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75615,10 +76130,10 @@
                   "Id": "aae42562-6ce2-5036-a7da-38c864fab4ab",
                   "Type": 1,
                   "Name": "Create",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022displayName\u0022: \u0022Monitor Entra resource configurations\u0022,\n  \u0022description\u0022: \u0022Grants Global reader and provisions a custom multi-tenant application to monitor conditional access policies\u0022,\n  \u0022multiTenantApplicationsToProvision\u0022: [\n      {\n          \u0022appId\u0022: \u002266667777-aaaa-8888-bbbb-9999cccc0000\u0022,\n          \u0022objectId\u0022: \u0022cccccccc-2222-3333-4444-dddddddddddd\u0022,\n          \u0022displayName\u0022: \u0022Mega Monitor\u0022,\n          \u0022requiredResourceAccesses\u0022: [\n              {\n                \u0022resourceAppId\u0022: \u002200000003-0000-0000-c000-000000000000\u0022,\n                \u0022permissions\u0022: [\n                {\n                  \u0022id\u0022: \u0022633e0fce-8c58-4cfb-9495-12bbd5a24f7c\u0022,\n                  \u0022name\u0022: \u0022Policy.Read.ConditionalAccess\u0022,\n                  \u0022type\u0022: \u0022scope\u0022\n                },\n                {\n                  \u0022id\u0022: \u0022e1fe6dd8-ba31-4d61-89e7-88639da4683d\u0022,\n                  \u0022name\u0022: \u0022User.Read\u0022,\n                  \u0022type\u0022: \u0022scope\u0022\n                }\n                ]\n              }\n          ]\n      }\n    ],\n    \u0022delegatedAdministrationRoleAssignments\u0022: [\n      {\n          \u0022roleTemplates\u0022: [\n              {\n                  \u0022id\u0022: \u0022f2ef992c-3afb-46b9-b7cf-a126ee74c451\u0022,\n                  \u0022name\u0022: \u0022Global Reader\u0022\n              }\n          ],\n          \u0022group\u0022: {\n              \u0022id\u0022: \u0022ffffffff-5555-6666-7777-aaaaaaaaaaaa\u0022\n          }\n      }\n    ]\n  }",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -75631,8 +76146,8 @@
                       "Id": "0e537b61-8d72-5d78-a0a6-2122d3ba4f1a",
                       "Type": 1,
                       "Name": "Get a specific governance policy template",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -75642,8 +76157,8 @@
                       "Id": "068a0fa5-34e2-5901-8ae6-aae7e03f6718",
                       "Type": 1,
                       "Name": "Get the default governance policy template",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/default",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -75661,10 +76176,10 @@
                       "Id": "bff44be2-109a-558a-9727-d7e6f99a2cb7",
                       "Type": 1,
                       "Name": "Update a custom governance policy template",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/{id}",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022multiTenantApplicationsToProvision\u0022: [\n    {\n        \u0022appId\u0022: \u002266667777-aaaa-8888-bbbb-9999cccc0000\u0022,\n        \u0022objectId\u0022: \u0022cccccccc-2222-3333-4444-dddddddddddd\u0022,\n        \u0022displayName\u0022: \u0022Mega Monitor\u0022,\n        \u0022requiredResourceAccesses\u0022: [\n            {\n              \u0022resourceAppId\u0022: \u002200000003-0000-0000-c000-000000000000\u0022,\n              \u0022permissions\u0022: [\n              {\n                \u0022id\u0022: \u0022633e0fce-8c58-4cfb-9495-12bbd5a24f7c\u0022,\n                \u0022name\u0022: \u0022Policy.Read.ConditionalAccess\u0022,\n                \u0022type\u0022: \u0022scope\u0022\n              },\n              {\n                \u0022id\u0022: \u0022e1fe6dd8-ba31-4d61-89e7-88639da4683d\u0022,\n                \u0022name\u0022: \u0022User.Read\u0022,\n                \u0022type\u0022: \u0022scope\u0022\n              }\n              ]\n            }\n        ]\n    }\n  ],\n  \u0022delegatedAdministrationRoleAssignments\u0022: [\n    {\n        \u0022roleTemplates\u0022: [\n            {\n                \u0022id\u0022: \u0022f2ef992c-3afb-46b9-b7cf-a126ee74c451\u0022,\n                \u0022name\u0022: \u0022Global Reader\u0022\n            }\n        ],\n        \u0022group\u0022: {\n            \u0022id\u0022: \u0022ffffffff-5555-6666-7777-aaaaaaaaaaaa\u0022\n        }\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -75672,8 +76187,8 @@
                       "Id": "e2d299de-78b0-5146-9ce7-73c432657cb2",
                       "Type": 1,
                       "Name": "Update the default governance policy template",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "DELETE",
+                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -75705,8 +76220,8 @@
                   "Id": "cf2c1942-7c25-59f2-8157-a326dab49b0e",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/settings",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75716,10 +76231,10 @@
                   "Id": "dc0536ac-16a7-5bd9-ae09-69b28d008080",
                   "Type": 1,
                   "Name": "Update",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/settings",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022canReceiveInvitations\u0022: true\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -75727,8 +76242,8 @@
                   "Id": "e7898cd2-57c8-5f43-a4e0-39de3e026569",
                   "Type": 1,
                   "Name": "Enable related tenants",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/settings/enableRelatedTenants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -75866,6 +76381,96 @@
               "Body": "",
               "Children": [],
               "IsBuiltIn": true
+            },
+            {
+              "Id": "4ef86329-efdd-53ff-a915-b28749bab16a",
+              "Type": 0,
+              "Name": "Extended properties",
+              "Children": [
+                {
+                  "Id": "2120c8b0-ffde-5cf0-95bf-abe280366d71",
+                  "Type": 0,
+                  "Name": "Create single-value property",
+                  "Children": [
+                    {
+                      "Id": "3216bab2-8a5e-5c88-82fa-0b5cdc9983ba",
+                      "Type": 1,
+                      "Name": "Create a new event and a single-value extended property",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "79e18831-c04c-5fab-9383-e52bc6b38e1b",
+                      "Type": 1,
+                      "Name": "Create a single-value extended property for a message",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "5edf8127-3ae2-5e7b-8fe4-0667698c47fb",
+                  "Type": 0,
+                  "Name": "Get single-value property",
+                  "Children": [
+                    {
+                      "Id": "ccb53a38-864b-59a7-9610-375547e27165",
+                      "Type": 1,
+                      "Name": "Request 1",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "ff991504-64e9-5748-976c-73de00f3795d",
+                      "Type": 1,
+                      "Name": "Request 2",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "f5404c29-de6d-5d7b-a1c5-1e655574fdd9",
+                      "Type": 1,
+                      "Name": "Request 3",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "ca6c119d-f193-54d0-a80b-65c8d55fb6b5",
+                      "Type": 1,
+                      "Name": "Request 4",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
             }
           ],
           "IsBuiltIn": true
@@ -75972,6 +76577,96 @@
               "Headers": {},
               "Body": "",
               "Children": [],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "81223a22-5015-50a7-ae52-2b71ad5cd7d3",
+              "Type": 0,
+              "Name": "Extended properties",
+              "Children": [
+                {
+                  "Id": "123f3716-eb0b-5e0a-affc-2a658987edfa",
+                  "Type": 0,
+                  "Name": "Create single-value property",
+                  "Children": [
+                    {
+                      "Id": "fe663c2a-769f-5090-9111-43148a44dd97",
+                      "Type": 1,
+                      "Name": "Create a new event and a single-value extended property",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "d43f3f53-2e2f-54c4-92fa-cc845a0f830c",
+                      "Type": 1,
+                      "Name": "Create a single-value extended property for a message",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "3767f5af-fb45-50e6-9bed-967ef55163dd",
+                  "Type": 0,
+                  "Name": "Get single-value property",
+                  "Children": [
+                    {
+                      "Id": "8d54b9e7-698d-5af6-b569-3cc3614eed60",
+                      "Type": 1,
+                      "Name": "Request 1",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "a3640385-30fb-599e-9bff-149e27dfb56e",
+                      "Type": 1,
+                      "Name": "Request 2",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "20dd03e7-dca2-54a5-b5bf-29cef2975fd2",
+                      "Type": 1,
+                      "Name": "Request 3",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "ceaaca35-411d-5517-91c3-3b4c6f04e0e9",
+                      "Type": 1,
+                      "Name": "Request 4",
+                      "Method": "",
+                      "Url": "",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                }
+              ],
               "IsBuiltIn": true
             }
           ],

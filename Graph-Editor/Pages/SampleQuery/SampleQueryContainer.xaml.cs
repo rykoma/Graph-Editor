@@ -1261,6 +1261,8 @@ namespace Graph_Editor.Pages.SampleQuery
             output = output.Replace("/uploadSessions/{customDataProvidedResourceUploadSessionId}", "/uploadSessions/{id}");
             output = output.Replace("/remoteTenantGroups/{remoteTenantGroupId}", "/remoteTenantGroups/{id}");
             output = output.Replace("/instances/{accessReviewInstanceId}", "/instances/{id}");
+            output = output.Replace("/detectionRules/office-encoded-powershell", "/detectionRules/{id}");
+            output = output.Replace("/relatedTenants/{relatedTenantId}", "/relatedTenants/{id}");
             output = output.Replace("Pacific Standard Time", "${LocalTimeZone}").Replace("Eastern Standard Time", "${LocalTimeZone}");
             output = output.Replace("AdeleV@contoso.com", "${SampleInternalUser1Address}", true, null).Replace("Adele Vance", "${SampleInternalUser1Name}");
             output = output.Replace("samanthab@contoso.com", "${SampleInternalUser2Address}", true, null).Replace("Samantha Booth", "${SampleInternalUser2Name}");
@@ -1339,7 +1341,8 @@ namespace Graph_Editor.Pages.SampleQuery
                 "subcategories", "availableAccessPackages", "intelligenceProfileIndicators",
                 "lists", "pages", "webParts", "sets", "terms", "termStores",
                 "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults",
-                "userConfigurations", "teamsApps", "enabledApps"
+                "userConfigurations", "teamsApps", "enabledApps", "detectionRules", "crossTenantMigrationJobs", "governanceInvitations",
+                "governanceRelationships", "governanceRequests", "governancePolicyTemplates"
             };
             
             foreach (var endpoint in endpoints)
@@ -1385,7 +1388,8 @@ namespace Graph_Editor.Pages.SampleQuery
                 "documentSetVersions", "horizontalSections", "columns",
                 "buckets",
                 "snapshots", "notes", "tasks",
-                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps", "teams"
+                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps", "teams",
+                "distributionLists"
             };
 
             foreach (var endpoint in endpoints)
@@ -1393,7 +1397,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 // Pattern matches: /endpoint/[anything until next / or ? or end of string]
                 // [^/\?$]+ means one or more characters that are not /, ?, or $
                 // (?!createUploadSession|delete|\$ref) ensures the captured part is not "createUploadSession", "delete", or "$ref"
-                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl)([^/\?$]+)";
+                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules)([^/\?$]+)";
                 string replacement = $"/{endpoint}/{{id}}";
                 output = Regex.Replace(output, pattern, replacement, RegexOptions.IgnoreCase);
             }
