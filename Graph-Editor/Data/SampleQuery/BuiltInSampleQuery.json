@@ -9474,9 +9474,9 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "825623dd-28e4-55ec-be18-8ca630591db1",
+                          "Id": "d84d14c7-5663-57e9-855d-eaddeea46964",
                           "Type": 1,
-                          "Name": "Browse items with nextLink.",
+                          "Name": "Browse items with nextLink",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessBrowseSessions/{id}/browse?$skiptoken=nextFetchToken",
                           "Headers": {},
@@ -9556,9 +9556,9 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "e4450eb5-b1d8-5875-a917-8c817420a78a",
+                          "Id": "0db4ebf0-6b6f-5d32-9c82-c74bde87b693",
                           "Type": 1,
-                          "Name": "Browse items with nextLink.",
+                          "Name": "Browse items with nextLink",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointBrowseSessions/{id}/browse?$skiptoken=nextFetchToken",
                           "Headers": {},
@@ -10822,6 +10822,44 @@
                   "IsBuiltIn": true
                 },
                 {
+                  "Id": "c5d06da6-b845-54b0-8348-1679ae92d7e0",
+                  "Type": 0,
+                  "Name": "Granular drive restore artifact",
+                  "Children": [
+                    {
+                      "Id": "b0c26be1-8684-58e9-bed6-dc5627ee3669",
+                      "Type": 0,
+                      "Name": "List",
+                      "Children": [
+                        {
+                          "Id": "897ddc84-7e3f-5d35-aed5-0ff3a10e597b",
+                          "Type": 1,
+                          "Name": "List granular drive restore artifacts",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}/granularDriveRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "3fa6ec0e-3781-5e86-b31b-c89fad4733fe",
+                          "Type": 1,
+                          "Name": "List granular drive restore artifacts with a failed artifact",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}/granularDriveRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
                   "Id": "94390a48-1903-5c22-9b67-dc003eaf4573",
                   "Type": 0,
                   "Name": "Mailbox restore artifact",
@@ -10866,13 +10904,32 @@
                   "Children": [
                     {
                       "Id": "3b9196ef-d797-5f84-bbf0-901e0c70b079",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "List",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "d331e5f7-179e-5191-8906-7b7abad12470",
+                          "Type": 1,
+                          "Name": "List granular site restore artifacts",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "983e3c15-cc74-599c-8637-0ea579efa983",
+                          "Type": 1,
+                          "Name": "List granular site restore artifacts with a failed artifact",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     }
                   ],
@@ -11191,13 +11248,32 @@
                     },
                     {
                       "Id": "bebfedf8-9b67-57ec-b9a8-0b084626168d",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "List granularDriveRestoreArtifacts",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}/granularDriveRestoreArtifacts",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "df3b5e63-f660-5a0c-aa84-864f582353fa",
+                          "Type": 1,
+                          "Name": "List granular drive restore artifacts",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}/granularDriveRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "202abce4-9f60-5829-a127-4f0485e44f38",
+                          "Type": 1,
+                          "Name": "List granular drive restore artifacts with a failed artifact",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions/{id}/granularDriveRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -11341,13 +11417,32 @@
                     },
                     {
                       "Id": "614d7cd2-d1fb-5d51-b773-17349b4d96d4",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "List granularSiteRestoreArtifacts",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "9356a6b3-79c9-51a5-b15d-0eb792a67e89",
+                          "Type": 1,
+                          "Name": "List granular site restore artifacts",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "5d8593f3-e588-57e9-893e-a65f3b8e7210",
+                          "Type": 1,
+                          "Name": "List granular site restore artifacts with a failed artifact",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions/{id}/granularSiteRestoreArtifacts",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -50879,6 +50974,17 @@
               "IsBuiltIn": true
             },
             {
+              "Id": "1b7a0f6a-60a0-50c0-bd9c-189cd387fd20",
+              "Type": 1,
+              "Name": "Report message",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/me/messages/{id}/reportMessage",
+              "Headers": {},
+              "Body": "{\n  \u0022IsMessageMoveRequested\u0022: true,\n  \u0022ReportAction\u0022: \u0022junk\u0022\n}",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
               "Id": "b54cf7e8-3c31-5536-9ff7-ae053e7f8739",
               "Type": 0,
               "Name": "Attachments",
@@ -52761,6 +52867,17 @@
                   "Body": "",
                   "Children": [],
                   "IsBuiltIn": true
+                },
+                {
+                  "Id": "72f790a6-950b-5edb-880f-b1b9f46b2e25",
+                  "Type": 1,
+                  "Name": "Include hidden folders",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders?includeHiddenFolders=true\u0026$select=id,displayName,isHidden",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
                 }
               ],
               "IsBuiltIn": true
@@ -52824,13 +52941,32 @@
             },
             {
               "Id": "55fb7903-99c9-588d-84a9-f4e962ede9e6",
-              "Type": 1,
+              "Type": 0,
               "Name": "List child mailbox folders",
-              "Method": "GET",
-              "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders/{id}/childFolders",
-              "Headers": {},
-              "Body": "",
-              "Children": [],
+              "Children": [
+                {
+                  "Id": "25b82848-9bab-52ad-b9ff-29fd3a872bcb",
+                  "Type": 1,
+                  "Name": "List child folders",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders/{id}/childFolders",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "da07d582-a1a2-5f7d-a7fe-fa6036556b74",
+                  "Type": 1,
+                  "Name": "Include hidden child folders",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/admin/exchange/mailboxes/{id}/folders/{id}/childFolders?includeHiddenFolders=true\u0026$select=id,displayName,isHidden",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
               "IsBuiltIn": true
             },
             {
