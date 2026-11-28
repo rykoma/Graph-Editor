@@ -444,6 +444,47 @@
               "IsBuiltIn": true
             },
             {
+              "Id": "cb7c4968-97a7-59da-ad28-f9f8f7bf855a",
+              "Type": 0,
+              "Name": "Lifecycle policies",
+              "Children": [
+                {
+                  "Id": "463c1c30-5157-54bd-a3fd-dd5db4f4f134",
+                  "Type": 1,
+                  "Name": "user: attest",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/users/{id}/microsoft.graph.identityGovernance.attest",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "82060c66-4e71-5203-8c72-98444a1d9b80",
+                  "Type": 1,
+                  "Name": "user: addSelfAsSponsor",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/users/{id}/microsoft.graph.identityGovernance.addSelfAsSponsor",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "7ea3ce70-9773-51c3-a797-f977129c0575",
+                  "Type": 1,
+                  "Name": "user: removeSelfAsSponsor",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/users/{id}/microsoft.graph.identityGovernance.removeSelfAsSponsor",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
               "Id": "3193d70f-a489-541c-b22f-6e1bc4c8979d",
               "Type": 0,
               "Name": "App role assignments",
@@ -789,6 +830,28 @@
                       "Url": "https://graph.microsoft.com/v1.0/users/${UserObjectId}/dataSecurityAndGovernance/processContent",
                       "Headers": {},
                       "Body": "{\n\t\u0022contentToProcess\u0022: {\n\t\t\u0022contentEntries\u0022: [\n\t\t\t{\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n\t\t\t\t\u0022identifier\u0022: \u0022f7af180f-dc2e-467c-9719-757e1c61eabf\u0022,\n\t\t\t\t\u0022content\u0022: {\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n\t\t\t\t\t\u0022data\u0022: \u0022Base64 encoded content\u0022\n\t\t\t\t},\n\t\t\t\t\u0022name\u0022: \u0022Test File.docx\u0022,\n\t\t\t\t\u0022correlationId\u0022: \u0022d63eafd2-e3a9-4c1a-b726-a2e9b9d95822\u0022,\n\t\t\t\t\u0022createdDateTime\u0022: \u00222024-07-23T01:31:40.2020463Z\u0022,\n\t\t\t\t\u0022modifiedDateTime\u0022: \u00222024-09-17T13:45:21.0000000Z\u0022,\n\t\t\t\t\u0022correlationId\u0022: \u00229d84223c-521c-42f4-8f35-3cdeabe515d3\u0022,\n\t\t\t\t\u0022length\u0022: 17352,\n\t\t\t\t\u0022isTruncated\u0022: false,\n\t\t\t\t\u0022ownerId\u0022: \u0022ffe1ca70-6e5b-4120-abf0-472034ba05d4\u0022,\n\t\t\t\t\u0022customProperties\u0022: {\n\t\t\t\t\t\u0022Department\u0022: \u0022Finance\u0022,\n\t\t\t\t\t\u0022ReviewerName\u0022: \u0022John Smith\u0022\n\t\t\t\t}\n\t\t\t}\n\t\t],\n\t\t\u0022activityMetadata\u0022: {\n\t\t\t\u0022activity\u0022: \u0022uploadFile\u0022\n\t\t},\n\t\t\u0022deviceMetadata\u0022: {\n\t\t\t\u0022deviceType\u0022: \u0022unmanaged\u0022,\n\t\t\t\u0022operatingSystemSpecifications\u0022: {\n\t\t\t\t\u0022operatingSystemPlatform\u0022: \u0022Windows\u0022,\n\t\t\t\t\u0022operatingSystemVersion\u0022: \u002211.1\u0022\n\t\t\t}\n\t\t},\n\t\t\u0022integratedAppMetadata\u0022: {\n\t\t\t\u0022name\u0022: \u0022Network Proxy App\u0022,\n\t\t\t\u0022version\u0022: \u00221.0.0\u0022\n\t\t},\n\t\t\u0022protectedAppMetadata\u0022: {\n\t\t\t\u0022name\u0022: \u0022My App\u0022,\n\t\t\t\u0022version\u0022: \u00220.1\u0022,\n\t\t\t\u0022applicationLocation\u0022: {\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationUrl\u0022,\n\t\t\t\t\u0022value\u0022: \u0022https://gemini.google.com\u0022\n\t\t\t}\n\t\t}\n\t}\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "64457ac9-29d7-53c5-b6a8-65b4d3b5089f",
+                      "Type": 1,
+                      "Name": "File content with one sensitivity label",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/dataSecurityAndGovernance/processContent",
+                      "Headers": {},
+                      "Body": "{\n  \u0022contentToProcess\u0022: {\n    \u0022contentEntries\u0022: [\n      {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n        \u0022identifier\u0022: \u0022project-proposal\u0022,\n        \u0022content\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n          \u0022data\u0022: \u0022Draft project proposal.\u0022\n        },\n        \u0022name\u0022: \u0022Project proposal.docx\u0022,\n        \u0022isTruncated\u0022: false,\n        \u0022createdDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022modifiedDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022ownerId\u0022: \u00225def8f26-aff8-4db6-a08c-0fcf8f1aa2ba\u0022,\n        \u0022sensitivityLabels\u0022: [\n          {\n            \u0022id\u0022: \u0022f7c86e4a-e462-4bbb-a0f0-078c10aa2898\u0022,\n            \u0022applicationMode\u0022: \u0022manual\u0022\n          }\n        ]\n      }\n    ],\n    \u0022activityMetadata\u0022: {\n      \u0022activity\u0022: \u0022uploadFile\u0022\n    },\n    \u0022deviceMetadata\u0022: {\n      \u0022deviceType\u0022: \u0022managed\u0022,\n      \u0022operatingSystemSpecifications\u0022: {\n        \u0022operatingSystemPlatform\u0022: \u0022Windows 11\u0022,\n        \u0022operatingSystemVersion\u0022: \u002210.0.26100.0\u0022\n      }\n    },\n    \u0022integratedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022\n    },\n    \u0022protectedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot in Word\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022,\n      \u0022applicationLocation\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationApplication\u0022,\n        \u0022value\u0022: \u0022Copilot.M365.Word\u0022\n      }\n    }\n  }\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "d0395aea-dbd2-5a5d-8dc6-00d37c52315f",
+                      "Type": 1,
+                      "Name": "File content with two sensitivity labels",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/dataSecurityAndGovernance/processContent",
+                      "Headers": {},
+                      "Body": "{\n  \u0022contentToProcess\u0022: {\n    \u0022contentEntries\u0022: [\n      {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n        \u0022identifier\u0022: \u0022project-proposal\u0022,\n        \u0022content\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n          \u0022data\u0022: \u0022Draft project proposal.\u0022\n        },\n        \u0022name\u0022: \u0022Project proposal.docx\u0022,\n        \u0022isTruncated\u0022: false,\n        \u0022createdDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022modifiedDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022ownerId\u0022: \u00225def8f26-aff8-4db6-a08c-0fcf8f1aa2ba\u0022,\n        \u0022sensitivityLabels\u0022: [\n          {\n            \u0022id\u0022: \u00228d14c2db-3e52-4345-af62-4ee3e65bff9e\u0022,\n            \u0022applicationMode\u0022: \u0022automatic\u0022\n          },\n          {\n            \u0022id\u0022: \u0022f7c86e4a-e462-4bbb-a0f0-078c10aa2898\u0022,\n            \u0022applicationMode\u0022: \u0022manual\u0022\n          }\n        ]\n      }\n    ],\n    \u0022activityMetadata\u0022: {\n      \u0022activity\u0022: \u0022uploadFile\u0022\n    },\n    \u0022deviceMetadata\u0022: {\n      \u0022deviceType\u0022: \u0022managed\u0022,\n      \u0022operatingSystemSpecifications\u0022: {\n        \u0022operatingSystemPlatform\u0022: \u0022Windows 11\u0022,\n        \u0022operatingSystemVersion\u0022: \u002210.0.26100.0\u0022\n      }\n    },\n    \u0022integratedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022\n    },\n    \u0022protectedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot in Word\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022,\n      \u0022applicationLocation\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationApplication\u0022,\n        \u0022value\u0022: \u0022Copilot.M365.Word\u0022\n      }\n    }\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -6056,6 +6119,17 @@
               "IsBuiltIn": true
             },
             {
+              "Id": "f230e58f-be76-5b11-8c36-74d2260364d2",
+              "Type": 1,
+              "Name": "servicePrincipal: attest",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.identityGovernance.attest",
+              "Headers": {},
+              "Body": "",
+              "Children": [],
+              "IsBuiltIn": true
+            },
+            {
               "Id": "f6f8b971-8f05-5143-a03e-8664318e72d7",
               "Type": 1,
               "Name": "List created objects",
@@ -8652,6 +8726,17 @@
                   "IsBuiltIn": true
                 },
                 {
+                  "Id": "7cc8fb48-c890-5aba-8d1a-d00ebde29e3a",
+                  "Type": 1,
+                  "Name": "agentIdentity: attest",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity/microsoft.graph.identityGovernance.attest",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
                   "Id": "a2f84509-95f1-5135-bf2e-d968c9bd48fd",
                   "Type": 0,
                   "Name": "App role assignments",
@@ -9409,12 +9494,12 @@
               "Name": "Browse session",
               "Children": [
                 {
-                  "Id": "31c3a29e-5735-5e2e-8f2a-dd915508e135",
+                  "Id": "dabacd87-84c2-5be8-aa72-668db4d69e1f",
                   "Type": 0,
-                  "Name": "One drive for business browse session",
+                  "Name": "OneDrive for business browse session",
                   "Children": [
                     {
-                      "Id": "dd6da788-6110-50fb-be02-5cb26fa69014",
+                      "Id": "0fb6f30f-0975-5bf3-889c-859583b45e32",
                       "Type": 1,
                       "Name": "Create",
                       "Method": "POST",
@@ -9425,7 +9510,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "88ba4560-94f1-5c3c-94bf-13bbd1173a5b",
+                      "Id": "f4e73cfc-b8a4-51c7-b25f-f6fd9a4a0859",
                       "Type": 1,
                       "Name": "Get",
                       "Method": "GET",
@@ -9436,7 +9521,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "dbb9e7f4-f749-513d-b075-3c9ef12897f7",
+                      "Id": "eaa349bb-13fd-59ac-9a9f-6d26a2c01ba1",
                       "Type": 1,
                       "Name": "List",
                       "Method": "GET",
@@ -9447,12 +9532,12 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "35091694-4641-5616-9cc4-40ecf03c7666",
+                      "Id": "618b0cc8-2497-54e2-a2f7-1b6cb5120cc4",
                       "Type": 0,
                       "Name": "browse",
                       "Children": [
                         {
-                          "Id": "a9765b24-d135-5194-b7df-07c415c2183c",
+                          "Id": "dd5cb594-e61e-5e7d-95ca-307d42684e42",
                           "Type": 1,
                           "Name": "Get top browsable locations",
                           "Method": "POST",
@@ -9463,7 +9548,7 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "07a148c8-d3da-5a72-be62-68588176b129",
+                          "Id": "85a1f40d-cf85-56ce-a3b4-165c8692ace4",
                           "Type": 1,
                           "Name": "Browse a specific resource",
                           "Method": "POST",
@@ -9474,7 +9559,7 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "d84d14c7-5663-57e9-855d-eaddeea46964",
+                          "Id": "ef9e0dcc-c879-57ea-802f-31c9ab0bb304",
                           "Type": 1,
                           "Name": "Browse items with nextLink",
                           "Method": "GET",
@@ -9491,12 +9576,12 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "09c2eb1a-bded-5dd2-8f5d-2380a2729599",
+                  "Id": "437ce6f0-32c2-5fc8-aa16-df0ead266387",
                   "Type": 0,
-                  "Name": "Share point browse session",
+                  "Name": "SharePoint browse session",
                   "Children": [
                     {
-                      "Id": "d9ff9fb6-44ac-5454-a4de-b7b36e25c825",
+                      "Id": "ce7ee7ab-b559-52e3-bbd8-bad9eaab7a79",
                       "Type": 1,
                       "Name": "Create",
                       "Method": "POST",
@@ -9507,7 +9592,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "03a79aa3-6ffc-5029-8bca-aae2b2cbaa53",
+                      "Id": "973e9ce7-73e1-5fcc-af75-8999951dc164",
                       "Type": 1,
                       "Name": "Get",
                       "Method": "GET",
@@ -9518,7 +9603,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "45d0eb10-854b-5836-b3de-7810c136be95",
+                      "Id": "7e32f719-d1a7-508c-bb09-b3e83a059792",
                       "Type": 1,
                       "Name": "List",
                       "Method": "GET",
@@ -9529,12 +9614,12 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "6368fdbb-d14a-5fbe-98d3-8688e367f1c5",
+                      "Id": "0f71fb5e-b116-518f-86e4-17a86bd546c7",
                       "Type": 0,
                       "Name": "browse",
                       "Children": [
                         {
-                          "Id": "94092da4-9760-54e3-a831-d5548ccf6c4d",
+                          "Id": "6236b7ef-189a-530d-b18b-4d09a3cecc0d",
                           "Type": 1,
                           "Name": "Get top browsable locations",
                           "Method": "POST",
@@ -9545,7 +9630,7 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "a93f8f5a-3564-51ee-91be-df7fefc7b05f",
+                          "Id": "bf08396d-c4ae-569d-bf3b-043fef9ee1ac",
                           "Type": 1,
                           "Name": "Browse a specific resource",
                           "Method": "POST",
@@ -9556,7 +9641,7 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "0db4ebf0-6b6f-5d32-9c82-c74bde87b693",
+                          "Id": "159eef16-050f-5047-9623-5b1c46587b3a",
                           "Type": 1,
                           "Name": "Browse items with nextLink",
                           "Method": "GET",
@@ -9696,19 +9781,38 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeProtectionPolicies",
                       "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022Exchange Protection Policy\u0022,\n  \u0022mailboxProtectionUnits\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u0022cdd3a849-dcaf-4a85-af82-7e39fc14019a\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00229bc069da-b746-41a4-89ab-26125c6373c7\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u0022b218eb4a-ea72-42bd-8f0b-d0bbf794bec7\u0022\n    }\n  ]\n}",
+                      "Body": "{\n  \u0022displayName\u0022: \u0022Exchange Protection Policy\u0022,\n  \u0022mailboxProtectionUnits\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u0022cdd3a849-dcaf-4a85-af82-7e39fc14019a\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00229bc069da-b746-41a4-89ab-26125c6373c7\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u0022b218eb4a-ea72-42bd-8f0b-d0bbf794bec7\u0022\n    }\n  ],\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
                     {
                       "Id": "3825ef3d-e599-5b98-b3cc-13301291dc71",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Update",
-                      "Method": "PATCH",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeProtectionPolicies/{id}",
-                      "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022Exchange Policy - Inadvertent data loss\u0022,\n  \u0022mailboxProtectionUnits@delta\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "9737bf2a-ca1d-5820-bd22-a14168756ed8",
+                          "Type": 1,
+                          "Name": "Add or remove protection units",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022displayName\u0022: \u0022Exchange Policy - Inadvertent data loss\u0022,\n  \u0022mailboxProtectionUnits@delta\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "83ef97dd-e700-5ced-922a-6cd5d08d9283",
+                          "Type": 1,
+                          "Name": "Update the retention period",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/exchangeProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     }
                   ],
@@ -9726,19 +9830,38 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessProtectionPolicies",
                       "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022OneDrive For Business Protection Policy\u0022,\n  \u0022driveProtectionUnits\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u0022cdd3a849-dcaf-4a85-af82-7e39fc14019\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00229bc069da-b746-41a4-89ab-26125c6373c7\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u0022b218eb4a-ea72-42bd-8f0b-d0bbf794bec7\u0022\n    }\n  ]\n}",
+                      "Body": "{\n  \u0022displayName\u0022: \u0022OneDrive For Business Protection Policy\u0022,\n  \u0022driveProtectionUnits\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u0022cdd3a849-dcaf-4a85-af82-7e39fc14019\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00229bc069da-b746-41a4-89ab-26125c6373c7\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u0022b218eb4a-ea72-42bd-8f0b-d0bbf794bec7\u0022\n    }\n  ],\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
                     {
                       "Id": "9136aa47-580c-5786-a121-5663be4b1dd1",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Update",
-                      "Method": "PATCH",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessProtectionPolicies/{id}",
-                      "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022One Drive  Policy - Inadvertent data loss\u0022,\n  \u0022driveProtectionUnits@delta\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "aa3c1b8f-8fe9-5d29-b748-283698a28974",
+                          "Type": 1,
+                          "Name": "Add or remove protection units",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022displayName\u0022: \u0022One Drive  Policy - Inadvertent data loss\u0022,\n  \u0022driveProtectionUnits@delta\u0022: [\n    {\n      \u0022directoryObjectId\u0022: \u00221b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022directoryObjectId\u0022: \u00222b014d8c-71fe-4d00-a01a-31850bc5b32c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "c52d4baf-e4ad-5fc0-adb5-266958c761ac",
+                          "Type": 1,
+                          "Name": "Update the retention period",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     }
                   ],
@@ -9756,19 +9879,38 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointProtectionPolicies",
                       "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022SharePoint Protection Policy\u0022,\n  \u0022siteProtectionUnits\u0022: [\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,febad3c2-a7b2-454c-8910-272c7bcf78fc,ba7b70d0-8ba0-4cae-b19a-7cb8c739512f\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com/sites/marketing,da60e844-ba1d-49bc-b4d4-d5e36bae9019,712a596e-90a1-49e3-9b48-bfa80bee8740\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com/sites/hr,3bfc861e-9a17-4a27-9562-3d8b26c81bb5,0271110f-634f-4300-a841-3a8a2e851851\u0022\n    }\n  ]\n}",
+                      "Body": "{\n  \u0022displayName\u0022: \u0022SharePoint Protection Policy\u0022,\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ],\n  \u0022siteProtectionUnits\u0022: [\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,febad3c2-a7b2-454c-8910-272c7bcf78fc,ba7b70d0-8ba0-4cae-b19a-7cb8c739512f\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com/sites/marketing,da60e844-ba1d-49bc-b4d4-d5e36bae9019,712a596e-90a1-49e3-9b48-bfa80bee8740\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com/sites/hr,3bfc861e-9a17-4a27-9562-3d8b26c81bb5,0271110f-634f-4300-a841-3a8a2e851851\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
                     {
                       "Id": "8a273471-eadc-5574-8ac2-c381572f158b",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Update",
-                      "Method": "PATCH",
-                      "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointProtectionPolicies/{id}",
-                      "Headers": {},
-                      "Body": "{\n  \u0022displayName\u0022: \u0022SharePoint Policy - Inadvertent data loss\u0022,\n  \u0022siteProtectionUnits@delta\u0022: [\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,bf6fb551-d508-4946-a439-b2a6154fc1d9,65a04b8b-1f44-442b-a1fc-9e5852fb946c\u0022 //Create a new siteProtectionUnit.\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,d9ecf079-9b13-4376-ac5d-f242dda55626,746dbcc1-fa2b-4120-b657-2670bae5bb6f\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,fd1a778f-263e-4c43-acdf-d5c2519d80eb,c06016db-dfec-4f79-83a1-09c6dbfd7022\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,bf6fb551-d508-4946-a439-b2a6154fc1d9,65a04b8b-1f44-442b-a1fc-9e5852fb946c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "60b60b48-7c39-5c27-9fbe-fce03c0b438a",
+                          "Type": 1,
+                          "Name": "Add or remove protection units",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022displayName\u0022: \u0022SharePoint Policy - Inadvertent data loss\u0022,\n  \u0022siteProtectionUnits@delta\u0022: [\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,bf6fb551-d508-4946-a439-b2a6154fc1d9,65a04b8b-1f44-442b-a1fc-9e5852fb946c\u0022 //Create a new siteProtectionUnit.\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,d9ecf079-9b13-4376-ac5d-f242dda55626,746dbcc1-fa2b-4120-b657-2670bae5bb6f\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,fd1a778f-263e-4c43-acdf-d5c2519d80eb,c06016db-dfec-4f79-83a1-09c6dbfd7022\u0022\n    },\n    {\n      \u0022siteId\u0022: \u0022contoso.sharepoint.com,bf6fb551-d508-4946-a439-b2a6154fc1d9,65a04b8b-1f44-442b-a1fc-9e5852fb946c\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u002299954f18-c8ec-4b62-85bf-cdf3b70b140e\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00224267e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    },\n    {\n      \u0022@removed\u0022: {\n        \u0022reason\u0022: \u0022changed\u0022\n      },\n      \u0022id\u0022: \u00223667e382-71a9-4c07-bef7-bda97e09c0d2\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "53935e8f-8c62-5cb5-bc46-100eb1d906dd",
+                          "Type": 1,
+                          "Name": "Update the retention period",
+                          "Method": "PATCH",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointProtectionPolicies/{id}",
+                          "Headers": {},
+                          "Body": "{\n  \u0022retentionSettings\u0022: [\n    {\n      \u0022interval\u0022: \u0022R/P1W\u0022,\n      \u0022period\u0022: \u0022P180D\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     }
                   ],
@@ -11222,13 +11364,13 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "9a6492bb-b82c-5c52-af47-b24a9c9fe39b",
+                          "Id": "e65ee2fb-3375-5d30-a95a-19e0c9e8cd7a",
                           "Type": 1,
-                          "Name": "Create a granular restore session",
+                          "Name": "Create an in-place granular restore session",
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions",
                           "Headers": {},
-                          "Body": "{\n  \u0022granularDriveRestoreArtifacts\u0022: [\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022a535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022\n    },\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022b535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022@microsoft.graph.conflictBehavior\u0022: \u0022replace\u0022,\n  \u0022granularDriveRestoreArtifacts\u0022: [\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022a535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022,\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022b535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022,\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -11391,13 +11533,13 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "d6ed275f-7d80-54f0-8539-635abdb063e5",
+                          "Id": "bf1b6e28-5225-5c38-94be-5cc507f158ce",
                           "Type": 1,
-                          "Name": "Create a granular restore session",
+                          "Name": "Create an in-place granular restore session",
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions",
                           "Headers": {},
-                          "Body": "{\n  \u0022granularSiteRestoreArtifacts\u0022: [\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022a535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022\n    },\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022b535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022\n    }\n  ]\n}",
+                          "Body": "{\n  \u0022@microsoft.graph.conflictBehavior\u0022: \u0022rename\u0022,\n  \u0022granularSiteRestoreArtifacts\u0022: [\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022a535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022,\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    },\n    {\n      \u0022browseSessionId\u0022: \u0022eJxVjEEKwjAQRfc80xeIleluFd2HRkZCgAIEu9CO3aUv78W4H_q_NgQY2gSJHT8IoOhrl5AzosZGBk6\u0022,\n      \u0022id\u0022: \u0022b535851e-9fc6-4eb1-90ab-2955fd9117b5,2a8b7eaf-092a-4561-a25a-998ad2e5142e,38eec3f1-b879-44a6-8ae6-05bd46ed4b3d,ce66019f-cdf9-4575-aa81-de3aabe844a2\u0022,\n      \u0022destinationType\u0022: \u0022inPlace\u0022\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -14148,17 +14290,17 @@
               "IsBuiltIn": true
             },
             {
-              "Id": "0c075e0f-767c-5043-a03f-e96e11baa91c",
+              "Id": "c314d58e-c161-53ba-a4f7-bc3dc13a7793",
               "Type": 0,
-              "Name": "Multivalue legacy extended property",
+              "Name": "Multi-value legacy extended property",
               "Children": [
                 {
-                  "Id": "14816e72-eea1-5440-8cb4-27c4e283f8d2",
+                  "Id": "629db7f5-c858-5b36-8554-ffeec44e6ade",
                   "Type": 0,
                   "Name": "Create multi-value property",
                   "Children": [
                     {
-                      "Id": "c17c0061-6e59-51e6-8380-cf513b4fc51b",
+                      "Id": "4b357b49-2155-5a54-aa97-67497c04096a",
                       "Type": 1,
                       "Name": "Create multi-value extended property for event",
                       "Method": "POST",
@@ -14169,7 +14311,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "bea0b8ce-9148-5f5d-8929-27272865e5cf",
+                      "Id": "97e3f96d-a340-59e3-9457-a613aa5a4e7b",
                       "Type": 1,
                       "Name": "Create multi-value extended properties for message",
                       "Method": "PATCH",
@@ -14183,7 +14325,7 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "d5b9d890-d1d2-52b1-be4b-0ba2cd81907b",
+                  "Id": "c89d4246-5d6b-5752-9117-edd92451d57a",
                   "Type": 1,
                   "Name": "Get multi-value property",
                   "Method": "GET",
@@ -17612,9 +17754,9 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "ee2d9c9e-acd7-52ba-af2a-a2b7bcaf647a",
+                  "Id": "2955ef14-d8f7-51be-9add-c392e83a405c",
                   "Type": 1,
-                  "Name": "List taskDefinitions",
+                  "Name": "List task definitions",
                   "Method": "GET",
                   "Url": "https://graph.microsoft.com/v1.0/print/taskDefinitions",
                   "Headers": {},
@@ -17623,13 +17765,35 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "cb04b3ea-79f0-554b-8ca1-1d004f7951a4",
+                  "Id": "eff7fc32-506a-5ff8-921a-ad7b9efcd638",
                   "Type": 1,
-                  "Name": "Create taskDefinition",
+                  "Name": "Create task definition",
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/print/taskDefinitions",
                   "Headers": {},
                   "Body": "{\n  \u0022displayName\u0022: \u0022Test TaskDefinitionName\u0022,\n  \u0022createdBy\u0022: {\n    \u0022displayName\u0022: \u0022Requesting App Display Name\u0022\n  }\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "ca7f3fe8-4ebb-51c9-9cc7-2ad41f9b46eb",
+                  "Type": 1,
+                  "Name": "List pull print printers",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "573fefe7-5299-5fe9-8802-1769d0959eb6",
+                  "Type": 1,
+                  "Name": "Create pull print printer",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters",
+                  "Headers": {},
+                  "Body": "{\n  \u0022displayName\u0022: \u0022Contoso Pull Print - Building 5\u0022,\n  \u0022includeAllPrinters\u0022: false\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 }
@@ -17827,6 +17991,28 @@
                   "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/jobs/{id}/redirect",
                   "Headers": {},
                   "Body": "{\n  \u0022destinationPrinterId\u0022: \u00229a3b3956-ce5b-4d06-a605-5b0bd3e9ddea\u0022,\n  \u0022configuration\u0022: {\n    \u0022feedOrientation\u0022: \u0022longEdgeFirst\u0022,\n    \u0022pageRanges\u0022: [\n      {\n        \u0022start\u0022: 1,\n        \u0022end\u0022: 1\n      }\n    ],\n    \u0022quality\u0022: \u0022medium\u0022,\n    \u0022dpi\u0022: 600,\n    \u0022orientation\u0022: \u0022landscape\u0022,\n    \u0022copies\u0022: 1,\n    \u0022duplexMode\u0022: \u0022oneSided\u0022,\n    \u0022colorMode\u0022: \u0022blackAndWhite\u0022,\n    \u0022inputBin\u0022: \u0022by-pass-tray\u0022,\n    \u0022outputBin\u0022: \u0022output-tray\u0022,\n    \u0022mediaSize\u0022: \u0022A4\u0022,\n    \u0022margin\u0022: {\n      \u0022top\u0022: 0,\n      \u0022bottom\u0022: 0,\n      \u0022left\u0022: 0,\n      \u0022right\u0022: 0\n    },\n    \u0022mediaType\u0022: \u0022stationery\u0022,\n    \u0022finishings\u0022: null,\n    \u0022pagesPerSheet\u0022: 1,\n    \u0022multipageLayout\u0022: \u0022clockwiseFromBottomLeft\u0022,\n    \u0022collate\u0022: false,\n    \u0022scaling\u0022: \u0022shrinkToFit\u0022,\n    \u0022fitPdfToPage\u0022: false\n  }\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "7e1196fa-020d-5bc7-ab0a-f3c9ffe6c1cd",
+                  "Type": 1,
+                  "Name": "Release",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/print/printers/d5f2a1b0-1111-2222-3333-444455556666/jobs/release",
+                  "Headers": {},
+                  "Body": "{\n  \u0022jobId\u0022: \u0022146\u0022\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "233cec6d-59e0-5acb-9d09-a465c3055bbc",
+                  "Type": 1,
+                  "Name": "Release wait",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/printers/d5f2a1b0-1111-2222-3333-444455556666/jobs/releaseWait",
+                  "Headers": {},
+                  "Body": "",
                   "Children": [],
                   "IsBuiltIn": true
                 }
@@ -18182,6 +18368,17 @@
                   "Body": "",
                   "Children": [],
                   "IsBuiltIn": true
+                },
+                {
+                  "Id": "acbfb1e2-cce7-53f6-a4fc-22af1a4a7a18",
+                  "Type": 1,
+                  "Name": "List pull print printers",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/pullPrintPrinters",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
                 }
               ],
               "IsBuiltIn": true
@@ -18253,13 +18450,32 @@
                 },
                 {
                   "Id": "1a2ea912-bc4d-56e4-bb7b-904c25578a65",
-                  "Type": 1,
+                  "Type": 0,
                   "Name": "Update",
-                  "Method": "PATCH",
-                  "Url": "https://graph.microsoft.com/v1.0/print/shares/{id}",
-                  "Headers": {},
-                  "Body": "{\n  \u0022displayName\u0022: \u0022PrinterShare Name\u0022,\n  \u0022printer@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/print/printers/{id}\u0022,\n  \u0022allowAllUsers\u0022: false\n}",
-                  "Children": [],
+                  "Children": [
+                    {
+                      "Id": "e9f8f645-fae5-51fe-afb9-9de5cf8e7663",
+                      "Type": 1,
+                      "Name": "Update the printer associated with a share",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/print/shares/{id}",
+                      "Headers": {},
+                      "Body": "{\n  \u0022printer@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/print/printers/d5f2a1b0-1111-2222-3333-444455556666\u0022\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "3a8a7458-1fed-5d96-9626-64fa97d68ac5",
+                      "Type": 1,
+                      "Name": "Enable secure release",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/print/shares/{id}",
+                      "Headers": {},
+                      "Body": "{\n  \u0022holdJobsForSecureRelease\u0022: true\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
                   "IsBuiltIn": true
                 },
                 {
@@ -18356,6 +18572,143 @@
                   "Name": "Delete allowed group",
                   "Method": "DELETE",
                   "Url": "https://graph.microsoft.com/v1.0/print/shares/{id}/allowedGroups/{id}/$ref",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "c1145249-b0af-57e8-a215-6484ab719d4e",
+                  "Type": 1,
+                  "Name": "Get pull print printer",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/shares/{id}/pullPrintPrinter",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "20c2337a-3411-5785-91f0-1c9033a8b97b",
+              "Type": 0,
+              "Name": "Pull print printer",
+              "Children": [
+                {
+                  "Id": "255ea360-d42e-570d-95df-b5de8baa6074",
+                  "Type": 1,
+                  "Name": "List",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "9593a85c-314a-5618-a0b5-584ed62f5d0f",
+                  "Type": 1,
+                  "Name": "Create",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters",
+                  "Headers": {},
+                  "Body": "{\n  \u0022displayName\u0022: \u0022Contoso Pull Print - Building 5\u0022,\n  \u0022includeAllPrinters\u0022: false\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "cbb90553-ab9c-5bfe-a5dd-ecfee6fc3f26",
+                  "Type": 1,
+                  "Name": "Get",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "6f817011-8068-5bd9-be4b-46efa0e6d462",
+                  "Type": 1,
+                  "Name": "Update",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}",
+                  "Headers": {},
+                  "Body": "{\n  \u0022includeAllPrinters\u0022: true\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "f69a7cca-96ed-5504-a203-03821ba1d59c",
+                  "Type": 1,
+                  "Name": "Delete",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "28ed96a2-0b6d-596e-a81f-dfb2b0a397c7",
+                  "Type": 1,
+                  "Name": "Add printer",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/printers/$ref",
+                  "Headers": {},
+                  "Body": "{\n  \u0022@odata.id\u0022: \u0022https://graph.microsoft.com/v1.0/print/printers/d5f2a1b0-1111-2222-3333-444455556666\u0022\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "c42b3900-27e5-54cd-8a18-5bf5347ac189",
+                  "Type": 1,
+                  "Name": "Remove printer",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/printers/{id}/$ref",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "b271b21d-76b7-5ae3-81ea-0a79db7bbaef",
+                  "Type": 1,
+                  "Name": "Restore factory defaults",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/restoreFactoryDefaults",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "0fc8c6b3-844e-5841-b698-885d3c0699e0",
+                  "Type": 1,
+                  "Name": "Member suggestions",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/memberSuggestions",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
+              "IsBuiltIn": true
+            },
+            {
+              "Id": "1c09354c-344c-5fe3-954b-c37d94817fb3",
+              "Type": 0,
+              "Name": "Pull print printer create operation",
+              "Children": [
+                {
+                  "Id": "d362f935-21dc-5a49-9e1c-5d8bd04b508f",
+                  "Type": 1,
+                  "Name": "Get",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/operations/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -38014,9 +38367,9 @@
                   "Name": "Directory role management deleted item container",
                   "Children": [
                     {
-                      "Id": "c11a2518-db97-5642-9352-3066e13258b2",
+                      "Id": "f6322b98-7a6a-5184-b2b9-b1eed3ed4077",
                       "Type": 1,
-                      "Name": "List roleDefinitions",
+                      "Name": "List deleted roleDefinitions",
                       "Method": "GET",
                       "Url": "https://graph.microsoft.com/v1.0/roleManagement/directory/deletedItems/roleDefinitions",
                       "Headers": {},
@@ -41015,24 +41368,62 @@
                     },
                     {
                       "Id": "23c8683c-1ef7-5dcd-b2ab-ef5c2020be7d",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Create",
-                      "Method": "POST",
-                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors",
-                      "Headers": {},
-                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.externalOriginResourceConnector\u0022,\n  \u0022displayName\u0022: \u0022SAP IAG Connector\u0022,\n  \u0022description\u0022: \u0022This connector helps integrate Microsoft Entra with SAP IAG\u0022,\n  \u0022connectorType\u0022: \u0022sapIag\u0022,\n  \u0022connectionInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.externalTokenBasedSapIagConnectionInfo\u0022,\n    \u0022url\u0022: \u0022https://contoso.example.com\u0022,\n    \u0022accessTokenUrl\u0022: \u0022https://contoso.example.com/oauth/token\u0022,\n    \u0022clientId\u0022: \u0022e9ad8b1d-959c-4e86-8ba2-2cbf4d14bc29\u0022,\n    \u0022keyVaultName\u0022: \u0022Keyvault\u0022,\n    \u0022secretName\u0022: \u0022clientSecret\u0022,\n    \u0022subscriptionId\u0022: \u00225ee98b73-d9df-43a7-8a92-36855054bdee\u0022,\n    \u0022resourceGroup\u0022: \u0022SAP IAG Group\u0022\n  }\n}",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "676c8d46-3bc6-5672-9cf4-a15835585023",
+                          "Type": 1,
+                          "Name": "Create an SAP IAG connector",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors",
+                          "Headers": {},
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.externalOriginResourceConnector\u0022,\n  \u0022displayName\u0022: \u0022SAP IAG Connector\u0022,\n  \u0022description\u0022: \u0022This connector helps integrate Microsoft Entra with SAP IAG\u0022,\n  \u0022connectorType\u0022: \u0022sapIag\u0022,\n  \u0022connectionInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.externalTokenBasedSapIagConnectionInfo\u0022,\n    \u0022url\u0022: \u0022https://contoso.example.com\u0022,\n    \u0022accessTokenUrl\u0022: \u0022https://contoso.example.com/oauth/token\u0022,\n    \u0022clientId\u0022: \u0022e9ad8b1d-959c-4e86-8ba2-2cbf4d14bc29\u0022,\n    \u0022keyVaultName\u0022: \u0022Keyvault\u0022,\n    \u0022secretName\u0022: \u0022clientSecret\u0022,\n    \u0022subscriptionId\u0022: \u00225ee98b73-d9df-43a7-8a92-36855054bdee\u0022,\n    \u0022resourceGroup\u0022: \u0022SAP IAG Group\u0022\n  }\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "9608791a-0673-50cc-9d4e-1981aa687e66",
+                          "Type": 1,
+                          "Name": "Create an SAP AC connector",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors",
+                          "Headers": {},
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.externalOriginResourceConnector\u0022,\n  \u0022displayName\u0022: \u0022SAP AC connector\u0022,\n  \u0022description\u0022: \u0022Access governance for the SAP AC system\u0022,\n  \u0022connectorType\u0022: \u0022sapAc\u0022,\n  \u0022connectionInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.externalSapAcConnectionInfo\u0022,\n    \u0022url\u0022: \u0022https://sap-ac.contoso.com/http/\u0022,\n    \u0022subscriptionId\u0022: \u002211111111-1111-4111-8111-111111111111\u0022,\n    \u0022resourceGroup\u0022: \u0022sap-ac-governance\u0022,\n    \u0022keyVaultName\u0022: \u0022contoso-sap-ac\u0022,\n    \u0022systemId\u0022: \u0022AC1CLNT100\u0022,\n    \u0022userIdentifier\u0022: \u0022email\u0022,\n    \u0022authenticationInfo\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.clientCredentialAuthenticationInfo\u0022,\n      \u0022clientId\u0022: \u002233333333-3333-4333-8333-333333333333\u0022,\n      \u0022secretName\u0022: \u0022sap-ac-client-secret\u0022,\n      \u0022accessTokenUrl\u0022: \u0022https://sap-ac-auth.contoso.com/oauth/token\u0022\n    }\n  }\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
                       "Id": "f88e7d8f-2afc-567d-8161-3b7314cb285c",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Get",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors/{id}",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "29ad45ba-e4c8-5bbb-a836-2c3cfe834904",
+                          "Type": 1,
+                          "Name": "Get an SAP IAG connector",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "1f2be550-aca6-527d-b1d9-a546e4c95328",
+                          "Type": 1,
+                          "Name": "Get an SAP AC connector",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/externalOriginResourceConnectors/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -41134,10 +41525,87 @@
                           "Id": "5a1cd962-b201-5b53-8a5b-515fc3d12968",
                           "Type": 1,
                           "Name": "Create a mover workflow with a set target scope",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022category\u0022: \u0022mover\u0022,\n  \u0022displayName\u0022: \u0022On Demand workflow move\u0022,\n  \u0022description\u0022: \u0022Execute real-time tasks for employee job changes\u0022,\n  \u0022tasks\u0022: [\n    {\n      \u0022arguments\u0022: [],\n      \u0022description\u0022: \u0022Send email to notify user\u0027s manager of user move\u0022,\n      \u0022displayName\u0022: \u0022Send email to notify manager of user move\u0022,\n      \u0022isEnabled\u0022: true,\n      \u0022continueOnError\u0022: false,\n      \u0022taskDefinitionId\u0022: \u0022aab41899-9972-422a-9d97-f626014578b7\u0022,\n      \u0022category\u0022: \u0022mover\u0022\n    }\n  ],\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.onDemandExecutionOnly\u0022\n  },\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: false,\n  \u0022administrationScopeTargets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.administrativeUnit\u0022,\n      \u0022id\u0022: \u00224f9dc456-0574-4122-9e55-8b4cc494b27d\u0022\n    },\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.administrativeUnit\u0022,\n      \u0022id\u0022: \u00222c987843-e9b1-4b1a-b924-ff1d2a9b054d\u0022\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "7eec0338-04fa-5f9d-a5ed-48da8198c52e",
+                          "Type": 1,
+                          "Name": "Create a workflow that runs seven days before a hire date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022joiner\u0022,\n  \u0022displayName\u0022: \u0022Pre-hire onboarding: 7 days before hire\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeHireDate\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorEqualTo\u0022,\n        \u0022eventTiming\u0022: \u0022before\u0022,\n        \u0022offsetInDays\u0022: 7\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u00221b555e50-7f65-41d5-b514-5894a026d10d\u0022,\n      \u0022displayName\u0022: \u0022Generate Temporary Access Pass and send via email to user\u0027s manager\u0022,\n      \u0022arguments\u0022: [\n        {\n          \u0022name\u0022: \u0022tapLifetimeMinutes\u0022,\n          \u0022value\u0022: \u0022480\u0022\n        },\n        {\n          \u0022name\u0022: \u0022tapIsUsableOnce\u0022,\n          \u0022value\u0022: \u0022false\u0022\n        }\n      ]\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "e1671cbf-06a4-57d8-b636-df94bb4d2f31",
+                          "Type": 1,
+                          "Name": "Create a workflow for users within 60 days after a leave date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022leaver\u0022,\n  \u0022displayName\u0022: \u0022Post-leave notification: within 60 days after leave\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Finance\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeLeaveDateTime\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorLessThanEqualTo\u0022,\n        \u0022eventTiming\u0022: \u0022after\u0022,\n        \u0022offsetInDays\u0022: 60\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u00226f22ddd4-b3a5-47a4-a846-0d7c201a49ce\u0022,\n      \u0022displayName\u0022: \u0022Send offboarding email to user\u0027s manager after their last day\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "f07aa2cd-deea-53be-9b29-86e801b2eb42",
+                          "Type": 1,
+                          "Name": "Create a workflow for users hired between 7 and 30 days ago",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022joiner\u0022,\n  \u0022displayName\u0022: \u0022Post-hire check-in: 7 to 30 days after hire\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeHireDate\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorBetween\u0022,\n        \u0022eventTiming\u0022: \u0022after\u0022,\n        \u0022greaterThanOffsetInDays\u0022: 7,\n        \u0022lessThanOffsetInDays\u0022: 30\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u00223c860712-2d37-42a4-928f-5c93935d26a1\u0022,\n      \u0022displayName\u0022: \u0022Send onboarding reminder email\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "f737a42b-e044-5692-8982-8f64984e7083",
+                          "Type": 1,
+                          "Name": "Create a workflow for users between 3 and 14 days before a leave date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022leaver\u0022,\n  \u0022displayName\u0022: \u0022Pre-leave prep: 3 to 14 days before leave\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeLeaveDateTime\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorBetween\u0022,\n        \u0022eventTiming\u0022: \u0022before\u0022,\n        \u0022greaterThanOffsetInDays\u0022: 3,\n        \u0022lessThanOffsetInDays\u0022: 14\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u002252853a3e-f4e5-4eb8-bb24-1ac09a1da935\u0022,\n      \u0022displayName\u0022: \u0022Send email to manager before user last day\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "8fe8e582-2b24-5c55-a06b-8e0903245a21",
+                          "Type": 1,
+                          "Name": "Create a workflow that runs on a hire date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022joiner\u0022,\n  \u0022displayName\u0022: \u0022Day-of-hire: enable account\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeHireDate\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorEqualTo\u0022,\n        \u0022eventTiming\u0022: \u0022on\u0022,\n        \u0022offsetInDays\u0022: 0\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u00226fc52c9d-398b-4305-9763-15f42c1676fc\u0022,\n      \u0022displayName\u0022: \u0022Enable user account\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "dce87d66-2b64-5aa7-852e-f24e8e99fb41",
+                          "Type": 1,
+                          "Name": "Create a workflow that runs 30 days after a leave date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022leaver\u0022,\n  \u0022displayName\u0022: \u0022Post-leave cleanup: 30 days after leave\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeLeaveDateTime\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorEqualTo\u0022,\n        \u0022eventTiming\u0022: \u0022after\u0022,\n        \u0022offsetInDays\u0022: 30\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u00228d18588d-9ad3-4c0f-99d0-ec215f0e3dff\u0022,\n      \u0022displayName\u0022: \u0022Delete user\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "3412a381-4abc-5551-b7df-7700e96089e1",
+                          "Type": 1,
+                          "Name": "Create a workflow for users within 14 days of a leave date",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows",
+                          "Headers": {},
+                          "Body": "{\n  \u0022category\u0022: \u0022leaver\u0022,\n  \u0022displayName\u0022: \u0022Pre-leave: within 14 days of leave\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022isSchedulingEnabled\u0022: true,\n  \u0022executionConditions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions\u0022,\n    \u0022scope\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.ruleBasedSubjectSet\u0022,\n      \u0022rule\u0022: \u0022(department eq \u0027Engineering\u0027)\u0022\n    },\n    \u0022trigger\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2\u0022,\n      \u0022attribute\u0022: \u0022employeeLeaveDateTime\u0022,\n      \u0022operator\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.operatorLessThanEqualTo\u0022,\n        \u0022eventTiming\u0022: \u0022before\u0022,\n        \u0022offsetInDays\u0022: 14\n      }\n    }\n  },\n  \u0022tasks\u0022: [\n    {\n      \u0022isEnabled\u0022: true,\n      \u0022taskDefinitionId\u0022: \u002252853a3e-f4e5-4eb8-bb24-1ac09a1da935\u0022,\n      \u0022displayName\u0022: \u0022Send email to manager before user last day\u0022,\n      \u0022arguments\u0022: []\n    }\n  ]\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -42313,6 +42781,194 @@
                       "Name": "Get workflows processed by category",
                       "Method": "GET",
                       "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/insights/workflowsProcessedByCategory(startDateTime=2023-01-01T00:00:00Z,endDateTime=2023-01-31T00:00:00Z)",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "b3d2cc24-8576-5c18-bfed-532969af75ce",
+                  "Type": 0,
+                  "Name": "Lifecycle policy",
+                  "Children": [
+                    {
+                      "Id": "4e252470-7a8e-5ce0-aa67-cf2499832ac8",
+                      "Type": 1,
+                      "Name": "List",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "3228193e-24ba-5476-9abd-baa02b09cde5",
+                      "Type": 1,
+                      "Name": "Create",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies",
+                      "Headers": {},
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy\u0022,\n  \u0022displayName\u0022: \u0022Agent attestation with sponsor requirement\u0022,\n  \u0022description\u0022: \u0022Requires attestation every 90 days and at least 1 sponsor\u0022,\n  \u0022isEnabled\u0022: true,\n  \u0022enforcementAction\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.disableThenDeleteEnforcementAction\u0022,\n    \u0022deletionGracePeriodInDays\u0022: 30\n  },\n  \u0022scope\u0022: null,\n  \u0022rules\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.periodicAttestationRule\u0022,\n      \u0022isEnabled\u0022: true,\n      \u0022attestationIntervalInDays\u0022: 90\n    },\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.sponsorPresenceRule\u0022,\n      \u0022isEnabled\u0022: true,\n      \u0022minimumSponsorCount\u0022: 1\n    }\n  ],\n  \u0022notificationSchedule\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.lifecyclePolicyNotificationSettings\u0022,\n    \u0022additionalFallbackRecipients\u0022: [\u0022admins@contoso.com\u0022],\n    \u0022offsetsAfterNonComplianceInDays\u0022: [14, 7, 1]\n  }\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "cccc62b5-0c46-56df-ae26-dacf7c1a7954",
+                      "Type": 1,
+                      "Name": "List versions",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}/versions",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "c174de60-8813-5822-be53-3cf6dedafc49",
+                      "Type": 1,
+                      "Name": "List lifecyclePolicies",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/deletedItems/lifecyclePolicies",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "59352e55-a074-53a9-84f8-d1098b6004cd",
+                      "Type": 1,
+                      "Name": "Get",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "ac718ee3-96c9-5042-acda-aefec4886cae",
+                      "Type": 1,
+                      "Name": "Update",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}",
+                      "Headers": {},
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy\u0022,\n  \u0022displayName\u0022: \u0022Agent attestation with sponsor requirement (v2)\u0022,\n  \u0022isEnabled\u0022: false,\n  \u0022enforcementAction\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.disableThenDeleteEnforcementAction\u0022,\n    \u0022deletionGracePeriodInDays\u0022: 45\n  }\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "6bb526be-3010-5611-9a70-ec9e2fffe1ae",
+                      "Type": 1,
+                      "Name": "Delete",
+                      "Method": "DELETE",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "1289db21-6a87-59b7-9375-b70fccd7580a",
+                      "Type": 1,
+                      "Name": "lifecyclePolicy: restore",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/deletedItems/lifecyclePolicies/{id}/microsoft.graph.identityGovernance.restore",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "749a0a6a-27f5-5a50-be19-2e872d39dead",
+                      "Type": 1,
+                      "Name": "Get report",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}/report",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "0988e714-09b8-5bee-ad80-4ccdb6d07d1a",
+                  "Type": 0,
+                  "Name": "Lifecycle policy priority configuration",
+                  "Children": [
+                    {
+                      "Id": "afb201d2-62fd-561d-ace6-5d3a2bf99ae8",
+                      "Type": 1,
+                      "Name": "Get lifecyclePolicyPriorityConfiguration",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicyPriorityConfigurations/agentIdentity",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "757ad749-e3cc-56e1-9eec-2ee9688c7c41",
+                      "Type": 1,
+                      "Name": "Update lifecyclePolicyPriorityConfiguration",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicyPriorityConfigurations/agentIdentity",
+                      "Headers": {
+                        "If-Match": "W/\u0022JzEtVGFncCc=\u0022"
+                      },
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.identityGovernance.lifecyclePolicyPriorityConfiguration\u0022,\n  \u0022orderedPolicyIds\u0022: [\n    \u0022f360e310-e2c9-4bb3-a3ca-791d3c0b6548\u0022,\n    \u0022ba9191ab-e88f-4278-942c-4dcc6a4f05b1\u0022\n  ]\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "651d3c0f-32b9-528e-8e3c-5f8540b21a82",
+                  "Type": 0,
+                  "Name": "Lifecycle policy report",
+                  "Children": [
+                    {
+                      "Id": "b272c35b-e400-58a7-8ffc-cf92e406c489",
+                      "Type": 1,
+                      "Name": "Get report",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}/report",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "c8c18663-46b1-5abf-88e8-d4c8f0f23da8",
+                      "Type": 1,
+                      "Name": "List subjects",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}/report/subjects?$top=10",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "3c1b6e3d-01a5-5ac9-b719-dc18047d7b53",
+                  "Type": 0,
+                  "Name": "Lifecycle policy subject report",
+                  "Children": [
+                    {
+                      "Id": "87c930d3-eeed-5172-bfe1-321701cb8c9e",
+                      "Type": 1,
+                      "Name": "List subjects",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/lifecyclePolicies/{id}/report/subjects?$top=10",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -52573,17 +53229,17 @@
               "IsBuiltIn": true
             },
             {
-              "Id": "8156232e-9b1a-5860-8131-aa590b14e496",
+              "Id": "0ef66079-7e9d-5a3e-9cf8-d02e9be2c9a0",
               "Type": 0,
-              "Name": "Multivalue legacy extended property",
+              "Name": "Multi-value legacy extended property",
               "Children": [
                 {
-                  "Id": "f207dd89-7879-5a04-a07a-4b8a1b8c5aca",
+                  "Id": "94963442-eda9-5aa6-884d-d027cf5733d6",
                   "Type": 0,
                   "Name": "Create multi-value property",
                   "Children": [
                     {
-                      "Id": "9cb2c4c2-26f2-57c8-9009-7c709d404d5b",
+                      "Id": "25c0b5e8-f51d-56ab-805b-b610ba3e2325",
                       "Type": 1,
                       "Name": "Create multi-value extended property for event",
                       "Method": "POST",
@@ -52594,7 +53250,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "d48c7722-705e-504a-bfdb-1791d4275698",
+                      "Id": "3d611a27-7199-5efc-9997-0de7f76db841",
                       "Type": 1,
                       "Name": "Create multi-value extended properties for message",
                       "Method": "PATCH",
@@ -52608,7 +53264,7 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "3ba74a9e-9948-5379-b065-24a03d397469",
+                  "Id": "2fc32c13-b316-50c1-bd5b-03ca06a7dde5",
                   "Type": 1,
                   "Name": "Get multi-value property",
                   "Method": "GET",
@@ -54976,17 +55632,17 @@
               "IsBuiltIn": true
             },
             {
-              "Id": "e4ea2622-14e8-5485-95e0-d3d3bed69c09",
+              "Id": "56829d0d-9410-57db-9820-c022fde24d3e",
               "Type": 0,
-              "Name": "Multivalue legacy extended property",
+              "Name": "Multi-value legacy extended property",
               "Children": [
                 {
-                  "Id": "d9808b9b-c13e-589a-b20f-12011d67067a",
+                  "Id": "93ab1671-e937-55bd-815e-7745648d718e",
                   "Type": 0,
                   "Name": "Create multi-value property",
                   "Children": [
                     {
-                      "Id": "473a5d1d-6efe-51bf-a7aa-59e542c77fa6",
+                      "Id": "9a967852-f60f-5bbb-8bde-71844a2d879d",
                       "Type": 1,
                       "Name": "Create multi-value extended property for event",
                       "Method": "POST",
@@ -54997,7 +55653,7 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "164a6bff-f589-5a0a-8f92-39903f597e03",
+                      "Id": "33b86fa5-94ca-514d-a72d-0a76647b9050",
                       "Type": 1,
                       "Name": "Create multi-value extended properties for message",
                       "Method": "PATCH",
@@ -55011,7 +55667,7 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "3d32db1c-2fc9-5748-814c-61b7694575c8",
+                  "Id": "42c1cd3e-f14d-58ea-ab59-9f08c7c2bcba",
                   "Type": 1,
                   "Name": "Get multi-value property",
                   "Method": "GET",
@@ -58061,6 +58717,28 @@
                       "Url": "https://graph.microsoft.com/v1.0/users/{id}/dataSecurityAndGovernance/processContent",
                       "Headers": {},
                       "Body": "{\n\t\u0022contentToProcess\u0022: {\n\t\t\u0022contentEntries\u0022: [\n\t\t\t{\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n\t\t\t\t\u0022identifier\u0022: \u0022f7af180f-dc2e-467c-9719-757e1c61eabf\u0022,\n\t\t\t\t\u0022content\u0022: {\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n\t\t\t\t\t\u0022data\u0022: \u0022Base64 encoded content\u0022\n\t\t\t\t},\n\t\t\t\t\u0022name\u0022: \u0022Test File.docx\u0022,\n\t\t\t\t\u0022correlationId\u0022: \u0022d63eafd2-e3a9-4c1a-b726-a2e9b9d95822\u0022,\n\t\t\t\t\u0022createdDateTime\u0022: \u00222024-07-23T01:31:40.2020463Z\u0022,\n\t\t\t\t\u0022modifiedDateTime\u0022: \u00222024-09-17T13:45:21.0000000Z\u0022,\n\t\t\t\t\u0022correlationId\u0022: \u00229d84223c-521c-42f4-8f35-3cdeabe515d3\u0022,\n\t\t\t\t\u0022length\u0022: 17352,\n\t\t\t\t\u0022isTruncated\u0022: false,\n\t\t\t\t\u0022ownerId\u0022: \u0022ffe1ca70-6e5b-4120-abf0-472034ba05d4\u0022,\n\t\t\t\t\u0022customProperties\u0022: {\n\t\t\t\t\t\u0022Department\u0022: \u0022Finance\u0022,\n\t\t\t\t\t\u0022ReviewerName\u0022: \u0022John Smith\u0022\n\t\t\t\t}\n\t\t\t}\n\t\t],\n\t\t\u0022activityMetadata\u0022: {\n\t\t\t\u0022activity\u0022: \u0022uploadFile\u0022\n\t\t},\n\t\t\u0022deviceMetadata\u0022: {\n\t\t\t\u0022deviceType\u0022: \u0022unmanaged\u0022,\n\t\t\t\u0022operatingSystemSpecifications\u0022: {\n\t\t\t\t\u0022operatingSystemPlatform\u0022: \u0022Windows\u0022,\n\t\t\t\t\u0022operatingSystemVersion\u0022: \u002211.1\u0022\n\t\t\t}\n\t\t},\n\t\t\u0022integratedAppMetadata\u0022: {\n\t\t\t\u0022name\u0022: \u0022Network Proxy App\u0022,\n\t\t\t\u0022version\u0022: \u00221.0.0\u0022\n\t\t},\n\t\t\u0022protectedAppMetadata\u0022: {\n\t\t\t\u0022name\u0022: \u0022My App\u0022,\n\t\t\t\u0022version\u0022: \u00220.1\u0022,\n\t\t\t\u0022applicationLocation\u0022: {\n\t\t\t\t\u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationUrl\u0022,\n\t\t\t\t\u0022value\u0022: \u0022https://gemini.google.com\u0022\n\t\t\t}\n\t\t}\n\t}\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "45fbeecf-5ccb-5c9f-b430-a3c69746b259",
+                      "Type": 1,
+                      "Name": "File content with one sensitivity label",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/dataSecurityAndGovernance/processContent",
+                      "Headers": {},
+                      "Body": "{\n  \u0022contentToProcess\u0022: {\n    \u0022contentEntries\u0022: [\n      {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n        \u0022identifier\u0022: \u0022project-proposal\u0022,\n        \u0022content\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n          \u0022data\u0022: \u0022Draft project proposal.\u0022\n        },\n        \u0022name\u0022: \u0022Project proposal.docx\u0022,\n        \u0022isTruncated\u0022: false,\n        \u0022createdDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022modifiedDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022ownerId\u0022: \u00225def8f26-aff8-4db6-a08c-0fcf8f1aa2ba\u0022,\n        \u0022sensitivityLabels\u0022: [\n          {\n            \u0022id\u0022: \u0022f7c86e4a-e462-4bbb-a0f0-078c10aa2898\u0022,\n            \u0022applicationMode\u0022: \u0022manual\u0022\n          }\n        ]\n      }\n    ],\n    \u0022activityMetadata\u0022: {\n      \u0022activity\u0022: \u0022uploadFile\u0022\n    },\n    \u0022deviceMetadata\u0022: {\n      \u0022deviceType\u0022: \u0022managed\u0022,\n      \u0022operatingSystemSpecifications\u0022: {\n        \u0022operatingSystemPlatform\u0022: \u0022Windows 11\u0022,\n        \u0022operatingSystemVersion\u0022: \u002210.0.26100.0\u0022\n      }\n    },\n    \u0022integratedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022\n    },\n    \u0022protectedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot in Word\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022,\n      \u0022applicationLocation\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationApplication\u0022,\n        \u0022value\u0022: \u0022Copilot.M365.Word\u0022\n      }\n    }\n  }\n}",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "a9ef6041-23aa-51d8-b005-01bd948884e8",
+                      "Type": 1,
+                      "Name": "File content with two sensitivity labels",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/dataSecurityAndGovernance/processContent",
+                      "Headers": {},
+                      "Body": "{\n  \u0022contentToProcess\u0022: {\n    \u0022contentEntries\u0022: [\n      {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.processFileMetadata\u0022,\n        \u0022identifier\u0022: \u0022project-proposal\u0022,\n        \u0022content\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.textContent\u0022,\n          \u0022data\u0022: \u0022Draft project proposal.\u0022\n        },\n        \u0022name\u0022: \u0022Project proposal.docx\u0022,\n        \u0022isTruncated\u0022: false,\n        \u0022createdDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022modifiedDateTime\u0022: \u00222026-10-01T09:00:00Z\u0022,\n        \u0022ownerId\u0022: \u00225def8f26-aff8-4db6-a08c-0fcf8f1aa2ba\u0022,\n        \u0022sensitivityLabels\u0022: [\n          {\n            \u0022id\u0022: \u00228d14c2db-3e52-4345-af62-4ee3e65bff9e\u0022,\n            \u0022applicationMode\u0022: \u0022automatic\u0022\n          },\n          {\n            \u0022id\u0022: \u0022f7c86e4a-e462-4bbb-a0f0-078c10aa2898\u0022,\n            \u0022applicationMode\u0022: \u0022manual\u0022\n          }\n        ]\n      }\n    ],\n    \u0022activityMetadata\u0022: {\n      \u0022activity\u0022: \u0022uploadFile\u0022\n    },\n    \u0022deviceMetadata\u0022: {\n      \u0022deviceType\u0022: \u0022managed\u0022,\n      \u0022operatingSystemSpecifications\u0022: {\n        \u0022operatingSystemPlatform\u0022: \u0022Windows 11\u0022,\n        \u0022operatingSystemVersion\u0022: \u002210.0.26100.0\u0022\n      }\n    },\n    \u0022integratedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022\n    },\n    \u0022protectedAppMetadata\u0022: {\n      \u0022name\u0022: \u0022Microsoft 365 Copilot in Word\u0022,\n      \u0022version\u0022: \u00221.0.0\u0022,\n      \u0022applicationLocation\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.policyLocationApplication\u0022,\n        \u0022value\u0022: \u0022Copilot.M365.Word\u0022\n      }\n    }\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65295,8 +65973,8 @@
                       "Id": "eab56116-19c1-5b7f-8aa9-2e4a48de0dfa",
                       "Type": 1,
                       "Name": "List apps installed for the specified user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65306,8 +65984,8 @@
                       "Id": "a9c3a6c2-9a22-5368-a448-202774fd3999",
                       "Type": 1,
                       "Name": "Get the names and other details of apps installed for the user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps?$expand=teamsAppDefinition",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65317,8 +65995,8 @@
                       "Id": "0ddf1f80-0a4c-56c6-bd8d-fb5ce4003c23",
                       "Type": 1,
                       "Name": "Get the app installation resource based on the manifest ID of the associated app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps?$expand=teamsApp,teamsAppDefinition\u0026$filter=teamsApp/externalId eq \u0027cf1ba4c7-f94e-4d80-ba90-5594b641a8ee\u0027",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65336,8 +66014,8 @@
                       "Id": "d68ce3a8-b15e-5b74-b96f-9fe59ab9ad27",
                       "Type": 1,
                       "Name": "Get an app installed for the specified user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65347,8 +66025,8 @@
                       "Id": "6ba895ff-5a4d-5dd4-9037-23d8f5f87fba",
                       "Type": 1,
                       "Name": "Get the names and other details of the app installed for the user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps/{id}?$expand=teamsAppDefinition",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65366,10 +66044,10 @@
                       "Id": "373feafe-0304-5398-8b26-1b19574b2e2d",
                       "Type": 1,
                       "Name": "Install an app for a user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n   \u0022teamsApp@odata.bind\u0022:\u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/12345678-9abc-def0-123456789a\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -65377,10 +66055,10 @@
                       "Id": "542caa36-c36e-5cab-9387-732fc37280b8",
                       "Type": 1,
                       "Name": "Install an app for a user and consent to the resource-specific permissions required by the app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022teamsApp@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/12345678-9abc-def0-123456789a\u0022,\n  \u0022consentedPermissionSet\u0022: {\n    \u0022resourceSpecificPermissions\u0022: [\n      {\n        \u0022permissionValue\u0022: \u0022TeamsActivity.Send.User\u0022,\n        \u0022permissionType\u0022: \u0022Application\u0022\n      }\n    ]\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65396,8 +66074,8 @@
                       "Id": "0082100b-8bf9-563e-a7d3-0a6f59f80858",
                       "Type": 1,
                       "Name": "Upgrade a specific app installed for a user",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps/{id}/upgrade",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65407,10 +66085,10 @@
                       "Id": "5eed7998-f13f-5d3a-8183-c6414bcb5d50",
                       "Type": 1,
                       "Name": "Upgrade a specific app installed for a user and consent to the resource specific permissions",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps/{id}/upgrade",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022consentedPermissionSet\u0022: {\n    \u0022resourceSpecificPermissions\u0022: [\n      {\n        \u0022permissionValue\u0022: \u0022TeamsActivity.Send.User\u0022,\n        \u0022permissionType\u0022: \u0022Application\u0022\n      }\n    ]\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65421,8 +66099,8 @@
                   "Id": "264fe34c-dbdb-5cc1-b650-cb92f773ff83",
                   "Type": 1,
                   "Name": "Remove app for user",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/users/{id}/teamwork/installedApps/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65437,8 +66115,8 @@
                       "Id": "73307074-0c1e-5cb4-b3a5-cd14cdfef462",
                       "Type": 1,
                       "Name": "Get all the apps installed in the specified chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65448,8 +66126,8 @@
                       "Id": "1129b262-a9f9-5348-a177-460819d7edf6",
                       "Type": 1,
                       "Name": "Get the names and other details of apps installed in the specified chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps?$expand=teamsAppDefinition($expand=bot)",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65459,8 +66137,8 @@
                       "Id": "03272237-cfea-551e-bbd6-00d35b470bd7",
                       "Type": 1,
                       "Name": "Get the app installation resource based on the manifest id of the associated app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps?$expand=teamsApp,teamsAppDefinition\u0026$filter=teamsApp/externalId eq \u0027cf1ba4c7-f94e-4d80-ba90-5594b641a8ee\u0027",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65470,8 +66148,8 @@
                       "Id": "168640ee-0522-5871-8c89-70e8daeb46fb",
                       "Type": 1,
                       "Name": "Get the set of resource specific permissions consented for the apps installed in the specified chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps?$select=consentedPermissionSet,id",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65489,8 +66167,8 @@
                       "Id": "513faa42-3f9d-5740-8f26-5dc627593c35",
                       "Type": 1,
                       "Name": "Get the app installed in the specified chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65500,8 +66178,8 @@
                       "Id": "52660346-b041-50e7-9cce-4ee46498fdb9",
                       "Type": 1,
                       "Name": "Get the set of resource-specific permissions consented for the app installed in the specified chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps/{id}?$select=consentedPermissionSet,id",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65519,10 +66197,10 @@
                       "Id": "f8f4ba2d-83a9-548c-91e2-9c7ebf696454",
                       "Type": 1,
                       "Name": "Install app in a chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n   \u0022teamsApp@odata.bind\u0022:\u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/12345678-9abc-def0-123456789a\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -65530,10 +66208,10 @@
                       "Id": "685bbb1e-c93c-5d89-b949-bc10c5ba4970",
                       "Type": 1,
                       "Name": "Install app in a chat and consent to the resource-specific permissions required by the app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022teamsApp@odata.bind\u0022 : \u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/2b524e28-95ce-4c9b-9773-4a5bd6ec1770\u0022,\n    \u0022consentedPermissionSet\u0022: {\n        \u0022resourceSpecificPermissions\u0022: [\n        {\n          \u0022permissionValue\u0022: \u0022OnlineMeeting.ReadBasic.Chat\u0022,\n          \u0022permissionType\u0022: \u0022Delegated\u0022\n        },\n        {\n          \u0022permissionValue\u0022: \u0022OnlineMeetingIncomingAudio.Detect.Chat\u0022,\n          \u0022permissionType\u0022: \u0022Delegated\u0022\n        },\n        {\n          \u0022permissionValue\u0022: \u0022ChatMember.Read.Chat\u0022,\n          \u0022permissionType\u0022: \u0022Application\u0022\n        },\n        {\n          \u0022permissionValue\u0022: \u0022ChatMessage.Read.Chat\u0022,\n          \u0022permissionType\u0022: \u0022Application\u0022\n        }]\n      }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65549,10 +66227,10 @@
                       "Id": "625aeb3c-2acf-5f5e-abf9-4f946664c0e3",
                       "Type": 1,
                       "Name": "Upgrade the teams app installed in chat",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps/{id}/upgrade",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -65560,10 +66238,10 @@
                       "Id": "1b5e581c-a4cb-5575-8134-4e4e46719357",
                       "Type": 1,
                       "Name": "Upgrade app installed in a chat and consent to the resource specific permissions",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps/{id}/upgrade",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022consentedPermissionSet\u0022: {\n      \u0022resourceSpecificPermissions\u0022: [\n      {\n        \u0022permissionValue\u0022: \u0022OnlineMeeting.ReadBasic.Chat\u0022,\n        \u0022permissionType\u0022: \u0022Delegated\u0022\n      },\n      {\n        \u0022permissionValue\u0022: \u0022ChatMember.Read.Chat\u0022,\n        \u0022permissionType\u0022: \u0022Application\u0022\n      }]\n    }\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65574,8 +66252,8 @@
                   "Id": "470c5343-0192-52c4-b8e1-207c932e0027",
                   "Type": 1,
                   "Name": "Remove app from chat",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/chats/{id}/installedApps/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65593,8 +66271,8 @@
                   "Id": "eb4f09a3-0abb-5284-baa6-23913ecffe52",
                   "Type": 1,
                   "Name": "Get",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/teamwork/teamsAppSettings",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65609,10 +66287,10 @@
                       "Id": "7b6d0ea6-8a91-5ddd-838e-79e38f762ae7",
                       "Type": 1,
                       "Name": "Allow Teams users to request admins for access to certain Teams apps",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/teamwork/teamsAppSettings",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.teamsAppSettings\u0022,\n  \u0022allowUserRequestsForAppAccess\u0022: \u0022true\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -65620,10 +66298,10 @@
                       "Id": "6854e335-b99e-581e-94a5-3b18c80167c0",
                       "Type": 1,
                       "Name": "Enable the installation of apps that require resource-specific consent in the personal scope of users",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/teamwork/teamsAppSettings",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.teamsAppSettings\u0022,\n  \u0022isUserPersonalScopeResourceSpecificConsentEnabled\u0022: true\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -65647,8 +66325,8 @@
                       "Id": "4e31be12-d0e8-5673-8547-86690f4dc27b",
                       "Type": 1,
                       "Name": "List all the tabs in the channel along with associated Teams app",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs?$expand=teamsApp",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65658,8 +66336,8 @@
                       "Id": "ab5dc49c-a873-5f18-bfbb-d367191a29c6",
                       "Type": 1,
                       "Name": "List all the tabs belonging to a specific app in a channel",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs?$expand=teamsApp\u0026$filter=teamsApp/id eq \u0027com.microsoft.teamspace.tab.planner\u0027",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65672,8 +66350,8 @@
                   "Id": "9128929b-ee68-5733-8e31-4848475e1a61",
                   "Type": 1,
                   "Name": "Get tab in channel",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs/{id}?$expand=teamsApp",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65683,10 +66361,10 @@
                   "Id": "012fdd69-23d9-5364-8b24-e6572346ae65",
                   "Type": 1,
                   "Name": "Add tab to channel",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "POST",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022displayName\u0022: \u0022My Contoso Tab\u0022,\n  \u0022teamsApp@odata.bind\u0022 : \u0022https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/06805b9e-77e3-4b93-ac81-525eb87513b8\u0022,\n  \u0022configuration\u0022: {\n    \u0022entityId\u0022: \u00222DCA2E6C7A10415CAF6B8AB6661B3154\u0022,\n    \u0022contentUrl\u0022: \u0022https://www.contoso.com/Orders/2DCA2E6C7A10415CAF6B8AB6661B3154/tabView\u0022,\n    \u0022websiteUrl\u0022: \u0022https://www.contoso.com/Orders/2DCA2E6C7A10415CAF6B8AB6661B3154\u0022,\n    \u0022removeUrl\u0022: \u0022https://www.contoso.com/Orders/2DCA2E6C7A10415CAF6B8AB6661B3154/uninstallTab\u0022\n  }\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -65694,10 +66372,10 @@
                   "Id": "59dc7982-8cfa-56a3-8991-e16d24891ed9",
                   "Type": 1,
                   "Name": "Update tab in channel",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs/{id}",
                   "Headers": {},
-                  "Body": "",
+                  "Body": "{\n  \u0022displayName\u0022: \u0022My Contoso Tab - updated\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -65705,8 +66383,8 @@
                   "Id": "e8a94ed7-0618-5704-9b9b-1a248c8e5445",
                   "Type": 1,
                   "Name": "Remove tab from channel",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "DELETE",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/tabs/{id}",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65724,8 +66402,8 @@
                   "Id": "4b0e389b-381b-52ab-aabb-9e3c1cce87a6",
                   "Type": 1,
                   "Name": "List permission grants of a chat",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/chats/{id}/permissionGrants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65735,8 +66413,8 @@
                   "Id": "74c8cefa-07b5-5eed-886f-48ecaa29b555",
                   "Type": 1,
                   "Name": "List permission grants of a group",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/groups/{id}/permissionGrants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65746,8 +66424,8 @@
                   "Id": "344e0323-71a0-5044-ac32-0579a9ff3fed",
                   "Type": 1,
                   "Name": "List permission grants of a team",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/teams/{id}/permissionGrants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65757,8 +66435,8 @@
                   "Id": "2c72de49-f599-59a6-87b9-e64bd13a83ca",
                   "Type": 1,
                   "Name": "List permission grants of a user",
-                  "Method": "",
-                  "Url": "",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/users/{id}/permissionGrants",
                   "Headers": {},
                   "Body": "",
                   "Children": [],
@@ -65789,8 +66467,8 @@
                       "Id": "916d38a2-4078-5852-8bd9-0408f26a44b1",
                       "Type": 1,
                       "Name": "Get all recordings",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/adhocCalls/getAllRecordings(userId=d4220f1b-4c12-436c-8a03-dc3e362f9d54,startDateTime=2025-10-07T07:25:21.9730833Z,endDateTime=2025-10-07T07:25:52.4130833Z)",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65800,29 +66478,14 @@
                       "Id": "fd2e61c2-d86d-5c13-b000-2633eb130bee",
                       "Type": 1,
                       "Name": "Get all transcripts",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/adhocCalls/getAllTranscripts(userId=d4220f1b-4c12-436c-8a03-dc3e362f9d54,startDateTime=2025-10-07T07:25:21.9730833Z,endDateTime=2025-10-07T07:25:52.4130833Z)",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
                       "IsBuiltIn": true
                     }
                   ],
-                  "IsBuiltIn": true
-                }
-              ],
-              "IsBuiltIn": true
-            },
-            {
-              "Id": "36ba0714-e5fc-5168-8961-b88bbcae22ab",
-              "Type": 0,
-              "Name": "Call events",
-              "Children": [
-                {
-                  "Id": "e93eb4a2-1e51-524f-9d82-1169e31aa485",
-                  "Type": 0,
-                  "Name": "Complex types",
-                  "Children": [],
                   "IsBuiltIn": true
                 }
               ],
@@ -65847,8 +66510,8 @@
                           "Id": "0b450dff-5999-5fe6-855a-82ad232815b3",
                           "Type": 1,
                           "Name": "List all records",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65858,8 +66521,8 @@
                           "Id": "c25821ee-8b99-5913-a8be-f6a3f18f74f2",
                           "Type": 1,
                           "Name": "Filter by startDateTime",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords?$filter=startDateTime ge 2023-09-25T09:25:00Z and startDateTime lt 2023-09-25T09:30:00Z",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65869,8 +66532,8 @@
                           "Id": "8f9f211a-d592-5043-b165-9bc99c0d319e",
                           "Type": 1,
                           "Name": "Filter by participant ID",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords?$filter=participants_v2/any(p:p/id eq \u0027821809f5-0000-0000-0000-3b5136c0e777\u0027)",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65888,8 +66551,8 @@
                           "Id": "6630eb5b-cf48-5224-b3b3-1fa88438e966",
                           "Type": 1,
                           "Name": "Get basic details",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65899,8 +66562,8 @@
                           "Id": "95f8e90e-c611-5e95-b314-1209205d1ee6",
                           "Type": 1,
                           "Name": "Get session and segment details",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}?$expand=sessions($expand=segments)",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65910,8 +66573,8 @@
                           "Id": "c0d2eb78-24c3-5aa5-8675-526a29b4e4db",
                           "Type": 1,
                           "Name": "Get participant details",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}?$expand=participants_v2",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -65924,8 +66587,8 @@
                       "Id": "ccdd6003-3eb8-5669-a812-4477424319d0",
                       "Type": 1,
                       "Name": "List PSTN calls",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65935,8 +66598,8 @@
                       "Id": "9027c79e-e372-5d94-bdd3-67d85a85405c",
                       "Type": 1,
                       "Name": "List direct routing calls",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65973,8 +66636,8 @@
                       "Id": "eb7d194b-245a-52af-b17c-d34153624e53",
                       "Type": 1,
                       "Name": "List",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}/participants_v2",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -65992,8 +66655,8 @@
                       "Id": "0ae752b0-0f27-518d-b58b-70d614ec26e7",
                       "Type": 1,
                       "Name": "List PSTN calls",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/getPstnCalls(fromDateTime=2019-11-01,toDateTime=2019-12-01)",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -66016,8 +66679,8 @@
                           "Id": "b961eebd-0ecc-513c-a4f2-f7b4c10104d3",
                           "Type": 1,
                           "Name": "Get session list",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}/sessions",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -66027,8 +66690,8 @@
                           "Id": "88661f58-782a-5a1f-aa3e-909f77238571",
                           "Type": 1,
                           "Name": "Get session list with segments",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/callRecords/{id}/sessions?$expand=segments",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -66038,13 +66701,6 @@
                       "IsBuiltIn": true
                     }
                   ],
-                  "IsBuiltIn": true
-                },
-                {
-                  "Id": "cc7c035f-ad18-586d-bd1e-4630f1c4b811",
-                  "Type": 0,
-                  "Name": "Complex types",
-                  "Children": [],
                   "IsBuiltIn": true
                 }
               ],
@@ -66069,10 +66725,10 @@
                           "Id": "063e5d6e-b8db-5587-b5e0-f36324d79dbf",
                           "Type": 1,
                           "Name": "Create a peer-to-peer VoIP call with service-hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022John\u0022,\n          \u0022id\u0022: \u0022112f7296-5fa4-42ca-bae8-6a692b15d4b8\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022callOptions\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.outgoingCallOptions\u0022,\n    \u0022isContentSharingNotificationEnabled\u0022: true,\n    \u0022isDeltaRosterEnabled\u0022: true,\n    \u0022isInteractiveRosterEnabled\u0022: true\n  },\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66080,10 +66736,10 @@
                           "Id": "dde3dabe-e098-59de-8f8e-fabeb6087820",
                           "Type": 1,
                           "Name": "Create peer-to-peer VoIP call with application hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022source\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022application\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022displayName\u0022: \u0022Calling Bot\u0022,\n        \u0022id\u0022: \u00222891555a-92ff-42e6-80fa-6e1300c6b5c6\u0022\n      }\n    },\n    \u0022region\u0022: null,\n    \u0022languageId\u0022: null\n  },\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022John\u0022,\n          \u0022id\u0022: \u0022112f7296-5fa4-42ca-bae8-6a692b15d4b8\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.appHostedMediaConfig\u0022,\n    \u0022blob\u0022: \u0022\u003CMedia Session Configuration\u003E\u0022\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66091,10 +66747,10 @@
                           "Id": "6b4b8c15-57e4-5862-8c91-3f7bb0c1896b",
                           "Type": 1,
                           "Name": "Create a group call with service hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022direction\u0022: \u0022outgoing\u0022,\n  \u0022subject\u0022: \u0022Create a group call with service hosted media\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022source\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022application\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022displayName\u0022: \u0022TestBot\u0022,\n        \u0022id\u0022: \u0022dd3885da-f9ab-486b-bfae-85de3d445555\u0022\n      }\n    }\n  },\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022user1\u0022,\n          \u0022id\u0022: \u002298da8a1a-1b87-452c-a713-65d3f10b5555\u0022\n        }\n      }\n    },\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022user2\u0022,\n          \u0022id\u0022: \u0022bf5aae9a-d11d-47a8-93b1-782504c95555\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022,\n    \u0022removeFromDefaultAudioGroup\u0022: false\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66102,10 +66758,10 @@
                           "Id": "20b555f6-d616-5ede-bfa7-962810f191dc",
                           "Type": 1,
                           "Name": "Create a group call with application hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022direction\u0022: \u0022outgoing\u0022,\n  \u0022subject\u0022: \u0022Create a group call with application hosted media\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022source\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022application\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022displayName\u0022: \u0022TestBot\u0022,\n        \u0022id\u0022: \u0022dd3885da-f9ab-486b-bfae-85de3d445555\u0022\n      }\n    }\n  },\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022user1\u0022,\n          \u0022id\u0022: \u002298da8a1a-1b87-452c-a713-65d3f10b5555\u0022\n        }\n      }\n    },\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022user2\u0022,\n          \u0022id\u0022: \u0022bf5aae9a-d11d-47a8-93b1-782504c95555\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.appHostedMediaConfig\u0022,\n    \u0022removeFromDefaultAudioGroup\u0022: false\n  }\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66113,10 +66769,10 @@
                           "Id": "38e3e488-ccb0-5c1f-b0fb-034aaabe696a",
                           "Type": 1,
                           "Name": "Join scheduled meeting with service hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022,\n    \u0022preFetchMedia\u0022: [\n     {\n       \u0022uri\u0022: \u0022https://cdn.contoso.com/beep.wav\u0022,\n       \u0022resourceId\u0022: \u0022f8971b04-b53e-418c-9222-c82ce681a582\u0022\n     },\n     {\n       \u0022uri\u0022: \u0022https://cdn.contoso.com/cool.wav\u0022,\n       \u0022resourceId\u0022: \u002286dc814b-c172-4428-9112-60f8ecae1edb\u0022\n     }\n    ],\n  },\n  \u0022chatInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.chatInfo\u0022,\n    \u0022threadId\u0022: \u002219:meeting_Win6Ydo4wsMijFjZS00ZGVjLTk5MGUtOTRjNWY2NmNkYTFm@thread.v2\u0022,\n    \u0022messageId\u0022: \u00220\u0022\n  },\n  \u0022meetingInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.organizerMeetingInfo\u0022,\n    \u0022organizer\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022user\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022id\u0022: \u00225810cede-f3cc-42eb-b2c1-e9bd5d53ec96\u0022,\n        \u0022displayName\u0022: \u0022Bob\u0022,\n        \u0022tenantId\u0022:\u002286dc81db-c112-4228-9222-63f3esaa1edb\u0022\n      }\n    },\n    \u0022allowConversationWithoutHost\u0022: true\n  },\n  \u0022tenantId\u0022:\u002286dc81db-c112-4228-9222-63f3esaa1edb\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66124,10 +66780,10 @@
                           "Id": "27850928-c187-50af-84b8-38850aa53915",
                           "Type": 1,
                           "Name": "Join scheduled meeting with application hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022direction\u0022: \u0022outgoing\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.appHostedMediaConfig\u0022\n  },\n  \u0022chatInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.chatInfo\u0022,\n    \u0022threadId\u0022: \u002219:meeting_Win6Ydo4wsMijFjZS00ZGVjLTk5MGUtOTRjNWY2NmNkYTFm@thread.v2\u0022,\n    \u0022messageId\u0022: \u00220\u0022\n  },\n  \u0022meetingInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.organizerMeetingInfo\u0022,\n    \u0022organizer\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022user\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022id\u0022: \u00225810cede-f3cc-42eb-b2c1-e9bd5d53ec96\u0022,\n        \u0022tenantId\u0022: \u0022aa67bd4c-8475-432d-bd41-39f255720e0a\u0022,\n        \u0022displayName\u0022: \u0022Bob\u0022\n      }\n    },\n    \u0022allowConversationWithoutHost\u0022: true\n  },\n  \u0022tenantId\u0022: \u0022aa67bd4c-8475-432d-bd41-39f255720e0a\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66135,10 +66791,10 @@
                           "Id": "6dc6f67b-f520-58c1-8392-74ed312d5695",
                           "Type": 1,
                           "Name": "Join a scheduled meeting with joinMeetingId and passcode",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022,\n    \u0022preFetchMedia\u0022: [\n      {\n        \u0022uri\u0022: \u0022https://cdn.contoso.com/beep.wav\u0022,\n        \u0022resourceId\u0022: \u0022f8971b04-b53e-418c-9222-c82ce681a582\u0022\n      },\n      {\n        \u0022uri\u0022: \u0022https://cdn.contoso.com/cool.wav\u0022,\n        \u0022resourceId\u0022: \u002286dc814b-c172-4428-9112-60f8ecae1edb\u0022\n      }\n    ]\n  },\n  \u0022meetingInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.joinMeetingIdMeetingInfo\u0022,\n    \u0022joinMeetingId\u0022: \u00221234567\u0022,\n    \u0022passcode\u0022: \u0022psw123\u0022\n  },\n  \u0022tenantId\u0022: \u002286dc81db-c112-4228-9222-63f3esaa1edb\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66146,10 +66802,10 @@
                           "Id": "99371488-7684-53dc-8253-c4e53cfb8088",
                           "Type": 1,
                           "Name": "Join a scheduled meeting with joinMeetingId",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022,\n    \u0022preFetchMedia\u0022: [\n      {\n        \u0022uri\u0022: \u0022https://cdn.contoso.com/beep.wav\u0022,\n        \u0022resourceId\u0022: \u0022f8971b04-b53e-418c-9222-c82ce681a582\u0022\n      },\n      {\n        \u0022uri\u0022: \u0022https://cdn.contoso.com/cool.wav\u0022,\n        \u0022resourceId\u0022: \u002286dc814b-c172-4428-9112-60f8ecae1edb\u0022\n      }\n    ]\n  },\n  \u0022meetingInfo\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.joinMeetingIdMeetingInfo\u0022,\n    \u0022joinMeetingId\u0022: \u00221234567\u0022,\n    \u0022passcode\u0022: null\n  },\n  \u0022tenantId\u0022: \u002286dc81db-c112-4228-9222-63f3esaa1edb\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66157,10 +66813,10 @@
                           "Id": "6b249a25-c56c-581f-b742-db1bebc61393",
                           "Type": 1,
                           "Name": "Create peer-to-peer PSTN call with service hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022source\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022applicationInstance\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022displayName\u0022: \u0022Calling Bot\u0022,\n        \u0022id\u0022: \u00223d913abb-aec0-4964-8fa6-3c6850c4f278\u0022\n      },\n    },\n    \u0022countryCode\u0022: null,\n    \u0022endpointType\u0022: null,\n    \u0022region\u0022: null,\n    \u0022languageId\u0022: null\n  },\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022phone\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022id\u0022: \u0022\u002B12345678901\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.serviceHostedMediaConfig\u0022\n  },\n  \u0022tenantId\u0022: \u0022aa67bd4c-8475-432d-bd41-39f255720e0a\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -66168,10 +66824,10 @@
                           "Id": "1b8c0508-43ed-53ed-a3d8-b7700842a7a1",
                           "Type": 1,
                           "Name": "Create peer-to-peer PSTN call with application hosted media",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/callback\u0022,\n  \u0022source\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022applicationInstance\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022displayName\u0022: \u0022Calling Bot\u0022,\n        \u0022id\u0022: \u00223d913abb-aec0-4964-8fa6-3c6850c4f278\u0022\n      },\n    },\n    \u0022countryCode\u0022: null,\n    \u0022endpointType\u0022: null,\n    \u0022region\u0022: null,\n    \u0022languageId\u0022: null\n  },\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022phone\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022id\u0022: \u0022\u002B12345678901\u0022\n        }\n      }\n    }\n  ],\n  \u0022requestedModalities\u0022: [\n    \u0022audio\u0022\n  ],\n  \u0022mediaConfig\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.appHostedMediaConfig\u0022,\n    \u0022blob\u0022: \u0022\u003CMedia Session Configuration\u003E\u0022\n  },\n  \u0022tenantId\u0022: \u0022aa67bd4c-8475-432d-bd41-39f255720e0a\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -66187,8 +66843,8 @@
                           "Id": "0e9f7b4c-d3a3-5206-8089-26ad60f406f0",
                           "Type": 1,
                           "Name": "Getting a Peer-to-Peer call",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -66198,8 +66854,8 @@
                           "Id": "6bd205c4-087c-55f8-8af2-65bddf021059",
                           "Type": 1,
                           "Name": "Getting a group call",
-                          "Method": "",
-                          "Url": "",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -66210,51 +66866,21 @@
                     },
                     {
                       "Id": "92fb8a38-5932-5045-83a1-16b540f26d21",
-                      "Type": 0,
+                      "Type": 1,
                       "Name": "Delete/hang up",
-                      "Children": [
-                        {
-                          "Id": "6f77467a-cdd4-5285-ab03-378866076a7c",
-                          "Type": 1,
-                          "Name": "Notification - terminating",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "23c98e0f-08c9-5ae8-81e8-c8569c67a2c2",
-                          "Type": 1,
-                          "Name": "Notification - terminated",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "03bfdbfd-5195-51d2-aa07-474d6d89d32e",
-                          "Type": 1,
-                          "Name": "Call end reason codes",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        }
-                      ],
+                      "Method": "DELETE",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
                       "IsBuiltIn": true
                     },
                     {
                       "Id": "1693642b-7685-5d19-9dd5-fa3a3613edce",
                       "Type": 1,
                       "Name": "Keep alive",
-                      "Method": "",
-                      "Url": "",
+                      "Method": "POST",
+                      "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/keepAlive",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -66274,10 +66900,10 @@
                               "Id": "6c8fae86-a4c1-51a0-8632-3ea368dfe8a3",
                               "Type": 1,
                               "Name": "Answer a Peer-to-Peer VoIP call with service hosted media",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://bot.contoso.com/api/calls",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\r\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.commsNotifications\u0022,\r\n  \u0022value\u0022: [\r\n    {\r\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.commsNotification\u0022,\r\n      \u0022changeType\u0022: \u0022created\u0022,\r\n      \u0022resourceUrl\u0022: \u0022/communications/calls/57DAB8B1894C409AB240BD8BEAE78896\u0022,\r\n      \u0022resourceData\u0022: {\r\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\r\n        \u0022@odata.id\u0022: \u0022/communications/calls/57DAB8B1894C409AB240BD8BEAE78896\u0022,\r\n        \u0022@odata.etag\u0022: \u0022W/\\\u00225445\\\u0022\u0022,\r\n        \u0022state\u0022: \u0022incoming\u0022,\r\n        \u0022direction\u0022: \u0022incoming\u0022,\r\n        \u0022source\u0022: {\r\n          \u0022identity\u0022: {\r\n            \u0022user\u0022: {\r\n              \u0022displayName\u0022: \u0022Test User\u0022,\r\n              \u0022id\u0022: \u00228A34A46B-3D17-4ADC-8DCE-DC4E7D572698\u0022\r\n            }\r\n          },\r\n          \u0022region\u0022: \u0022westus\u0022,\r\n          \u0022languageId\u0022: \u0022en-US\u0022\r\n        },\r\n        \u0022targets\u0022: [\r\n          {\r\n            \u0022identity\u0022: {\r\n              \u0022application\u0022: {\r\n                \u0022displayName\u0022: \u0022Test BOT\u0022,\r\n                \u0022id\u0022: \u00228A34A46B-3D17-4ADC-8DCE-DC4E7D572698\u0022\r\n              }\r\n            }\r\n          }\r\n        ],\r\n        \u0022requestedModalities\u0022: [ \u0022audio\u0022 ]\r\n      }\r\n    }\r\n  ]\r\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66285,21 +66911,10 @@
                               "Id": "50343c49-7655-51e2-85b7-894ab6a0cc7b",
                               "Type": 1,
                               "Name": "Answer VOIP call with application hosted media",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://bot.contoso.com/api/calls",
                               "Headers": {},
-                              "Body": "",
-                              "Children": [],
-                              "IsBuiltIn": true
-                            },
-                            {
-                              "Id": "f1f5c9fd-25a7-5bb8-a91f-0610d1803e33",
-                              "Type": 1,
-                              "Name": "Answer a policy-based recording call",
-                              "Method": "",
-                              "Url": "",
-                              "Headers": {},
-                              "Body": "",
+                              "Body": "{\r\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.commsNotifications\u0022,\r\n  \u0022value\u0022: [\r\n    {\r\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.commsNotification\u0022,\r\n      \u0022changeType\u0022: \u0022created\u0022,\r\n      \u0022resourceUrl\u0022: \u0022/communications/calls/57DAB8B1894C409AB240BD8BEAE78896\u0022,\r\n      \u0022resourceData\u0022: {\r\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.call\u0022,\r\n        \u0022@odata.id\u0022: \u0022/communications/calls/57DAB8B1894C409AB240BD8BEAE78896\u0022,\r\n        \u0022@odata.etag\u0022: \u0022W/\\\u00225445\\\u0022\u0022,\r\n        \u0022state\u0022: \u0022incoming\u0022,\r\n        \u0022direction\u0022: \u0022incoming\u0022,\r\n        \u0022source\u0022: {\r\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.participantInfo\u0022,\r\n          \u0022identity\u0022: {\r\n            \u0022user\u0022: {\r\n              \u0022displayName\u0022: \u0022Test User\u0022,\r\n              \u0022id\u0022: \u00228A34A46B-3D17-4ADC-8DCE-DC4E7D572698\u0022\r\n            }\r\n          },\r\n          \u0022region\u0022: \u0022westus\u0022,\r\n          \u0022languageId\u0022: \u0022en-US\u0022\r\n        },\r\n        \u0022targets\u0022: [\r\n          {\r\n            \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\r\n            \u0022identity\u0022: {\r\n              \u0022application\u0022: {\r\n                \u0022displayName\u0022: \u0022Test BOT\u0022,\r\n                \u0022id\u0022: \u00228A34A46B-3D17-4ADC-8DCE-DC4E7D572698\u0022\r\n              }\r\n            }\r\n          }\r\n        ],\r\n        \u0022requestedModalities\u0022: [ \u0022audio\u0022 ]\r\n      }\r\n    }\r\n  ]\r\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             }
@@ -66315,10 +66930,10 @@
                               "Id": "5d357439-2e0e-59c5-a492-81739b83398e",
                               "Type": 1,
                               "Name": "Reject an incoming call with \u0027Busy\u0027 reason",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/reject",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022reason\u0022: \u0022busy\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66326,8 +66941,8 @@
                               "Id": "c7b7ff10-50bb-563d-9107-98be5f492801",
                               "Type": 1,
                               "Name": "Reject an incoming call with \u0027None\u0027 reason",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://bot.contoso.com/api/call",
                               "Headers": {},
                               "Body": "",
                               "Children": [],
@@ -66345,10 +66960,10 @@
                               "Id": "8f06abd4-5bff-5c51-bfca-8f94c231a5b9",
                               "Type": 1,
                               "Name": "Forward a Call to a Target",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/redirect",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022application\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022test bot 2\u0022,\n          \u0022id\u0022: \u002222bfd41f-550e-477d-8789-f6f7bd2a5e8b\u0022\n        }\n      }\n    }\n  ],\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/api/calls/24701998-1a73-4d42-8085-bf46ed0ae039\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66356,10 +66971,10 @@
                               "Id": "d746b4e2-1de0-5182-9bcd-818c51b8f30b",
                               "Type": 1,
                               "Name": "Forward a call to multiple targets with simultaneous ring",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/redirect",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022test user\u0022,\n          \u0022id\u0022: \u002298da8a1a-1b87-452c-a713-65d3f10b1253\u0022\n        }\n      }\n    },\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022user\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022displayName\u0022: \u0022test user 2\u0022,\n          \u0022id\u0022: \u0022bf5aae9a-d11d-47a8-93b1-782504c9c3f3\u0022\n        }\n      }\n    }\n  ],\n  \u0022routingPolicies\u0022: [\n    \u0022disableForwarding\u0022\n  ],\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/api/calls/24701998-1a73-4d42-8085-bf46ed0ae039\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66367,10 +66982,10 @@
                               "Id": "c54441a8-645c-519a-bd44-b1b51e84c140",
                               "Type": 1,
                               "Name": "Forward a call to a PSTN number",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/redirect",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022targets\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n      \u0022identity\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022phone\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022id\u0022: \u0022\u002B12345678901\u0022\n        }\n      }\n    }\n  ],\n  \u0022callbackUri\u0022: \u0022https://bot.contoso.com/api/calls/24701998-1a73-4d42-8085-bf46ed0ae039\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             }
@@ -66386,10 +67001,10 @@
                               "Id": "7a129244-b749-536d-8446-9259dad6ee9c",
                               "Type": 1,
                               "Name": "Call transfer from a peer-to-peer call",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/transfer",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022transferTarget\u0022: {\n    \u0022endpointType\u0022: \u0022default\u0022,\n    \u0022identity\u0022: {\n      \u0022user\u0022: {\n        \u0022id\u0022: \u0022550fae72-d251-43ec-868c-373732c2704f\u0022,\n        \u0022displayName\u0022: \u0022Heidi Steen\u0022\n      }\n    }\n  }\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66397,10 +67012,10 @@
                               "Id": "7b2f5253-3927-5d32-9351-99094b461bfe",
                               "Type": 1,
                               "Name": "Consultative transfer from a peer-to-peer call",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/transfer",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022transferTarget\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n    \u0022endpointType\u0022: \u0022default\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n      \u0022user\u0022: {\n        \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n        \u0022id\u0022: \u0022550fae72-d251-43ec-868c-373732c2704f\u0022,\n        \u0022displayName\u0022: \u0022Heidi Steen\u0022\n      }\n    },\n    \u0022replacesCallId\u0022: \u0022e5d39592-99bd-4db8-bca8-30fb894ec51d\u0022\n  }\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66408,10 +67023,10 @@
                               "Id": "242158bd-4d9c-50d8-bab8-6a40c6cb3e8a",
                               "Type": 1,
                               "Name": "Call transfer from a peer-to-peer call to PSTN number",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/transfer",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022transferTarget\u0022: {\n    \u0022endpointType\u0022: \u0022default\u0022,\n    \u0022identity\u0022: {\n        \u0022phone\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022id\u0022: \u0022\u002B12345678901\u0022\n        }\n    },\n    \u0022languageId\u0022: \u0022languageId-value\u0022,\n    \u0022region\u0022: \u0022region-value\u0022\n  },\n  \u0022clientContext\u0022: \u00229e90d1c1-f61e-43e7-9f75-d420159aae08\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66419,10 +67034,10 @@
                               "Id": "aec22e0b-a58e-55f5-8cf6-c34fc11023e1",
                               "Type": 1,
                               "Name": "Consultative transfer from a peer-to-peer call to PSTN number",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/transfer",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022transferTarget\u0022: {\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.invitationParticipantInfo\u0022,\n    \u0022endpointType\u0022: \u0022default\u0022,\n    \u0022identity\u0022: {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.identitySet\u0022,\n        \u0022phone\u0022: {\n          \u0022@odata.type\u0022: \u0022#microsoft.graph.identity\u0022,\n          \u0022id\u0022: \u0022\u002B12345678901\u0022\n        }\n    },\n    \u0022languageId\u0022: \u0022en-us\u0022,\n    \u0022region\u0022: \u0022amer\u0022,\n    \u0022replacesCallId\u0022: \u0022e5d39592-99bd-4db8-bca8-30fb894ec51d\u0022\n  },\n  \u0022clientContext\u0022: \u00229e90d1c1-f61e-43e7-9f75-d420159aae08\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             },
@@ -66430,10 +67045,10 @@
                               "Id": "08348817-3de7-5008-ad3a-1f114c31db8d",
                               "Type": 1,
                               "Name": "Call transfer from a group call",
-                              "Method": "",
-                              "Url": "",
+                              "Method": "POST",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/transfer",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022transferTarget\u0022: {\n    \u0022endpointType\u0022: \u0022default\u0022,\n    \u0022identity\u0022: {\n      \u0022user\u0022: {\n        \u0022id\u0022: \u0022550fae72-d251-43ec-868c-373732c2704f\u0022,\n        \u0022displayName\u0022: \u0022Heidi Steen\u0022\n      }\n    },\n  },\n  \u0022transferee\u0022: {\n    \u0022identity\u0022: {\n      \u0022user\u0022: {\n        \u0022id\u0022: \u0022751f6800-3180-414d-bd94-333364659951\u0022,\n        \u0022tenantId\u0022: \u002272f988bf-86f1-41af-91ab-2d7cd011db47\u0022\n      }\n    },\n    \u0022participantId\u0022: \u0022909c6581-5130-43e9-88f3-fcb3582cde37\u0022\n  }\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             }
@@ -67463,69 +68078,6 @@
                       "Headers": {},
                       "Body": "",
                       "Children": [],
-                      "IsBuiltIn": true
-                    },
-                    {
-                      "Id": "03dec262-7bea-5018-8c03-c782d8bcee54",
-                      "Type": 0,
-                      "Name": "Get",
-                      "Children": [
-                        {
-                          "Id": "98efd5f6-17aa-5a40-8934-8722282be7b8",
-                          "Type": 1,
-                          "Name": "Get a callRecording for an online meeting",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "f68b8496-65d1-566a-84ba-70a73b69739b",
-                          "Type": 1,
-                          "Name": "Get a callRecording for an ad hoc call",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "785857a8-b2ee-5e20-9be5-e7015f3b9877",
-                          "Type": 1,
-                          "Name": "Get callRecording content for an online meeting",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "5b52d279-e1e1-549e-a6c0-2083e4ace19c",
-                          "Type": 1,
-                          "Name": "Get a callRecording content for an ad hoc call",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        },
-                        {
-                          "Id": "e3bdb893-68d0-5ae2-8cd7-301ef504a4ec",
-                          "Type": 1,
-                          "Name": "Get a callRecording for an online meeting from a corresponding transcript using contentCorrelationId",
-                          "Method": "",
-                          "Url": "",
-                          "Headers": {},
-                          "Body": "",
-                          "Children": [],
-                          "IsBuiltIn": true
-                        }
-                      ],
                       "IsBuiltIn": true
                     },
                     {

@@ -1342,7 +1342,8 @@ namespace Graph_Editor.Pages.SampleQuery
                 "lists", "pages", "webParts", "sets", "terms", "termStores",
                 "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults",
                 "userConfigurations", "teamsApps", "enabledApps", "detectionRules", "crossTenantMigrationJobs", "governanceInvitations",
-                "governanceRelationships", "governanceRequests", "governancePolicyTemplates"
+                "governanceRelationships", "governanceRequests", "governancePolicyTemplates", "calls", "shares", "pullPrintPrinters",
+                "lifecyclePolicies"
             };
             
             foreach (var endpoint in endpoints)
@@ -1389,7 +1390,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 "buckets",
                 "snapshots", "notes", "tasks",
                 "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps", "teams",
-                "distributionLists"
+                "distributionLists", "chats", "callRecords"
             };
 
             foreach (var endpoint in endpoints)
@@ -1397,7 +1398,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 // Pattern matches: /endpoint/[anything until next / or ? or end of string]
                 // [^/\?$]+ means one or more characters that are not /, ?, or $
                 // (?!createUploadSession|delete|\$ref) ensures the captured part is not "createUploadSession", "delete", or "$ref"
-                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules)([^/\?$]+)";
+                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls)([^/\?$]+)";
                 string replacement = $"/{endpoint}/{{id}}";
                 output = Regex.Replace(output, pattern, replacement, RegexOptions.IgnoreCase);
             }
