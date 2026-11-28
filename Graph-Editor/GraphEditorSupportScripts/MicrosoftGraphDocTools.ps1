@@ -22,6 +22,8 @@
 #   . .\MicrosoftGraphDocTools.ps1
 #   Connect-GitHubRepository -AccessToken "<token>"
 #   Get-CommitHistoryV2 -Date (Get-Date "2024-01-15")   # Recommended: PR-based
+#   Get-CommitHistoryV2 -Date (Get-Date "2024-01-15") -ExcludePullRequest 'microsoft-graph-docs-contrib#1234', 'microsoft-graph-docs#5678'
+#   Exclusions apply only to that invocation; invalid repository names or PR numbers cause an error.
 
 # Install required module if not available
 if (-not (Get-Module -ListAvailable -Name powershell-yaml)) {
@@ -272,8 +274,34 @@ function Get-CommitHistoryV2 {
     param (
         [Parameter(Mandatory = $true)]
         [DateTime]$Date,
-        [string]$LogPath = [System.IO.Path]::Combine([Environment]::GetFolderPath('MyDocuments'), 'Graph Editor', 'GraphEditorSupportScripts.log')
+        [string]$LogPath = [System.IO.Path]::Combine([Environment]::GetFolderPath('MyDocuments'), 'Graph Editor', 'GraphEditorSupportScripts.log'),
+        [string[]]$ExcludePullRequest
     )
+
+    $excludedPRs = @{}
+    if ($PSBoundParameters.ContainsKey('ExcludePullRequest')) {
+        if ($null -eq $ExcludePullRequest -or $ExcludePullRequest.Count -eq 0) {
+            throw "ExcludePullRequest must contain at least one entry in the form 'repository#number'."
+        }
+
+        foreach ($exclusion in $ExcludePullRequest) {
+            if ($exclusion -notmatch '\A([^#]+)#([0-9]+)\z') {
+                throw "Invalid ExcludePullRequest entry '$exclusion'. Expected 'repository#number'."
+            }
+
+            $excludedRepository = $Matches[1]
+            $excludedNumber = 0
+            if ($script:TargetRepositories -notcontains $excludedRepository -or
+                -not [int]::TryParse($Matches[2], [ref]$excludedNumber) -or $excludedNumber -le 0) {
+                throw "Invalid ExcludePullRequest entry '$exclusion'. Use a target repository and a positive PR number."
+            }
+
+            if (-not $excludedPRs.ContainsKey($excludedRepository)) {
+                $excludedPRs[$excludedRepository] = @{}
+            }
+            $excludedPRs[$excludedRepository][$excludedNumber] = $true
+        }
+    }
 
     # Check if access token is configured
     if ([string]::IsNullOrEmpty($global:AccessTokenCache)) {
@@ -325,7 +353,7 @@ function Get-CommitHistoryV2 {
             # Get closed PRs sorted by updated date
             $url = "https://api.github.com/repos/$Organization/$Repository/pulls?state=closed&sort=updated&direction=desc&per_page=$perPage&page=$page"
             Write-Host "  Fetching PR page $page..." -ForegroundColor DarkGray
-            $response = Invoke-GitHubApi -Uri $url -Method Get
+            $response = @(Invoke-GitHubApi -Uri $url -Method Get)
 
             if ($response -and $response.Count -gt 0) {
                 # Filter to only merged PRs
@@ -359,12 +387,19 @@ function Get-CommitHistoryV2 {
             }
         } while ($true)
 
+        if ($excludedPRs.ContainsKey($Repository)) {
+            $repositoryExclusions = $excludedPRs[$Repository]
+            $allPRs = @($allPRs | Where-Object {
+                -not $repositoryExclusions.ContainsKey([int]$_.number)
+            })
+        }
+
         # Exclude automated sync PRs.
         # These PRs are bot-generated for repository/branch synchronization and should not be reviewed here.
         if ($Repository -eq "microsoft-graph-docs-contrib" -or $Repository -eq "microsoft-graph-docs") {
             $beforeFilterCount = $allPRs.Count
             $excludedSyncPrNumbers = @()
-            $allPRs = $allPRs | Where-Object {
+            $allPRs = @($allPRs | Where-Object {
                 $authorLogin = if ($_.user -and $_.user.login) { [string]$_.user.login } else { "" }
                 $prTitle = if ($_.title) { [string]$_.title } else { "" }
                 $isBotAuthor = ($authorLogin -eq "learn-build-service-prod[bot]" -or $authorLogin -eq "learn-build-service-prod")
@@ -375,7 +410,7 @@ function Get-CommitHistoryV2 {
                     $excludedSyncPrNumbers += [int]$_.number
                 }
                 -not $isSyncPr
-            }
+            })
             $excludedSyncPrCount = $beforeFilterCount - $allPRs.Count
             if ($excludedSyncPrCount -gt 0) {
                 $formattedExcludedPrNumbers = ($excludedSyncPrNumbers | Sort-Object -Unique | ForEach-Object { "#$_" }) -join ', '
@@ -429,7 +464,7 @@ function Get-CommitHistoryV2 {
 
             do {
                 $filesUrl = "https://api.github.com/repos/$Organization/$Repository/pulls/$prNumber/files?per_page=$filePerPage&page=$filePage"
-                $filesResponse = Invoke-GitHubApi -Uri $filesUrl -Method Get
+                $filesResponse = @(Invoke-GitHubApi -Uri $filesUrl -Method Get)
 
                 if ($filesResponse -and $filesResponse.Count -gt 0) {
                     $prFiles += $filesResponse
