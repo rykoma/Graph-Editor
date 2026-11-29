@@ -69,6 +69,10 @@ If the Microsoft Store version is installed, it can conflict with the developmen
 
 Custom queries are available only in Debug builds for testing sample queries. They are not available in Release builds.
 
+### Sample query extraction evaluation
+
+The goal, checkpoints, and current progress are documented in [SAMPLE-QUERY-AUTOMATION.md](./Graph-Editor/SAMPLE-QUERY-AUTOMATION.md).
+
 ## Third-party libraries
 
 This application includes the following third-party library:

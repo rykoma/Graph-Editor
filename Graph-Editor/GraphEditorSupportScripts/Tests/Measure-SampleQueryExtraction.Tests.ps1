@@ -1,0 +1,423 @@
+$scriptPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'Measure-SampleQueryExtraction.ps1'
+. $scriptPath -ReportPath 'unused.json'
+if (-not ('Graph_Editor.Logic.SampleQueryNormalizer' -as [type])) {
+    Add-Type -Path (Join-Path $PSScriptRoot '..\..\Logic\SampleQueryNormalizer.cs')
+}
+
+Describe 'Reference request extraction' {
+    It 'associates HTTP tabs and response blocks with the correct examples' {
+        $markdown = @'
+## Examples
+### Example 1: Get a user
+#### Request
+# [HTTP](#tab/http)
+```http
+GET /users/{user-id}
+ConsistencyLevel: eventual
+```
+# [C#](#tab/csharp)
+```csharp
+// SDK example
+```
+#### Response
+```http
+HTTP/1.1 200 OK
+```
+### Example 2: Update a user
+#### Request
+```msgraph-interactive
+PATCH https://graph.microsoft.com/v1.0/users/{user-id}
+Content-Type: application/json
+
+{"displayName":"Example"}
+```
+#### Response
+```http
+HTTP/1.1 204 No Content
+```
+## Related content
+```http
+GET /not-an-example
+```
+'@
+        $parsed = Get-RequestExamples $markdown
+        $parsed.Status | Should Be 'ok'
+        $parsed.Examples.Count | Should Be 2
+        $parsed.Examples[0].Name | Should Be 'Get a user'
+        $parsed.Examples[0].Blocks.Count | Should Be 1
+        $parsed.Examples[1].Name | Should Be 'Update a user'
+        $request = ConvertFrom-HttpExample $parsed.Examples[1].Blocks[0].Lines
+        $request.Status | Should Be 'ok'
+        $request.Url | Should Be 'https://graph.microsoft.com/v1.0/users/${UserObjectId}'
+        $request.Body | Should Be '{"displayName":"Example"}'
+        $request.Headers.Count | Should Be 0
+    }
+
+    It 'keeps multiple requests in one example ambiguous' {
+        $parsed = Get-RequestExamples @'
+## Example
+### Request
+```http
+GET /me
+```
+```http
+GET /users
+```
+'@
+        $parsed.Examples.Count | Should Be 1
+        $parsed.Examples[0].Blocks.Count | Should Be 2
+    }
+
+    It 'ignores notification and nested response headings but resumes at a request heading' {
+        $parsed = Get-RequestExamples @'
+## Examples
+### Example 1: Reject a call
+##### Notification - incoming
+```http
+POST https://bot.contoso.com/api/calls
+```
+##### Request
+```http
+POST https://graph.microsoft.com/v1.0/communications/calls/123/reject
+```
+##### Response
+###### Response details
+```http
+HTTP/1.1 200 OK
+```
+'@
+        $parsed.Examples.Count | Should Be 1
+        $parsed.Examples[0].Name | Should Be 'Reject a call'
+        $parsed.Examples[0].Blocks.Count | Should Be 1
+        $parsed.Examples[0].Blocks[0].Line | Should Be 9
+    }
+
+    It 'accepts an unlabelled HTTP block only under a request heading' {
+        $parsed = Get-RequestExamples @'
+## Examples
+### Request
+```
+GET https://graph.microsoft.com/v1.0/users
+```
+### Response
+```
+POST https://bot.contoso.com/api/calls
+```
+'@
+        $parsed.Examples.Count | Should Be 1
+        $parsed.Examples[0].Blocks.Count | Should Be 1
+    }
+
+    It 'reports a missing section instead of inventing an example' {
+        (Get-RequestExamples '## HTTP request').Status | Should Be 'missing_examples_section'
+    }
+
+    It 'skips an empty Example section before the actual Examples section' {
+        $parsed = Get-RequestExamples @'
+## Example
+
+## Examples
+### Request
+```http
+GET /me
+```
+'@
+        $parsed.Status | Should Be 'ok'
+        $parsed.Examples.Count | Should Be 1
+        $parsed.Examples[0].Blocks[0].Line | Should Be 6
+    }
+
+    It 'flags multiple non-empty example sections instead of silently ignoring one' {
+        $parsed = Get-RequestExamples @'
+## Example
+### Request
+```http
+GET /me
+```
+## Examples
+### Request
+```http
+GET /users
+```
+'@
+        $parsed.Status | Should Be 'multiple_examples_sections'
+    }
+
+    It 'reports binary placeholders for review' {
+        $result = ConvertFrom-HttpExample @('PUT /me/photo/$value', 'Content-Type: image/jpeg', '', '<Image>')
+        $result.Status | Should Be 'binary_body_needs_review'
+    }
+
+    It 'does not silently accept multiple requests in a request line' {
+        $result = ConvertFrom-HttpExample @('GET /users HTTP/1.1')
+        $result.Status | Should Be 'unsupported_request_line'
+    }
+
+    It 'accepts spaces in OData expressions and normalizes the URL' {
+        $result = ConvertFrom-HttpExample @("GET /users?`$filter=displayName eq 'Ada'")
+        $result.Status | Should Be 'ok'
+        $result.Url | Should Be "https://graph.microsoft.com/v1.0/users?`$filter=displayName eq 'Ada'"
+    }
+
+    It 'parses headers after a blank line following the request line' {
+        $result = ConvertFrom-HttpExample @('POST /me/sendMail', '', 'Content-Type: application/json', 'ConsistencyLevel: eventual', '', '{"message":{}}')
+        $result.Status | Should Be 'ok'
+        $result.Headers.Count | Should Be 1
+        $result.Headers['ConsistencyLevel'] | Should Be 'eventual'
+        $result.Body | Should Be '{"message":{}}'
+    }
+
+    It 'parses a request body without headers' {
+        $result = ConvertFrom-HttpExample @('POST /me/sendMail', '', '{"message":{}}')
+        $result.Status | Should Be 'ok'
+        $result.Headers.Count | Should Be 0
+        $result.Body | Should Be '{"message":{}}'
+    }
+
+    It 'retains a JSON body without a separator but flags it for review' {
+        $result = ConvertFrom-HttpExample @('POST /me/sendMail', '{"message":{}}')
+        $result.Status | Should Be 'ok'
+        $result.Body | Should Be '{"message":{}}'
+        ($result.Warnings -contains 'missing_header_body_separator') | Should Be $true
+    }
+
+    It 'flags replacement of a literal path segment and retains the original URL' {
+        $result = ConvertFrom-HttpExample @('GET /admin/teams/telephoneNumberManagement/numberAssignments')
+        $result.OriginalUrl | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments'
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/{id}/numberAssignments'
+        ($result.Warnings -contains 'literal_path_segment_replaced') | Should Be $true
+    }
+
+    It 'flags literal dates but not GUID or placeholder substitutions' {
+        $result = ConvertFrom-HttpExample @('POST /groups/12345678-1234-1234-1234-123456789abc', 'Content-Type: application/json', '', '{"date":"2025-03-01"}')
+        ($result.Warnings -contains 'literal_date_needs_review') | Should Be $true
+        ($result.Warnings -contains 'literal_path_segment_replaced') | Should Be $false
+    }
+
+    It 'flags ISO 8601 date-times in request bodies and URLs' {
+        $body = ConvertFrom-HttpExample @('POST /me/events', '', '{"dateTime":"2019-12-02T18:00:00"}')
+        $url = ConvertFrom-HttpExample @('GET /me/events?$filter=start/dateTime ge 2019-12-02T18:00:00Z')
+        ($body.Warnings -contains 'literal_date_needs_review') | Should Be $true
+        ($url.Warnings -contains 'literal_date_needs_review') | Should Be $true
+    }
+
+    It 'flags GUIDs and email addresses left after normalization' {
+        $result = ConvertFrom-HttpExample @('POST /webinars/12345678-1234-1234-1234-123456789abc@12345678-1234-1234-1234-123456789abc/presenters', 'Content-Type: application/json', '', '{"id":"12345678-1234-1234-1234-123456789abc","email":"unknown@example.com"}')
+        ($result.Warnings -contains 'literal_guid_in_url_needs_review') | Should Be $true
+        ($result.Warnings -contains 'literal_guid_in_body_needs_review') | Should Be $true
+        ($result.Warnings -contains 'literal_email_needs_review') | Should Be $true
+    }
+
+    It 'flags GET requests with bodies and invalid JSON for review' {
+        $result = ConvertFrom-HttpExample @('GET /me', 'Content-Type: application/json', '', '{"name": "example" // comment', '}')
+        ($result.Warnings -contains 'get_with_body_needs_review') | Should Be $true
+        ($result.Warnings -contains 'invalid_json_needs_review') | Should Be $true
+    }
+
+    It 'flags binary content types even if the body is a filename' {
+        $result = ConvertFrom-HttpExample @('PUT /appCatalogs/teamsApps/123', 'Content-Type: application/zip', '', 'app.zip')
+        ($result.Warnings -contains 'binary_content_type_needs_review') | Should Be $true
+    }
+
+    It 'compares normalized request fields and case-insensitive header names' {
+        $request = ConvertFrom-HttpExample @('GET /users/{user-id}', 'ConsistencyLevel: eventual')
+        $expected = [pscustomobject]@{
+            Method = 'GET'
+            Url = 'https://graph.microsoft.com/v1.0/users/${UserObjectId}'
+            Body = ''
+            Headers = [pscustomobject]@{ consistencylevel = 'eventual' }
+        }
+        $differences = Compare-Request $expected $request
+        $differences.Count | Should Be 0
+        $expected.Body = 'different'
+        $differences = Compare-Request $expected $request
+        $differences[0] | Should Be 'Body'
+    }
+}
+
+Describe 'TOC traversal' {
+    It 'preserves distinct placements for the same source file' {
+        Mock Get-RepositoryFile {
+            param($Path, $Revision)
+            if ($Path -eq 'api-reference/v1.0/toc.yml') {
+                return @'
+items:
+- name: API v1.0 reference
+  items:
+  - name: First
+    items:
+    - name: List
+      href: ../../api/shared.md
+  - name: Second
+    items:
+    - name: List
+      href: ../../api/shared.md
+'@
+            }
+            throw "Unexpected path: $Path"
+        }
+        Import-Module powershell-yaml
+        $pages = @(Get-TocPages 'abc')
+        $pages.Count | Should Be 2
+        ($pages[0].Path -join '/') | Should Be 'v1.0/First/List'
+        ($pages[1].Path -join '/') | Should Be 'v1.0/Second/List'
+        $pages[0].Source | Should Be $pages[1].Source
+    }
+
+    It 'keeps a page that has both its own reference and nested items' {
+        Mock Get-RepositoryFile {
+            return @'
+items:
+- name: API v1.0 reference
+  items:
+  - name: Parent
+    href: ../../api/parent.md
+    items:
+    - name: Child
+      href: ../../api/child.md
+'@
+        }
+        Import-Module powershell-yaml
+        $pages = @(Get-TocPages 'abc')
+        $pages.Count | Should Be 2
+        @($pages | Where-Object { $_.Source -eq 'api-reference/v1.0/api/parent.md' }).Count | Should Be 1
+        @($pages | Where-Object { $_.Source -eq 'api-reference/v1.0/api/child.md' }).Count | Should Be 1
+    }
+}
+
+Describe 'End-to-end comparison' {
+    It 'reports matching and unmatched examples without modifying the built-in data' {
+        Mock Get-TocPages {
+            return [pscustomobject]@{
+                Path = @('v1.0', 'Users', 'User', 'List')
+                Source = 'api-reference/v1.0/api/test.md'
+            }
+        }
+        Mock Get-RepositoryFile {
+            return @'
+## Examples
+### Example 1: Get all users
+#### Request
+```http
+GET https://graph.microsoft.com/v1.0/users
+```
+### Example 2: A new example
+#### Request
+```http
+GET https://graph.microsoft.com/v1.0/me
+```
+'@
+        }
+        $reportPath = Join-Path $TestDrive 'comparison.json'
+        $revision = 'a' * 40
+        $before = (Get-FileHash (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json')).Hash
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 1 -Seed 1 -Revision $revision | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        $report.SelectedPagePlacements | Should Be 1
+        $report.SchemaVersion | Should Be 2
+        $report.ExtractorSha256 | Should Be (Get-FileHash $scriptPath -Algorithm SHA256).Hash
+        @($report.Results | Where-Object Status -eq 'match').Count | Should Be 1
+        @($report.Results | Where-Object Status -eq 'matching_query_count_0').Count | Should Be 1
+        @($report.Results | Where-Object Status -eq 'existing_query_unmatched').Count | Should BeGreaterThan 0
+        (Get-FileHash (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json')).Hash | Should Be $before
+    }
+
+    It 'does not classify a binary sample as a complete match' {
+        Mock Get-TocPages {
+            return [pscustomobject]@{ Path = @('v1.0', 'Photo'); Source = 'api-reference/v1.0/api/test.md' }
+        }
+        Mock Get-QueryIndex {
+            $node = [pscustomobject]@{
+                Id = 'test'
+                Type = 1
+                Name = 'Photo'
+                Method = 'PUT'
+                Url = 'https://graph.microsoft.com/v1.0/me/photo/$value'
+                BinaryBodyRequired = $true
+                Children = @()
+            }
+            return @{ ("v1.0`0Photo") = @($node) }
+        }
+        Mock Get-RepositoryFile {
+            return @'
+## Examples
+### Request
+```http
+PUT /me/photo/$value
+```
+'@
+        }
+        $reportPath = Join-Path $TestDrive 'binary.json'
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 1 -Seed 1 -Revision ('a' * 40) | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        $report.Results[0].Status | Should Be 'binary_body_needs_review'
+    }
+
+    It 'retains a reviewable candidate for an unimplemented query' {
+        Mock Get-TocPages {
+            return [pscustomobject]@{ Path = @('v1.0', 'Example'); Source = 'api-reference/v1.0/api/test.md' }
+        }
+        Mock Get-QueryIndex {
+            $node = [pscustomobject]@{
+                Id = 'pending'
+                Type = 1
+                Name = 'Example'
+                Method = ''
+                Url = ''
+                Children = @()
+            }
+            return @{ ("v1.0`0Example") = @($node) }
+        }
+        Mock Get-RepositoryFile {
+            return @'
+# Page title
+
+## Examples
+### Request
+```http
+GET /me
+```
+'@
+        }
+        $reportPath = Join-Path $TestDrive 'candidate.json'
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 1 -Seed 1 -Revision ('a' * 40) | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        $report.Results[0].Status | Should Be 'existing_query_unimplemented'
+        $report.Results[0].QueryId | Should Be 'pending'
+        $report.Results[0].SourceLine | Should Be 6
+        $report.Results[0].Candidate.Url | Should Be 'https://graph.microsoft.com/v1.0/me'
+    }
+
+    It 'does not treat a matching but unsafe normalization as a clean match' {
+        Mock Get-TocPages {
+            return [pscustomobject]@{ Path = @('v1.0', 'Action'); Source = 'api-reference/v1.0/api/test.md' }
+        }
+        Mock Get-QueryIndex {
+            $node = [pscustomobject]@{
+                Id = 'action'
+                Type = 1
+                Name = 'Action'
+                Method = 'POST'
+                Url = 'https://graph.microsoft.com/v1.0/admin/teams/{id}/numberAssignments/{id}'
+                Headers = [pscustomobject]@{}
+                Body = ''
+                Children = @()
+            }
+            return @{ ("v1.0`0Action") = @($node) }
+        }
+        Mock Get-RepositoryFile {
+            return @'
+## Examples
+### Request
+```http
+POST /admin/teams/telephoneNumberManagement/numberAssignments/updateNumber
+```
+'@
+        }
+        $reportPath = Join-Path $TestDrive 'unsafe-match.json'
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 1 -Seed 1 -Revision ('a' * 40) | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        $report.Results[0].Status | Should Be 'match_needs_review'
+        $report.Results[0].Candidate.OriginalUrl | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/updateNumber'
+    }
+}
