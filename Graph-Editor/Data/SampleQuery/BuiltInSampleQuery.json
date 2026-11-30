@@ -76875,10 +76875,10 @@
                       "Id": "e2d299de-78b0-5146-9ce7-73c432657cb2",
                       "Type": 1,
                       "Name": "Update the default governance policy template",
-                      "Method": "DELETE",
-                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/{id}",
+                      "Method": "PATCH",
+                      "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/default",
                       "Headers": {},
-                      "Body": "",
+                      "Body": "{\n  \u0022multiTenantApplicationsToProvision\u0022: [\n    {\n        \u0022appId\u0022: \u002266667777-aaaa-8888-bbbb-9999cccc0000\u0022,\n        \u0022objectId\u0022: \u0022cccccccc-2222-3333-4444-dddddddddddd\u0022,\n        \u0022displayName\u0022: \u0022Mega Monitor\u0022,\n        \u0022requiredResourceAccesses\u0022: [\n            {\n              \u0022resourceAppId\u0022: \u002200000003-0000-0000-c000-000000000000\u0022,\n              \u0022permissions\u0022: [\n              {\n                \u0022id\u0022: \u0022633e0fce-8c58-4cfb-9495-12bbd5a24f7c\u0022,\n                \u0022name\u0022: \u0022Policy.Read.ConditionalAccess\u0022,\n                \u0022type\u0022: \u0022scope\u0022\n              },\n              {\n                \u0022id\u0022: \u0022e1fe6dd8-ba31-4d61-89e7-88639da4683d\u0022,\n                \u0022name\u0022: \u0022User.Read\u0022,\n                \u0022type\u0022: \u0022scope\u0022\n              }\n              ]\n            }\n        ]\n    }\n  ],\n  \u0022delegatedAdministrationRoleAssignments\u0022: [\n    {\n        \u0022roleTemplates\u0022: [\n            {\n                \u0022id\u0022: \u0022f2ef992c-3afb-46b9-b7cf-a126ee74c451\u0022,\n                \u0022name\u0022: \u0022Global Reader\u0022\n            }\n        ],\n        \u0022group\u0022: {\n            \u0022id\u0022: \u0022ffffffff-5555-6666-7777-aaaaaaaaaaaa\u0022\n        }\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
