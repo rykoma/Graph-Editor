@@ -66942,9 +66942,9 @@
                               "Type": 1,
                               "Name": "Reject an incoming call with \u0027None\u0027 reason",
                               "Method": "POST",
-                              "Url": "https://bot.contoso.com/api/call",
+                              "Url": "https://graph.microsoft.com/v1.0/communications/calls/{id}/reject",
                               "Headers": {},
-                              "Body": "",
+                              "Body": "{\n  \u0022reason\u0022: \u0022none\u0022\n}",
                               "Children": [],
                               "IsBuiltIn": true
                             }
