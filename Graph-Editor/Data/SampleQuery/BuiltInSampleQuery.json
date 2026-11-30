@@ -63936,10 +63936,10 @@
               "Id": "f7807822-5d02-5843-8048-d5a3ed441758",
               "Type": 1,
               "Name": "Create permission",
-              "Method": "GET",
-              "Url": "https://graph.microsoft.com/v1.0/sites/{id}/lists/{id}/items/{id}/permissions",
+              "Method": "POST",
+              "Url": "https://graph.microsoft.com/v1.0/sites/{hostname},{id}/lists/{id}/items/{id}/permissions",
               "Headers": {},
-              "Body": "",
+              "Body": "{\n  \u0022grantedToV2\u0022: {\n    \u0022application\u0022: {\n      \u0022id\u0022: \u002289ea5c94-7736-4e25-95ad-3fa95f62b66e\u0022,\n      \u0022displayName\u0022: \u0022Contoso Time Manager App\u0022\n    }\n  },\n  \u0022roles\u0022: [\u0022write\u0022]\n}",
               "Children": [],
               "IsBuiltIn": true
             }
