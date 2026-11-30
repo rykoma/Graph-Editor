@@ -181,11 +181,29 @@ GET /users
         ($result.Warnings -contains 'missing_header_body_separator') | Should Be $true
     }
 
-    It 'flags replacement of a literal path segment and retains the original URL' {
+    It 'preserves the telephone number management route' {
         $result = ConvertFrom-HttpExample @('GET /admin/teams/telephoneNumberManagement/numberAssignments')
         $result.OriginalUrl | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments'
-        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/{id}/numberAssignments'
-        ($result.Warnings -contains 'literal_path_segment_replaced') | Should Be $true
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments'
+        ($result.Warnings -contains 'literal_path_segment_replaced') | Should Be $false
+    }
+
+    It 'preserves the getAllRetainedMessages action route' {
+        $result = ConvertFrom-HttpExample @('GET /teams/8b081ef6-4792-4def-b2c9-c363a1bf41d5/channels/getAllRetainedMessages')
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/teams/{id}/channels/getAllRetainedMessages'
+    }
+
+    It 'preserves the getAllMessages action in regular and delta routes' {
+        $result = ConvertFrom-HttpExample @('GET /users/0b4f1cf6-54c8-4820-bbb7-2a1f4257ade5/chats/getAllMessages?$top=2')
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/users/{id}/chats/getAllMessages?$top=2'
+
+        $deltaResult = ConvertFrom-HttpExample @('GET /users/5ed12dd6-24f8-4777-be3d-0d234e06cefa/chats/getAllMessages/delta?$deltatoken=token')
+        $deltaResult.Url | Should Be 'https://graph.microsoft.com/v1.0/users/{id}/chats/getAllMessages/delta?$deltatoken=token'
+    }
+
+    It 'preserves the add action in a table columns route' {
+        $result = ConvertFrom-HttpExample @('POST /me/drive/items/{id}/workbook/tables/{id|name}/columns/add')
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/me/drive/items/{id}/workbook/tables/{id|name}/columns/add'
     }
 
     It 'flags literal dates but not GUID or placeholder substitutions' {
@@ -388,7 +406,7 @@ GET /me
         $report.Results[0].Candidate.Url | Should Be 'https://graph.microsoft.com/v1.0/me'
     }
 
-    It 'does not treat a matching but unsafe normalization as a clean match' {
+    It 'does not treat an unrecognized literal path replacement as a clean match' {
         Mock Get-TocPages {
             return [pscustomobject]@{ Path = @('v1.0', 'Action'); Source = 'api-reference/v1.0/api/test.md' }
         }
@@ -398,7 +416,7 @@ GET /me
                 Type = 1
                 Name = 'Action'
                 Method = 'POST'
-                Url = 'https://graph.microsoft.com/v1.0/admin/teams/{id}/numberAssignments/{id}'
+                Url = 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/{id}'
                 Headers = [pscustomobject]@{}
                 Body = ''
                 Children = @()
@@ -410,7 +428,7 @@ GET /me
 ## Examples
 ### Request
 ```http
-POST /admin/teams/telephoneNumberManagement/numberAssignments/updateNumber
+POST /admin/teams/telephoneNumberManagement/numberAssignments/customOperation
 ```
 '@
         }
@@ -418,6 +436,6 @@ POST /admin/teams/telephoneNumberManagement/numberAssignments/updateNumber
         Invoke-Measurement -ReportPath $reportPath -MaxPages 1 -Seed 1 -Revision ('a' * 40) | Out-Null
         $report = Get-Content $reportPath -Raw | ConvertFrom-Json
         $report.Results[0].Status | Should Be 'match_needs_review'
-        $report.Results[0].Candidate.OriginalUrl | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/updateNumber'
+        $report.Results[0].Candidate.OriginalUrl | Should Be 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/customOperation'
     }
 }
