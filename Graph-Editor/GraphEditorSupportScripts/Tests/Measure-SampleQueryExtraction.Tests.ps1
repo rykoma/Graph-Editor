@@ -206,6 +206,76 @@ GET /users
         $result.Url | Should Be 'https://graph.microsoft.com/v1.0/me/drive/items/{id}/workbook/tables/{id|name}/columns/add'
     }
 
+    It 'preserves inbox only when requesting message rules' {
+        $result = ConvertFrom-HttpExample @('GET /me/mailFolders/inbox/messageRules')
+        $result.Url | Should Be 'https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messageRules'
+        ($result.Warnings -contains 'literal_path_segment_replaced') | Should Be $false
+
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('https://graph.microsoft.com/v1.0/me/mailFolders/inbox') |
+            Should Be 'https://graph.microsoft.com/v1.0/me/mailFolders/{id}'
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('https://graph.microsoft.com/v1.0/me/mailFolders/sentItems/messageRules') |
+            Should Be 'https://graph.microsoft.com/v1.0/me/mailFolders/{id}/messageRules'
+    }
+
+    It 'preserves operation names while normalizing resource IDs' {
+        $cases = @(
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/teams/e4183b04-c9a2-417c-bde4-70e3ee46a6dc/members/remove'
+                Expected = 'https://graph.microsoft.com/v1.0/teams/{id}/members/remove'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/archive'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/archive'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/unfavorite'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/unfavorite'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/markUnread'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/messages/markUnread'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/users/b4c80c57-5c59-4a3d-912a-a83985988b82/calendars/permanentDelete'
+                Expected = 'https://graph.microsoft.com/v1.0/users/{id}/calendars/permanentDelete'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/b0073e4e-4184-41c6-9eb7-8c8cc3e2288b/noncustodialdatasources/applyHold'
+                Expected = 'https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{id}/noncustodialdatasources/applyHold'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/assignNumber'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/assignNumber'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/unassignNumber'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/teams/telephoneNumberManagement/numberAssignments/unassignNumber'
+            },
+            @{
+                Input = "https://graph.microsoft.com/v1.0/admin/teams/policy/getPolicyId(type='TeamsMeetingPolicy',name='AllOn')"
+                Expected = "https://graph.microsoft.com/v1.0/admin/teams/policy/getPolicyId(type='TeamsMeetingPolicy',name='AllOn')"
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/teams/policy/userAssignments/unassign'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/teams/policy/userAssignments/unassign'
+            },
+            @{
+                Input = 'https://graph.microsoft.com/v1.0/admin/teams/userConfigurations/5c802b19-3600-83f1-1767-7b9edc7f38ab'
+                Expected = 'https://graph.microsoft.com/v1.0/admin/teams/userConfigurations/{id}'
+            }
+        )
+
+        foreach ($case in $cases) {
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($case.Input) | Should Be $case.Expected
+        }
+    }
+
+    It 'normalizes the encoded Teams chat ID after excluding teams from generic entry ID replacement' {
+        $url = 'https://graph.microsoft.com/v1.0/teams/19%5bd86ec7f6b247d3b9e519b0bfef5d03%40thread.v2/channels/19:abc@thread.v2/messages/123'
+        $expected = 'https://graph.microsoft.com/v1.0/teams/{id}/channels/{id}/messages/{id}'
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url) | Should Be $expected
+    }
+
     It 'flags literal dates but not GUID or placeholder substitutions' {
         $result = ConvertFrom-HttpExample @('POST /groups/12345678-1234-1234-1234-123456789abc', 'Content-Type: application/json', '', '{"date":"2025-03-01"}')
         ($result.Warnings -contains 'literal_date_needs_review') | Should Be $true
