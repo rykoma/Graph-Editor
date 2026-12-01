@@ -206,6 +206,7 @@ namespace Graph_Editor.Logic
             output = output.Replace("/instances/{accessReviewInstanceId}", "/instances/{id}");
             output = output.Replace("/detectionRules/office-encoded-powershell", "/detectionRules/{id}");
             output = output.Replace("/relatedTenants/{relatedTenantId}", "/relatedTenants/{id}");
+            output = output.Replace("/teams/19%5bd86ec7f6b247d3b9e519b0bfef5d03%40thread.v2", "/teams/{id}");
             output = output.Replace("Pacific Standard Time", "${LocalTimeZone}").Replace("Eastern Standard Time", "${LocalTimeZone}");
             output = output.Replace("AdeleV@contoso.com", "${SampleInternalUser1Address}", true, null).Replace("Adele Vance", "${SampleInternalUser1Name}");
             output = output.Replace("samanthab@contoso.com", "${SampleInternalUser2Address}", true, null).Replace("Samantha Booth", "${SampleInternalUser2Name}");
@@ -332,7 +333,7 @@ namespace Graph_Editor.Logic
                 "documentSetVersions", "horizontalSections", "columns",
                 "buckets",
                 "snapshots", "notes", "tasks",
-                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps", "teams",
+                "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps",
                 "distributionLists", "chats", "callRecords"
             };
 
@@ -341,7 +342,7 @@ namespace Graph_Editor.Logic
                 // Pattern matches: /endpoint/[anything until next / or ? or end of string]
                 // [^/\?$]+ means one or more characters that are not /, ?, or $
                 // (?!createUploadSession|delete|\$ref) ensures the captured part is not "createUploadSession", "delete", or "$ref"
-                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add)([^/\?$]+)";
+                string pattern = $@"/{endpoint}/(?!createUploadSession|delete|\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add|remove|archive|unfavorite|markUnread|permanentDelete|applyHold|assignNumber|unassignNumber)([^/\?$]+)";
                 string replacement = $"/{endpoint}/{{id}}";
                 output = Regex.Replace(output, pattern, replacement, RegexOptions.IgnoreCase);
             }
