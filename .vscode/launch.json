@@ -7,6 +7,18 @@
       "request": "launch",
       "debuggerType": "coreclr",
       "preLaunchTask": "build Graph Editor (Debug x64)"
+    },
+    {
+      "name": "Graph Editor (WinApp project)",
+      "type": "winapp",
+      "request": "launch",
+      "debuggerType": "coreclr",
+      "input": "${workspaceFolder}\\Graph-Editor\\Graph-Editor.csproj",
+      "configuration": "Debug",
+      "runtime": "win-x64",
+      "properties": {
+        "Platform": "x64"
+      }
     }
   ]
 }

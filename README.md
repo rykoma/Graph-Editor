@@ -59,9 +59,12 @@ Use Windows x64 with the .NET 10 SDK installed.
 
 1. Open the repository root folder in Visual Studio Code.
 2. Install the recommended **C# Dev Kit** and **WinApp** extensions.
-3. In **Run and Debug**, select **Graph Editor (WinApp)** and press **F5**.
+3. In **Run and Debug**, select a configuration and press **F5**:
 
-F5 builds the project in Debug x64, launches it with package identity using WinApp, and attaches the C# debugger.
+   - **Graph Editor (WinApp)**: A VS Code task builds the project in Debug x64 before WinApp starts. Select the run target if prompted.
+   - **Graph Editor (WinApp project)**: WinApp builds the specified project in Debug x64 with the `win-x64` runtime identifier.
+
+Both configurations launch the app with package identity and attach the C# debugger.
 
 The project currently targets .NET 8, so the .NET 8 runtime is also required until the target is upgraded to .NET 10.
 
