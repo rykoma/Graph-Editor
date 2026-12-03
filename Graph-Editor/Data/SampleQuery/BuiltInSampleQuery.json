@@ -34048,9 +34048,9 @@
                   "IsBuiltIn": true
                 },
                 {
-                  "Id": "8b9a761f-63cd-54b1-800c-29feb9372e64",
+                  "Id": "cb3275cb-6bc4-535d-9e6c-2888ac1c9b7b",
                   "Type": 1,
-                  "Name": "Completing a file (deferCommit is false)",
+                  "Name": "Completing a file (deferCommit is true)",
                   "Method": "POST",
                   "Url": "https://sn3302.up.1drv.com/up/fe6987415ace7X4e1eF866337",
                   "Headers": {},
@@ -42333,9 +42333,9 @@
                                   "IsBuiltIn": true
                                 },
                                 {
-                                  "Id": "7d01f412-82d9-565a-94fd-c67e2ad92646",
+                                  "Id": "dc6a5d72-8df5-5cfc-ab80-54d4db81687a",
                                   "Type": 1,
-                                  "Name": "List the task reports for a workflow",
+                                  "Name": "List task reports with selected properties",
                                   "Method": "GET",
                                   "Url": "https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows/{id}/taskReports?$select=id,failedUsersCount,processingStatus,successfulUsersCount,totalUsersCount,unprocessedUsersCount,taskDefinition,taskProcessingResults",
                                   "Headers": {},
@@ -68502,9 +68502,9 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "141c9a42-cc85-5eb1-b198-12b0b2f990bb",
+                      "Id": "cc8ba004-1be4-5616-9a52-459b9664a2f7",
                       "Type": 1,
-                      "Name": "Get the presence information of another user",
+                      "Name": "Get another user\u0027s presence using the users endpoint",
                       "Method": "",
                       "Url": "",
                       "Headers": {},
@@ -68513,9 +68513,9 @@
                       "IsBuiltIn": true
                     },
                     {
-                      "Id": "141c9a42-cc85-5eb1-b198-12b0b2f990bb",
+                      "Id": "4992d1ff-3766-5ea4-bf62-b9d03acf423b",
                       "Type": 1,
-                      "Name": "Get the presence information of another user",
+                      "Name": "Get another user\u0027s presence using the communications endpoint",
                       "Method": "",
                       "Url": "",
                       "Headers": {},
