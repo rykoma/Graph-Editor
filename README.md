@@ -55,7 +55,7 @@ The App Library feature for managing multiple Microsoft Entra ID application reg
 
 ### Visual Studio Code
 
-Use Windows x64 with the .NET 10 SDK installed.
+Use Windows x64 with the .NET 10 SDK installed. The repository's `global.json` selects the latest installed .NET 10 SDK feature band and patch.
 
 1. Open the repository root folder in Visual Studio Code.
 2. Install the recommended **C# Dev Kit** and **WinApp** extensions.
@@ -67,8 +67,6 @@ Use Windows x64 with the .NET 10 SDK installed.
 Both configurations launch the app with package identity and attach the C# debugger.
 
 Debug builds disable MSIX package signing; use a signing certificate when creating a package for distribution.
-
-The project currently targets .NET 8, so the .NET 8 runtime is also required until the target is upgraded to .NET 10.
 
 If the Microsoft Store version is installed, it can conflict with the development package because they share the same package identity. Back up any data you need and uninstall the Store version before debugging.
 
