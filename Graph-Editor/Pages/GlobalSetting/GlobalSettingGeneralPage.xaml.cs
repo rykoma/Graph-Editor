@@ -13,8 +13,8 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 using Windows.Storage.AccessCache;
-using Windows.Storage.Pickers;
 using Windows.Storage;
+using Microsoft.UI;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -36,9 +36,7 @@ namespace Graph_Editor.Pages.GlobalSetting
             ToggleSwitch_EnableRequestAndResponseLogging.IsOn = GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_RequestAndResponseLoggingEnabled, false);
             ToggleSwitch_EnableRequestAndResponseLogging.Toggled += ToggleSwitch_EnableRequestAndResponseLogging_Toggled;
 
-            string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            string defaultRequestAndResponseLoggingFolderPath = Path.Join(documentsPath, "Graph Editor");
-            TextBlock_LogFolderPathValue.Text = GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_RequestAndResponseLoggingFolderPath, defaultRequestAndResponseLoggingFolderPath);
+            TextBlock_LogFolderPathValue.Text = GraphEditorApplication.GetRequestAndResponseLoggingFolderPath();
 
             ToggleSwitch_DisableRequestAndResponseLoggingWhenAppRestart.IsOn = GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_DisableRequestAndResponseLoggingWhenAppRestart, true);
             ToggleSwitch_DisableRequestAndResponseLoggingWhenAppRestart.Toggled += ToggleSwitch_DisableRequestAndResponseLoggingWhenAppRestart_Toggled;
@@ -139,28 +137,22 @@ namespace Graph_Editor.Pages.GlobalSetting
 
         private async void Button_PickLogFolderPath_Click(object sender, RoutedEventArgs e)
         {
-            // Create a folder picker
-            FolderPicker openPicker = new Windows.Storage.Pickers.FolderPicker();
-
-            // Retrieve the window handle (HWND) of the main window.
             var window = (Application.Current as App)?.MainWindowAccessor;
             var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(window);
-
-            // Initialize the folder picker with the window handle (HWND).
-            WinRT.Interop.InitializeWithWindow.Initialize(openPicker, hWnd);
-
-            // Set options
-            openPicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-            openPicker.FileTypeFilter.Add("*");
-            
-            // Open the picker for the user to pick a folder
-            StorageFolder folder = await openPicker.PickSingleFolderAsync();
-            if (folder != null)
+            string currentPath = GraphEditorApplication.GetRequestAndResponseLoggingFolderPath();
+            string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            var openPicker = new Microsoft.Windows.Storage.Pickers.FolderPicker(Win32Interop.GetWindowIdFromWindow(hWnd))
             {
-                StorageApplicationPermissions.FutureAccessList.AddOrReplace("PickedFolderToken", folder);
-                TextBlock_LogFolderPathValue.Text = folder.Path;
+                SuggestedFolder = Directory.Exists(currentPath) ? currentPath : documentsPath,
+                SuggestedStartLocation = Microsoft.Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary
+            };
 
-                // Save the log folder path setting
+            var result = await openPicker.PickSingleFolderAsync();
+            if (result != null)
+            {
+                StorageFolder folder = await StorageFolder.GetFolderFromPathAsync(result.Path);
+                StorageApplicationPermissions.FutureAccessList.AddOrReplace("PickedFolderToken", folder);
+                TextBlock_LogFolderPathValue.Text = result.Path;
                 GraphEditorApplication.SaveSetting(GraphEditorApplication.Settings.GlobalSetting_RequestAndResponseLoggingFolderPath, TextBlock_LogFolderPathValue.Text);
             }
         }

@@ -44,6 +44,7 @@ namespace Graph_Editor.Pages.MainEditor
         public MainEditorContainer()
         {
             this.InitializeComponent();
+            MainEditorLoggingHandler.LogWriteCompleted += OnLogWriteCompleted;
 
             // Create cached pages.
             string[] mainEditorPages = new string[]
@@ -102,6 +103,28 @@ namespace Graph_Editor.Pages.MainEditor
             GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Resources", "Message_Ready"));
 
             AutoSuggestBox_RequestUrl.Focus(FocusState.Pointer);
+        }
+
+        private void OnLogWriteCompleted(string folderPath, Exception error)
+        {
+            if (!DispatcherQueue.TryEnqueue(() =>
+            {
+                if (error == null)
+                {
+                    InfoBar_LogWriteFailure.IsOpen = false;
+                }
+                else
+                {
+                    InfoBar_LogWriteFailure.Title = GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorContainer", "Message_LogWriteFailedTitle");
+                    InfoBar_LogWriteFailure.Message = string.Format(
+                        GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorContainer", "Message_LogWriteFailed"),
+                        folderPath, error.Message);
+                    InfoBar_LogWriteFailure.IsOpen = true;
+                }
+            }))
+            {
+                System.Diagnostics.Debug.WriteLine("Could not display the log write result.");
+            }
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)

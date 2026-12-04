@@ -330,9 +330,16 @@ namespace Graph_Editor
             return availaleTips.ElementAt(randomIndex);
         }
 
+        internal static string GetRequestAndResponseLoggingFolderPath()
+        {
+            string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string defaultPath = Path.Join(documentsPath, "Graph Editor");
+            return GetSetting(Settings.GlobalSetting_RequestAndResponseLoggingFolderPath, defaultPath);
+        }
+
         internal static void DeleteOldRequestAndResponseLogs(int retentionPeriod)
         {
-            string settingLofFilePath = GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_RequestAndResponseLoggingFolderPath, "");
+            string settingLofFilePath = GetRequestAndResponseLoggingFolderPath();
 
             if (!Directory.Exists(settingLofFilePath))
             {

@@ -156,6 +156,12 @@
   <data name="Message_ExecutionRecordSaveFailed" xml:space="preserve">
     <value>リクエストは成功しましたが、実行履歴の保存に失敗しました。</value>
   </data>
+  <data name="Message_LogWriteFailedTitle" xml:space="preserve">
+    <value>リクエストとレスポンスのログを保存できませんでした</value>
+  </data>
+  <data name="Message_LogWriteFailed" xml:space="preserve">
+    <value>このリクエストのログは保存されませんでした。フォルダーとアクセス権を確認してください。フォルダー: {0}&#xA;理由: {1}</value>
+  </data>
   <data name="Message_ExecutionRecordLoaded" xml:space="preserve">
     <value>実行履歴を読み込みました。</value>
   </data>

@@ -156,6 +156,12 @@
   <data name="Message_ExecutionRecordSaveFailed" xml:space="preserve">
     <value>Request was successed, but failed to save the execution history.</value>
   </data>
+  <data name="Message_LogWriteFailedTitle" xml:space="preserve">
+    <value>Could not save the request and response log</value>
+  </data>
+  <data name="Message_LogWriteFailed" xml:space="preserve">
+    <value>The log for this request was not saved. Check the folder and access permissions. Folder: {0}&#xA;Reason: {1}</value>
+  </data>
   <data name="Message_ExecutionRecordLoaded" xml:space="preserve">
     <value>History record is loaded.</value>
   </data>

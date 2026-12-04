@@ -29,7 +29,10 @@
         </Grid.ColumnDefinitions>
 
         <!-- InfoBar -->
-        <InfoBar x:Name="InfoBar_Top" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Top" Margin="2" IsOpen="False" />
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+            <InfoBar x:Name="InfoBar_Top" VerticalAlignment="Top" Margin="2" IsOpen="False" />
+            <InfoBar x:Name="InfoBar_LogWriteFailure" VerticalAlignment="Top" Margin="2" Severity="Warning" IsOpen="False" />
+        </StackPanel>
 
         <!-- Method, URL and Run -->
         <ComboBox x:Name="ComboBox_RequestMethod" Width="100" Grid.Row="1" Grid.Column="0" SelectedIndex="0" Margin="2">

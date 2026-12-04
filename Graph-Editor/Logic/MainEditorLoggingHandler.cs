@@ -12,6 +12,9 @@ namespace Graph_Editor.Logic
 {
     internal class MainEditorLoggingHandler : HttpClientHandler
     {
+        private static readonly object LogWriteLock = new();
+        internal static event Action<string, Exception> LogWriteCompleted;
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             if (GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_EncodePlusCharacter, true) == true)
@@ -104,37 +107,29 @@ namespace Graph_Editor.Logic
             return response;
         }
 
-        private bool WriteLog(StringBuilder Message)
+        private void WriteLog(StringBuilder Message)
         {
-            // Write log.
-
             Message.AppendLine("");
-
-            string logFilePath = "";
-
-            string settingLofFilePath = GraphEditorApplication.GetSetting(GraphEditorApplication.Settings.GlobalSetting_RequestAndResponseLoggingFolderPath, "");
-
-            if (!Directory.Exists(settingLofFilePath))
+            lock (LogWriteLock)
             {
-                // Specified log folder path is not exsisting.
-                return false;
-            }
+                string folderPath = "";
+                Exception error = null;
 
-            logFilePath = Path.Combine(settingLofFilePath, "MainEditorLog_" + DateTime.UtcNow.ToString("yyyyMMdd") + ".log");
-
-            try
-            {
-                using (StreamWriter sw = new(logFilePath, true, Encoding.UTF8))
+                try
                 {
+                    folderPath = GraphEditorApplication.GetRequestAndResponseLoggingFolderPath();
+                    Directory.CreateDirectory(folderPath);
+                    string logFilePath = Path.Combine(folderPath, "MainEditorLog_" + DateTime.UtcNow.ToString("yyyyMMdd") + ".log");
+                    using StreamWriter sw = new(logFilePath, true, Encoding.UTF8);
                     sw.Write(Message.ToString());
                 }
-            }
-            catch (Exception)
-            {
-                return false;
-            }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
+                {
+                    error = ex;
+                }
 
-            return true;
+                LogWriteCompleted?.Invoke(folderPath, error);
+            }
         }
     }
 }
