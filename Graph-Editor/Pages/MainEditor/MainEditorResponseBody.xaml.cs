@@ -75,9 +75,10 @@ namespace Graph_Editor.Pages.MainEditor
 
         private void TextBox_Search_KeyDown(object sender, KeyRoutedEventArgs e)
         {
-            if (e.Key == VirtualKey.Enter)
+            if (e.Key == VirtualKey.Enter || e.Key == VirtualKey.F3)
             {
                 ExecuteSearchInResponse();
+                e.Handled = true;
             }
         }
 
@@ -88,6 +89,7 @@ namespace Graph_Editor.Pages.MainEditor
 
         private void Button_CloseSearchPanel_Click(object sender, RoutedEventArgs e)
         {
+            CodeEditorControl_ResponseBody.Focus(FocusState.Programmatic);
             SearchPanel.Visibility = Visibility.Collapsed;
         }
 
@@ -122,6 +124,7 @@ namespace Graph_Editor.Pages.MainEditor
                 {
                     // This text does not contain the word to search.
                     GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", "Message_CouldNotFindText"));
+                    TextBox_Search.Focus(FocusState.Programmatic);
                     return;
                 }
                 else
@@ -139,7 +142,7 @@ namespace Graph_Editor.Pages.MainEditor
 
             // Highlight the found word
             CodeEditorControl_ResponseBody.Editor.ScrollCaret();
-            CodeEditorControl_ResponseBody.Focus(FocusState.Programmatic);
+            TextBox_Search.Focus(FocusState.Programmatic);
         }
 
         public void HideAllViewer()

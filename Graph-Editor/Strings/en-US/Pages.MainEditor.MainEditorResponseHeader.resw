@@ -130,6 +130,6 @@
     <value>The end of the response has been reached.</value>
   </data>
   <data name="Message_PressF3ToSearchNext" xml:space="preserve">
-    <value>Press F3 to search next.</value>
+    <value>Press Enter or F3 to search next.</value>
   </data>
 </root>

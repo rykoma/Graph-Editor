@@ -130,6 +130,6 @@
     <value>レスポンスの終端まで到達しました。</value>
   </data>
   <data name="Message_PressF3ToSearchNext" xml:space="preserve">
-    <value>次を検索するには F3 を押してください。</value>
+    <value>次を検索するには Enter または F3 を押してください。</value>
   </data>
 </root>
