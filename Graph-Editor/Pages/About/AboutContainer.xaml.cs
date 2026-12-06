@@ -12,11 +12,13 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.Storage;
 using WASDK = Microsoft.WindowsAppSDK;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -29,10 +31,84 @@ namespace Graph_Editor.Pages.About
     /// </summary>
     public sealed partial class AboutContainer : Page
     {
+        private static bool _isLicenseDialogOpen;
+
         public AboutContainer()
         {
             this.InitializeComponent();
             LoadVersionInfo();
+        }
+
+        private async void License_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isLicenseDialogOpen || XamlRoot == null)
+            {
+                return;
+            }
+
+            var (title, fileName) = sender switch
+            {
+                HyperlinkButton button when button == Button_WinUIEditLicense => ("WinUIEdit 0.0.5-prerelease", "WinUIEdit.txt"),
+                HyperlinkButton button when button == Button_SizersLicense => ("CommunityToolkit.WinUI.Controls.Sizers 8.2.251219", "CommunityToolkit.WinUI.Controls.Sizers.txt"),
+                HyperlinkButton button when button == Button_MsalLicense => ("Microsoft.Identity.Client 4.92.0", "Microsoft.Identity.Client.txt"),
+                HyperlinkButton button when button == Button_NewtonsoftJsonLicense => ("Newtonsoft.Json 13.0.4", "Newtonsoft.Json.txt"),
+                _ => throw new ArgumentException("Unknown license button.", nameof(sender))
+            };
+
+            var xamlRoot = XamlRoot;
+            _isLicenseDialogOpen = true;
+            try
+            {
+                string text;
+                try
+                {
+                    var file = await StorageFile.GetFileFromApplicationUriAsync(new Uri($"ms-appx:///Licenses/{fileName}"));
+                    text = await FileIO.ReadTextAsync(file);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or COMException)
+                {
+                    GraphEditorApplication.UpdateStatusBarMainStatus(string.Format(
+                        GraphEditorApplication.GetResourceString("Resources", "Message_LicenseReadFailed"), title, ex.Message));
+                    return;
+                }
+
+                if (XamlRoot != xamlRoot)
+                {
+                    return;
+                }
+
+                // Do not open a second dialog, including while another popup is active.
+                if (VisualTreeHelper.GetOpenPopupsForXamlRoot(xamlRoot).Any())
+                {
+                    GraphEditorApplication.UpdateStatusBarMainStatus(
+                        GraphEditorApplication.GetResourceString("Resources", "Message_LicenseDialogBlocked"));
+                    return;
+                }
+
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = xamlRoot,
+                    Title = title,
+                    CloseButtonText = GraphEditorApplication.DialogCloseButtonText,
+                    Content = new ScrollViewer
+                    {
+                        MaxHeight = 400,
+                        HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                        VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                        Content = new TextBlock
+                        {
+                            Text = text,
+                            TextWrapping = TextWrapping.Wrap,
+                            IsTextSelectionEnabled = true
+                        }
+                    }
+                };
+                await dialog.ShowAsync();
+            }
+            finally
+            {
+                _isLicenseDialogOpen = false;
+            }
         }
 
         private void LoadVersionInfo()

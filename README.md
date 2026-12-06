@@ -78,11 +78,7 @@ The goal, checkpoints, and current progress are documented in [SAMPLE-QUERY-AUTO
 
 ## Third-party libraries
 
-This application includes the following third-party library:
-
-- WinUIEdit  
-  Copyright 2025 by Breece Walker
-  See [https://github.com/BreeceW/WinUIEdit/blob/main/LICENSE](https://github.com/BreeceW/WinUIEdit/blob/main/LICENSE).
+See [Third-party notices](./THIRD-PARTY-NOTICES.md) for library licenses and their sources.
 
 ## Feedback
 

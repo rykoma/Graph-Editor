@@ -129,4 +129,13 @@
   <data name="Message_Ready" xml:space="preserve">
     <value>準備完了</value>
   </data>
+  <data name="TextBlock_ThirdPartyLicenses.Text" xml:space="preserve">
+    <value>サードパーティ ライセンス（オフライン閲覧）:</value>
+  </data>
+  <data name="Message_LicenseReadFailed" xml:space="preserve">
+    <value>{0} の同梱ライセンスを読み込めません: {1}</value>
+  </data>
+  <data name="Message_LicenseDialogBlocked" xml:space="preserve">
+    <value>表示中のダイアログまたはポップアップを閉じてから、ライセンスを開き直してください。</value>
+  </data>
 </root>
