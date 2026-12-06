@@ -129,4 +129,13 @@
   <data name="Message_Ready" xml:space="preserve">
     <value>Ready</value>
   </data>
+  <data name="TextBlock_ThirdPartyLicenses.Text" xml:space="preserve">
+    <value>Third-party licenses (available offline):</value>
+  </data>
+  <data name="Message_LicenseReadFailed" xml:space="preserve">
+    <value>Unable to read the bundled license for {0}: {1}</value>
+  </data>
+  <data name="Message_LicenseDialogBlocked" xml:space="preserve">
+    <value>Close the open dialog or popup, then try opening the license again.</value>
+  </data>
 </root>

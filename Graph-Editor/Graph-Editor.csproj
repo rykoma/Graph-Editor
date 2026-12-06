@@ -28,6 +28,7 @@
 	<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Licenses\WinUIEdit.txt;Licenses\CommunityToolkit.WinUI.Controls.Sizers.txt;Licenses\Microsoft.Identity.Client.txt;Licenses\Newtonsoft.Json.txt" />
     <None Remove="Data\SampleQuery\BuiltInSampleQuery.json" />
     <None Remove="Pages\About\AboutContainer.xaml" />
     <None Remove="Pages\AccessTokenWizard\AccessTokenWizardBuiltInPage.xaml" />
@@ -54,6 +55,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Licenses\WinUIEdit.txt;Licenses\CommunityToolkit.WinUI.Controls.Sizers.txt;Licenses\Microsoft.Identity.Client.txt;Licenses\Newtonsoft.Json.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <TargetPath>Licenses\%(Filename)%(Extension)</TargetPath>
+    </Content>
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />

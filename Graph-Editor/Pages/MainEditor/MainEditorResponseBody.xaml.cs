@@ -21,10 +21,6 @@ using Windows.System;
 using Windows.UI.Core;
 using WinUIEditor;
 
-// This application uses WinUIEdit.
-// WinUIEdit Copyright 2025 by Breece Walker
-// See LICENSE-THIRD-PARTY-WINUIEDIT for details.
-
 namespace Graph_Editor.Pages.MainEditor
 {
     /// <summary>
