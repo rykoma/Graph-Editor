@@ -129,8 +129,11 @@
   <data name="Message_Ready" xml:space="preserve">
     <value>Ready</value>
   </data>
-  <data name="TextBlock_ThirdPartyLicenses.Text" xml:space="preserve">
-    <value>Third-party licenses (available offline):</value>
+  <data name="Button_ThirdPartyNotices.Content" xml:space="preserve">
+    <value>Third-party notices</value>
+  </data>
+  <data name="Title_ThirdPartyNotices" xml:space="preserve">
+    <value>Third-party notices</value>
   </data>
   <data name="Message_LicenseReadFailed" xml:space="preserve">
     <value>Unable to read the bundled license for {0}: {1}</value>

@@ -129,8 +129,11 @@
   <data name="Message_Ready" xml:space="preserve">
     <value>準備完了</value>
   </data>
-  <data name="TextBlock_ThirdPartyLicenses.Text" xml:space="preserve">
-    <value>サードパーティ ライセンス（オフライン閲覧）:</value>
+  <data name="Button_ThirdPartyNotices.Content" xml:space="preserve">
+    <value>サード パーティ通知</value>
+  </data>
+  <data name="Title_ThirdPartyNotices" xml:space="preserve">
+    <value>サード パーティ通知</value>
   </data>
   <data name="Message_LicenseReadFailed" xml:space="preserve">
     <value>{0} の同梱ライセンスを読み込めません: {1}</value>

@@ -46,15 +46,7 @@ namespace Graph_Editor.Pages.About
                 return;
             }
 
-            var (title, fileName) = sender switch
-            {
-                HyperlinkButton button when button == Button_WinUIEditLicense => ("WinUIEdit 0.0.5-prerelease", "WinUIEdit.txt"),
-                HyperlinkButton button when button == Button_SizersLicense => ("CommunityToolkit.WinUI.Controls.Sizers 8.2.251219", "CommunityToolkit.WinUI.Controls.Sizers.txt"),
-                HyperlinkButton button when button == Button_MsalLicense => ("Microsoft.Identity.Client 4.92.0", "Microsoft.Identity.Client.txt"),
-                HyperlinkButton button when button == Button_NewtonsoftJsonLicense => ("Newtonsoft.Json 13.0.4", "Newtonsoft.Json.txt"),
-                _ => throw new ArgumentException("Unknown license button.", nameof(sender))
-            };
-
+            var title = GraphEditorApplication.GetResourceString("Resources", "Title_ThirdPartyNotices");
             var xamlRoot = XamlRoot;
             _isLicenseDialogOpen = true;
             try
@@ -62,7 +54,7 @@ namespace Graph_Editor.Pages.About
                 string text;
                 try
                 {
-                    var file = await StorageFile.GetFileFromApplicationUriAsync(new Uri($"ms-appx:///Licenses/{fileName}"));
+                    var file = await StorageFile.GetFileFromApplicationUriAsync(new Uri("ms-appx:///THIRD-PARTY-NOTICES.md"));
                     text = await FileIO.ReadTextAsync(file);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or COMException)

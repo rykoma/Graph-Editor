@@ -28,7 +28,6 @@
 	<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Licenses\WinUIEdit.txt;Licenses\CommunityToolkit.WinUI.Controls.Sizers.txt;Licenses\Microsoft.Identity.Client.txt;Licenses\Newtonsoft.Json.txt" />
     <None Remove="Data\SampleQuery\BuiltInSampleQuery.json" />
     <None Remove="Pages\About\AboutContainer.xaml" />
     <None Remove="Pages\AccessTokenWizard\AccessTokenWizardBuiltInPage.xaml" />
@@ -55,10 +54,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Licenses\WinUIEdit.txt;Licenses\CommunityToolkit.WinUI.Controls.Sizers.txt;Licenses\Microsoft.Identity.Client.txt;Licenses\Newtonsoft.Json.txt">
+    <Content Include="..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <TargetPath>Licenses\%(Filename)%(Extension)</TargetPath>
+      <TargetPath>THIRD-PARTY-NOTICES.md</TargetPath>
     </Content>
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
