@@ -120,8 +120,17 @@
   <data name="Button_CloseSearchPanel.ToolTipService.ToolTip" xml:space="preserve">
     <value>閉じる</value>
   </data>
-  <data name="Button_SearchNext.ToolTipService.ToolTip" xml:space="preserve">
+  <data name="Button_SearchNext.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>次を検索</value>
+  </data>
+  <data name="Button_SearchNext.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>次を検索</value>
+  </data>
+  <data name="Button_SearchPrevious.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>前を検索</value>
+  </data>
+  <data name="Button_SearchPrevious.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>前を検索</value>
   </data>
   <data name="Message_CouldNotFindText" xml:space="preserve">
     <value>レスポンスの中に見つかりませんでした。</value>
@@ -129,7 +138,10 @@
   <data name="Message_EndOfResponseReached" xml:space="preserve">
     <value>レスポンスの終端まで到達しました。</value>
   </data>
+  <data name="Message_StartOfResponseReached" xml:space="preserve">
+    <value>レスポンスの先頭まで到達しました。</value>
+  </data>
   <data name="Message_PressF3ToSearchNext" xml:space="preserve">
-    <value>次を検索するには Enter または F3 を押してください。</value>
+    <value>次を検索するには Enter または F3、前を検索するには Shift + Enter または Shift + F3 を押してください。</value>
   </data>
 </root>

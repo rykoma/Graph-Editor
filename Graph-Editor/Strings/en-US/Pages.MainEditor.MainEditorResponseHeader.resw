@@ -120,8 +120,17 @@
   <data name="Button_CloseSearchPanel.ToolTipService.ToolTip" xml:space="preserve">
     <value>Close</value>
   </data>
-  <data name="Button_SearchNext.ToolTipService.ToolTip" xml:space="preserve">
+  <data name="Button_SearchNext.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Search Next</value>
+  </data>
+  <data name="Button_SearchNext.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search Next</value>
+  </data>
+  <data name="Button_SearchPrevious.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Search Previous</value>
+  </data>
+  <data name="Button_SearchPrevious.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search Previous</value>
   </data>
   <data name="Message_CouldNotFindText" xml:space="preserve">
     <value>Could not find the text in the response.</value>
@@ -129,7 +138,10 @@
   <data name="Message_EndOfResponseReached" xml:space="preserve">
     <value>The end of the response has been reached.</value>
   </data>
+  <data name="Message_StartOfResponseReached" xml:space="preserve">
+    <value>The start of the response has been reached.</value>
+  </data>
   <data name="Message_PressF3ToSearchNext" xml:space="preserve">
-    <value>Press Enter or F3 to search next.</value>
+    <value>Press Enter or F3 to search next; Shift+Enter or Shift+F3 to search previous.</value>
   </data>
 </root>

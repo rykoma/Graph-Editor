@@ -63,24 +63,34 @@ namespace Graph_Editor.Pages.MainEditor
                 }
                 else
                 {
-                    // Search next
-                    ExecuteSearchInResponse();
+                    ExecuteSearchInResponse(IsShiftPressed());
                 }
+                e.Handled = true;
             }
+        }
+
+        private static bool IsShiftPressed()
+        {
+            return (InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift) & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down;
         }
 
         private void TextBox_Search_KeyDown(object sender, KeyRoutedEventArgs e)
         {
             if (e.Key == VirtualKey.Enter || e.Key == VirtualKey.F3)
             {
-                ExecuteSearchInResponse();
+                ExecuteSearchInResponse(IsShiftPressed());
                 e.Handled = true;
             }
         }
 
+        private void Button_SearchPrevious_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteSearchInResponse(true);
+        }
+
         private void Button_SearchNext_Click(object sender, RoutedEventArgs e)
         {
-            ExecuteSearchInResponse();
+            ExecuteSearchInResponse(false);
         }
 
         private void Button_CloseSearchPanel_Click(object sender, RoutedEventArgs e)
@@ -96,48 +106,37 @@ namespace Graph_Editor.Pages.MainEditor
             TextBox_Search.SelectAll();
         }
 
-        private void ExecuteSearchInResponse()
+        private void ExecuteSearchInResponse(bool searchPrevious)
         {
             string wordToFind = TextBox_Search.Text;
 
-            // Get all text in CodeEditorControl_ResponseBody
-            string allCurrentText = CodeEditorControl_ResponseBody.Editor.GetText(CodeEditorControl_ResponseBody.Editor.TextLength);
+            var editor = CodeEditorControl_ResponseBody.Editor;
+            string allCurrentText = editor.GetText(editor.TextLength);
+            long selectionPosition = searchPrevious ? editor.SelectionStart : editor.SelectionEnd;
+            int currentIndex = (int)editor.CountCodeUnits(0, selectionPosition);
+            int foundIndex = ResponseSearch.Find(allCurrentText, wordToFind, currentIndex, searchPrevious, out bool wrapped);
 
-            // Get the current selection position
-            long currentSelectionEnd = CodeEditorControl_ResponseBody.Editor.SelectionEnd;
-
-            // Search the word and find the start position
-            int foundFistIndex = allCurrentText.IndexOf(wordToFind, (int)currentSelectionEnd, StringComparison.OrdinalIgnoreCase);
-
-            if (foundFistIndex < 0)
+            if (foundIndex < 0)
             {
-                // Not found
-                // Search from the start again
-
-                foundFistIndex = allCurrentText.IndexOf(wordToFind, 0, StringComparison.OrdinalIgnoreCase);
-
-                if (foundFistIndex < 0)
-                {
-                    // This text does not contain the word to search.
-                    GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", "Message_CouldNotFindText"));
-                    TextBox_Search.Focus(FocusState.Programmatic);
-                    return;
-                }
-                else
-                {
-                    GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", "Message_EndOfResponseReached"));
-                }
+                GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", "Message_CouldNotFindText"));
+                TextBox_Search.Focus(FocusState.Programmatic);
+                return;
+            }
+            if (wrapped)
+            {
+                string message = searchPrevious ? "Message_StartOfResponseReached" : "Message_EndOfResponseReached";
+                GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", message));
             }
             else
             {
                 GraphEditorApplication.UpdateStatusBarMainStatus(GraphEditorApplication.GetResourceString("Pages.MainEditor.MainEditorResponseHeader", "Message_PressF3ToSearchNext"));
             }
 
-            // Select the found word from end to start
-            CodeEditorControl_ResponseBody.Editor.SetSelection(foundFistIndex + wordToFind.Length, foundFistIndex);
+            long foundStart = editor.PositionRelativeCodeUnits(0, foundIndex);
+            long foundEnd = editor.PositionRelativeCodeUnits(foundStart, wordToFind.Length);
+            editor.SetSelection(foundEnd, foundStart);
 
-            // Highlight the found word
-            CodeEditorControl_ResponseBody.Editor.ScrollCaret();
+            editor.ScrollCaret();
             TextBox_Search.Focus(FocusState.Programmatic);
         }
 

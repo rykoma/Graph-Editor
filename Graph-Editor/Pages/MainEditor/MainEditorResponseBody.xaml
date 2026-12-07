@@ -42,9 +42,12 @@
                 <Border CornerRadius="5" BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Background="{ThemeResource SolidBackgroundFillColorBaseAltBrush}" Margin="4">
                     <StackPanel Orientation="Horizontal" Width="Auto">
                         <TextBox x:Name="TextBox_Search" Width="200" Margin="5" KeyDown="TextBox_Search_KeyDown" />
+                        <Button x:Name="Button_SearchPrevious" x:Uid="/Pages.MainEditor.MainEditorResponseHeader/Button_SearchPrevious" Margin="5" Background="{ThemeResource ControlSolidFillColorDefaultBrush}" Click="Button_SearchPrevious_Click">
+                            <FontIcon Glyph="&#xF0AD;" FontSize="10" />
+                        </Button>
                         <Button x:Name="Button_SearchNext" x:Uid="/Pages.MainEditor.MainEditorResponseHeader/Button_SearchNext" Margin="5" Background="{ThemeResource ControlSolidFillColorDefaultBrush}" Click="Button_SearchNext_Click">
                             <Button.Content>
-                                <FontIcon Glyph="&#xF0AF;" FontSize="10" />
+                                <FontIcon Glyph="&#xF0AE;" FontSize="10" />
                             </Button.Content>
                         </Button>
                         <Button x:Name="Button_CloseSearchPanel" x:Uid="/Pages.MainEditor.MainEditorResponseHeader/Button_CloseSearchPanel" Margin="5" Click="Button_CloseSearchPanel_Click" Background="{ThemeResource ControlSolidFillColorDefaultBrush}">
