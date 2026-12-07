@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Description" xml:space="preserve"><value>トークン取得に使用するアプリの接続情報を保存・管理します。</value></data>
+  <data name="ListTitle" xml:space="preserve"><value>保存済みのアプリ</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} / {1} 件</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>まだアプリが保存されていません</value></data>
+  <data name="Empty" xml:space="preserve"><value>上の [アプリを追加] からテナント ID・アプリ ID・シークレットを保存すると、アクセス トークン ウィザードで読み込めます。前回正常に使用した情報を取り込むこともできます。</value></data>
+  <data name="StorageNotice" xml:space="preserve"><value>保存済みアプリの設定は Windows ユーザー単位で暗号化され、この PC に保存されます。他の端末には自動的に同期されません。</value></data>
+  <data name="TenantLabel" xml:space="preserve"><value>テナント</value></data>
+  <data name="ApplicationIdLabel" xml:space="preserve"><value>アプリ ID</value></data>
+  <data name="Add" xml:space="preserve"><value>アプリを追加</value></data>
+  <data name="Edit" xml:space="preserve"><value>アプリを編集</value></data>
+  <data name="Delete" xml:space="preserve"><value>アプリを削除</value></data>
+  <data name="Import" xml:space="preserve"><value>前回使用した情報を取り込む</value></data>
+  <data name="Reload" xml:space="preserve"><value>再読み込み</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Load" xml:space="preserve"><value>保存済みアプリから読み込む</value></data>
+  <data name="LoadEmpty" xml:space="preserve"><value>保存済みアプリはありません。[設定] の [保存済みアプリ] でアプリを追加してください。</value></data>
+  <data name="Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="DisplayName" xml:space="preserve"><value>表示名 (必須)</value></data>
+  <data name="Tenant" xml:space="preserve"><value>テナント ID またはドメイン名 (必須)</value></data>
+  <data name="ApplicationId" xml:space="preserve"><value>アプリケーション (クライアント) ID (必須)</value></data>
+  <data name="Secret" xml:space="preserve"><value>クライアント シークレットの値 (必須)</value></data>
+  <data name="Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Expiry" xml:space="preserve"><value>シークレットの有効期限</value></data>
+  <data name="Optional" xml:space="preserve"><value>任意</value></data>
+  <data name="ClearExpiry" xml:space="preserve"><value>有効期限をクリア</value></data>
+  <data name="ExpiryNotice" xml:space="preserve"><value>有効期限は利用者が入力する目安です。期限超過は警告のみで、確認のリクエストは送信しません。</value></data>
+  <data name="Expired" xml:space="preserve"><value>有効期限の日付を過ぎています</value></data>
+  <data name="LoadNotice" xml:space="preserve"><value>アプリを選択するとウィザードの入力欄に読み込みます。認証は行いません。読み込み後の修正は保存済みアプリに反映されません。</value></data>
+  <data name="DeleteConfirm" xml:space="preserve"><value>保存済みアプリから「{0}」を削除しますか？ Microsoft Entra ID のアプリ登録や、ウィザードの前回使用した情報は削除しません。</value></data>
+  <data name="InvalidName" xml:space="preserve"><value>表示名を 1 ～ 200 文字で入力してください。</value></data>
+  <data name="InvalidTenant" xml:space="preserve"><value>テナントの GUID またはドメイン名を 255 文字以内で入力してください。組織の表示名や URL は使用できません。</value></data>
+  <data name="InvalidApplicationId" xml:space="preserve"><value>アプリケーション (クライアント) ID を GUID 形式で入力してください。</value></data>
+  <data name="InvalidSecret" xml:space="preserve"><value>クライアント シークレットの値を 1 ～ 4,096 文字で入力してください。空白のみの値は使用できません。</value></data>
+  <data name="InvalidNotes" xml:space="preserve"><value>メモは 10,000 文字以内で入力してください。</value></data>
+  <data name="LimitReached" xml:space="preserve"><value>保存済みアプリの上限は 100 件です。追加するには既存のアプリを削除してください。</value></data>
+  <data name="EntryMissing" xml:space="preserve"><value>このアプリは既に削除されています。一覧を再読み込みしてください。</value></data>
+  <data name="EntryChanged" xml:space="preserve"><value>この項目は既に存在します。一覧を再読み込みしてください。</value></data>
+  <data name="InvalidStorage" xml:space="preserve"><value>保存ファイルが不正か、未対応のバージョンです。初期化や上書きは行っていません。</value></data>
+  <data name="StorageError" xml:space="preserve"><value>アプリ情報の読み取り・復号・保存に失敗しました。端末内の保存先へのアクセスを確認して再試行してください。平文での代替保存は行いません。前回値の保存に失敗した場合、旧資格情報は削除していません。</value></data>
+  <data name="StorageBusy" xml:space="preserve"><value>別の処理が保存先を使用しています。もう一度お試しください。</value></data>
+  <data name="LegacyError" xml:space="preserve"><value>前回の資格情報を読み取れませんでした。再試行するか手入力してください。</value></data>
+  <data name="CleanupError" xml:space="preserve"><value>新しい前回値のローカル保存は成功しましたが、旧資格情報の削除に失敗しました。資格情報ロッカーに旧情報が残っている可能性があります。削除を再試行するか、取得済みトークンで続行してください。</value></data>
+  <data name="NoLastUsed" xml:space="preserve"><value>取り込み可能な前回使用した情報がありません。</value></data>
+  <data name="TokenAcquired" xml:space="preserve"><value>トークン取得成功 — 資格情報の保存に確認が必要です</value></data>
+  <data name="Retry" xml:space="preserve"><value>再試行</value></data>
+  <data name="Continue" xml:space="preserve"><value>取得済みトークンで続行</value></data>
+</root>

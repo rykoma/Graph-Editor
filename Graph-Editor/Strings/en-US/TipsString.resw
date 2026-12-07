@@ -127,7 +127,7 @@
     <value>https://github.com/rykoma/Graph-Editor</value>
   </data>
   <data name="Message_KnownIssue_AppLibraryNotAvailable" xml:space="preserve">
-    <value>[App Library] in the Settings page is not yet available. This feature will be implemented in a future update.</value>
+    <value>Use [Saved apps] in Settings to save your app credentials locally and load them into the access token wizard.</value>
   </data>
   <data name="Message_KnownIssue_AppLibraryNotAvailable_LinkText" xml:space="preserve">
     <value>Details</value>

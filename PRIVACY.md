@@ -16,6 +16,28 @@ While Graph Editor itself does not collect personal information, it facilitates 
 
 All communication data sent and received through Microsoft Graph is stored locally on your computer based on your settings. The developer of Graph Editor do not collect or store any of this information.
 
+Saved apps contain user-entered display names, tenant identifiers, application
+identifiers, client secret values, notes, and optional expiry dates. All fields
+are encrypted using Windows user-scoped data protection and stored in the app's
+private local data folder. Graph Editor does not synchronize or export them.
+This protects data at rest, not against malicious software running with the
+same Windows user permissions. Deleting an entry is not a guarantee of forensic
+erasure or deletion of external backups.
+
+The client-secret access token wizard retains the last successfully used
+credentials using the same encrypted local storage. Earlier versions stored
+secrets in Windows Credential Locker, where account-dependent roaming may
+apply. Existing legacy values are read for compatibility until new last-used
+credentials have been saved successfully. Only then does Graph Editor remove
+the corresponding legacy settings and secrets. If cleanup fails, the app reports
+that old credentials may remain and offers a retry. Unrelated credentials are
+not removed.
+
+Adding, editing, importing, or loading saved apps does not send credentials or
+verification requests to Microsoft Entra ID or Microsoft Graph. The expiry date
+is only a user-supplied reminder. Credentials are sent to Microsoft Entra ID
+only when the user explicitly requests token acquisition in the wizard.
+
 ## User-Initiated Communications
 
 The communications with Microsoft Graph are initiated by the user. Users input the Microsoft Graph URLs and execute the actions themselves. This means that any data transmitted through these communications is solely based on user actions and settings.

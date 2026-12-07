@@ -127,7 +127,7 @@
     <value>https://github.com/rykoma/Graph-Editor</value>
   </data>
   <data name="Message_KnownIssue_AppLibraryNotAvailable" xml:space="preserve">
-    <value>設定ページの [アプリ ライブラリ] はまだ利用できません。今後のアップデートで実装予定です。</value>
+    <value>設定ページの [保存済みアプリ] でアプリの資格情報を端末内に保存し、アクセス トークン ウィザードに読み込めます。</value>
   </data>
   <data name="Message_KnownIssue_AppLibraryNotAvailable_LinkText" xml:space="preserve">
     <value>詳細</value>

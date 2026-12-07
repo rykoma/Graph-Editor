@@ -37,6 +37,12 @@ You can see the sample queries for Microsoft Graph.
 
 You can use the built-in application ID to get the access token. You can also use your own application ID.
 
+### Saved apps
+
+Save and manage app credentials in **Settings > Saved apps**, then load them
+in the access token wizard. The information is encrypted for your Windows user
+and stored locally. See the [privacy policy](./PRIVACY.md) for details.
+
 ## Known issues
 
 ### Sample query with unimplemented data
@@ -44,12 +50,6 @@ You can use the built-in application ID to get the access token. You can also us
 Some sample queries are not yet fully implemented. We are systematically implementing sample queries based on the Microsoft Graph API reference, with new queries added in each release.
 
 **What you can do:** Use the main editor to send any Microsoft Graph request manually. Enter the endpoint URL, select the HTTP method, and configure headers and body as needed.
-
-### App Library in Settings page is not available
-
-The App Library feature for managing multiple Microsoft Entra ID application registrations is under development and will be available in a future update.
-
-**What you can do:** Manually enter your application credentials in the Access Token wizard. Consider documenting your application details in a secure location for quick reference.
 
 ## Development
 

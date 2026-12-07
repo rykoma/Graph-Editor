@@ -315,6 +315,94 @@ namespace Graph_Editor
             }
         }
 
+        public static Graph_Editor.Data.SavedApp.AppCredentials ReadLegacyAppCredentials()
+        {
+            string ReadValue(Settings setting)
+            {
+                var values = ApplicationData.Current.LocalSettings.Values;
+                foreach (string key in new[] { GetSettingKey(setting), setting.ToString() })
+                {
+                    if (values.TryGetValue(key, out object value))
+                    {
+                        if (value is string text)
+                        {
+                            return text;
+                        }
+                        throw new Graph_Editor.Logic.SavedAppException("LegacyError");
+                    }
+                }
+                return "";
+            }
+
+            try
+            {
+                string secret = "";
+                var vault = new PasswordVault();
+                var secretSetting = Settings.AccessTokenWizardClientSecretPage__PasswordBox_ClientSecret__Password;
+                foreach (string key in new[] { GetSettingKey(secretSetting), secretSetting.ToString() })
+                {
+                    try
+                    {
+                        var credential = vault.Retrieve("Graph-Editor", key);
+                        credential.RetrievePassword();
+                        secret = credential.Password;
+                        break;
+                    }
+                    catch (Exception ex) when (ex.HResult == unchecked((int)0x80070490))
+                    {
+                        // A missing legacy key is expected on a new installation.
+                    }
+                }
+                var credentials = new Graph_Editor.Data.SavedApp.AppCredentials
+                {
+                    Tenant = ReadValue(Settings.AccessTokenWizardClientSecretPage__TextBox_TenantName__Text),
+                    ApplicationId = ReadValue(Settings.AccessTokenWizardClientSecretPage__TextBox_ApplicationId__Text),
+                    ClientSecret = secret
+                };
+                return credentials.Tenant.Length == 0 && credentials.ApplicationId.Length == 0 &&
+                    secret.Length == 0 ? null : credentials;
+            }
+            catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException ||
+                                       ex is UnauthorizedAccessException)
+            {
+                throw new Graph_Editor.Logic.SavedAppException("LegacyError");
+            }
+        }
+
+        public static void RemoveLegacyAppCredentials()
+        {
+            try
+            {
+                var vault = new PasswordVault();
+                var secretSetting = Settings.AccessTokenWizardClientSecretPage__PasswordBox_ClientSecret__Password;
+                foreach (string key in new[] { GetSettingKey(secretSetting), secretSetting.ToString() })
+                {
+                    try
+                    {
+                        vault.Remove(vault.Retrieve("Graph-Editor", key));
+                    }
+                    catch (Exception ex) when (ex.HResult == unchecked((int)0x80070490))
+                    {
+                        // Already absent credentials need no cleanup.
+                    }
+                }
+                foreach (var setting in new[] {
+                    Settings.AccessTokenWizardClientSecretPage__TextBox_TenantName__Text,
+                    Settings.AccessTokenWizardClientSecretPage__TextBox_ApplicationId__Text })
+                {
+                    foreach (string key in new[] { GetSettingKey(setting), setting.ToString() })
+                    {
+                        ApplicationData.Current.LocalSettings.Values.Remove(key);
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException ||
+                                       ex is UnauthorizedAccessException)
+            {
+                throw new Graph_Editor.Logic.SavedAppException("CleanupError");
+            }
+        }
+
         public static string GetRandomTipsResourceName()
         {
             var availaleTips = new List<string>

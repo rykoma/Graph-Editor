@@ -127,7 +127,7 @@
     <value>Setting was saved.</value>
   </data>
   <data name="NavigationView_GlobalSettingMenuItemAppLibrary.Content" xml:space="preserve">
-    <value>App Library</value>
+    <value>Saved apps</value>
   </data>
   <data name="NavigationView_GlobalSettingMenuItemGeneral.Content" xml:space="preserve">
     <value>General</value>

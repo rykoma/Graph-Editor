@@ -18,6 +18,7 @@ namespace Graph_Editor
         )]
     [JsonSerializable(typeof(List<ExecutionRecord>))]
     [JsonSerializable(typeof(SampleQueryItem))]
+    [JsonSerializable(typeof(Graph_Editor.Data.SavedApp.SavedAppDocument))]
     internal partial class SourceGenerationContext : JsonSerializerContext
     {
     }

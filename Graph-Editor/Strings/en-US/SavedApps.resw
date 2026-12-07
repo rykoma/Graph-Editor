@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Description" xml:space="preserve"><value>Save and manage app credentials for acquiring access tokens.</value></data>
+  <data name="ListTitle" xml:space="preserve"><value>Your saved apps</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} / {1} apps</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No apps saved yet</value></data>
+  <data name="Empty" xml:space="preserve"><value>Use [Add app] above to save a tenant ID, app ID, and secret, then load them in the access token wizard. You can also import the last successfully used credentials.</value></data>
+  <data name="StorageNotice" xml:space="preserve"><value>Saved app settings are encrypted for your Windows user and stored on this PC. They are not automatically synced to other devices.</value></data>
+  <data name="TenantLabel" xml:space="preserve"><value>Tenant</value></data>
+  <data name="ApplicationIdLabel" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add" xml:space="preserve"><value>Add app</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit app</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete app</value></data>
+  <data name="Import" xml:space="preserve"><value>Import last-used information</value></data>
+  <data name="Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Load" xml:space="preserve"><value>Load from saved apps</value></data>
+  <data name="LoadEmpty" xml:space="preserve"><value>There are no saved apps. Add an app under [Settings] &gt; [Saved apps].</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="DisplayName" xml:space="preserve"><value>Display name (required)</value></data>
+  <data name="Tenant" xml:space="preserve"><value>Tenant ID or domain (required)</value></data>
+  <data name="ApplicationId" xml:space="preserve"><value>Application (client) ID (required)</value></data>
+  <data name="Secret" xml:space="preserve"><value>Client secret value (required)</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Expiry" xml:space="preserve"><value>Secret expiry date</value></data>
+  <data name="Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="ClearExpiry" xml:space="preserve"><value>Clear expiry date</value></data>
+  <data name="ExpiryNotice" xml:space="preserve"><value>The expiry date is your own reminder. Expired dates produce a warning only. No verification requests are sent.</value></data>
+  <data name="Expired" xml:space="preserve"><value>Expiry date has passed</value></data>
+  <data name="LoadNotice" xml:space="preserve"><value>Select an app to fill the wizard inputs. Loading does not authenticate. Later input edits do not change the saved app.</value></data>
+  <data name="DeleteConfirm" xml:space="preserve"><value>Delete "{0}"" from saved apps? This does not delete the Microsoft Entra ID app registration or the wizard's last-used credentials.</value></data>
+  <data name="InvalidName" xml:space="preserve"><value>Enter a display name of 1 to 200 characters.</value></data>
+  <data name="InvalidTenant" xml:space="preserve"><value>Enter a tenant GUID or domain name of at most 255 characters, not an organization display name or URL.</value></data>
+  <data name="InvalidApplicationId" xml:space="preserve"><value>Enter an application (client) ID in GUID format.</value></data>
+  <data name="InvalidSecret" xml:space="preserve"><value>Enter the client secret value (1 to 4,096 characters). Whitespace-only values are not allowed.</value></data>
+  <data name="InvalidNotes" xml:space="preserve"><value>Notes must not exceed 10,000 characters.</value></data>
+  <data name="LimitReached" xml:space="preserve"><value>The limit is 100 saved apps. Delete an entry before adding another.</value></data>
+  <data name="EntryMissing" xml:space="preserve"><value>This app no longer exists. Reload the saved apps list.</value></data>
+  <data name="EntryChanged" xml:space="preserve"><value>This entry already exists. Reload the saved apps list.</value></data>
+  <data name="InvalidStorage" xml:space="preserve"><value>The saved apps file is invalid or uses an unsupported version. It has not been reset or overwritten.</value></data>
+  <data name="StorageError" xml:space="preserve"><value>Could not read, decrypt, or save app information. Check local storage access and try again. No plaintext fallback is used. If saving last-used credentials failed, old credentials have not been deleted.</value></data>
+  <data name="StorageBusy" xml:space="preserve"><value>Another operation is using saved app storage. Try again.</value></data>
+  <data name="LegacyError" xml:space="preserve"><value>Could not read the previous credentials. Try again or enter them manually.</value></data>
+  <data name="CleanupError" xml:space="preserve"><value>The new last-used credentials were saved locally, but cleanup of the old credentials failed. Old credentials may remain in Credential Locker. Retry cleanup or continue with the acquired token.</value></data>
+  <data name="NoLastUsed" xml:space="preserve"><value>No previously used credentials are available to import.</value></data>
+  <data name="TokenAcquired" xml:space="preserve"><value>Token acquired — credential storage needs attention</value></data>
+  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue with token</value></data>
+</root>
