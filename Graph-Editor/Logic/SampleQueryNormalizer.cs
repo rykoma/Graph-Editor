@@ -288,7 +288,7 @@ namespace Graph_Editor.Logic
                 "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults",
                 "userConfigurations", "teamsApps", "enabledApps", "detectionRules", "crossTenantMigrationJobs", "governanceInvitations",
                 "governanceRelationships", "governanceRequests", "governancePolicyTemplates", "calls", "shares", "pullPrintPrinters",
-                "lifecyclePolicies"
+                "lifecyclePolicies", "presences", "participants"
             };
 
             foreach (var endpoint in endpoints)
