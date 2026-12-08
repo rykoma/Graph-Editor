@@ -2,14 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Graph Editor (WinApp)",
-      "type": "winapp",
-      "request": "launch",
-      "debuggerType": "coreclr",
-      "preLaunchTask": "build Graph Editor (Debug x64)"
-    },
-    {
-      "name": "Graph Editor (WinApp project)",
+      "name": "Graph Editor (WinApp project - Debug)",
       "type": "winapp",
       "request": "launch",
       "debuggerType": "coreclr",
@@ -19,6 +12,25 @@
       "properties": {
         "Platform": "x64"
       }
+    },
+    {
+      "name": "Graph Editor (WinApp project - Release)",
+      "type": "winapp",
+      "request": "launch",
+      "debuggerType": "coreclr",
+      "input": "${workspaceFolder}\\Graph-Editor\\Graph-Editor.csproj",
+      "configuration": "Release",
+      "runtime": "win-x64",
+      "properties": {
+        "Platform": "x64"
+      }
+    },
+    {
+      "name": "Graph Editor (WinApp - Debug)",
+      "type": "winapp",
+      "request": "launch",
+      "debuggerType": "coreclr",
+      "preLaunchTask": "build Graph Editor (Debug x64)"
     }
   ]
 }

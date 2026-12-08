@@ -61,10 +61,11 @@ Use Windows x64 with the .NET 10 SDK installed. The repository's `global.json` s
 2. Install the recommended **C# Dev Kit** and **WinApp** extensions.
 3. In **Run and Debug**, select a configuration and press **F5**:
 
-   - **Graph Editor (WinApp)**: A VS Code task builds the project in Debug x64 before WinApp starts. Select the run target if prompted.
-   - **Graph Editor (WinApp project)**: WinApp builds the specified project in Debug x64 with the `win-x64` runtime identifier.
+   - **Graph Editor (WinApp project - Debug)**: WinApp builds the specified project in Debug x64 with the `win-x64` runtime identifier.
+   - **Graph Editor (WinApp project - Release)**: WinApp builds the specified project in Release x64 with the `win-x64` runtime identifier.
+   - **Graph Editor (WinApp - Debug)**: A VS Code task builds the project in Debug x64 before WinApp starts. Select the run target if prompted.
 
-Both configurations launch the app with package identity and attach the C# debugger.
+All three configurations launch the app with package identity and attach the C# debugger.
 
 Debug builds disable MSIX package signing; use a signing certificate when creating a package for distribution.
 
