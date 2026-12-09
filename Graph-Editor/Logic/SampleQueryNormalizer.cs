@@ -26,8 +26,11 @@ namespace Graph_Editor.Logic
             {
                 return meetingBody;
             }
-            TryNormalizeWorkPlanBody(method, url, body, out string normalizedBody);
-            return normalizedBody;
+            if (TryNormalizeWorkPlanBody(method, url, body, out string workPlanBody))
+            {
+                return workPlanBody;
+            }
+            return NormalizeText(body);
         }
 
         public static bool TryNormalizeMeetingBody(string method, string url, string body, out string normalizedBody)
@@ -88,7 +91,7 @@ namespace Graph_Editor.Logic
                     // Duplicate JSON properties are ambiguous and must not be transformed.
                 }
             }
-            normalizedBody = NormalizeText(body);
+            normalizedBody = matched ? NormalizeText(body) : body;
             return matched;
         }
 
@@ -158,7 +161,7 @@ namespace Graph_Editor.Logic
                 }
             }
 
-            normalizedBody = NormalizeText(body);
+            normalizedBody = matched ? NormalizeText(body) : body;
             return matched;
         }
 

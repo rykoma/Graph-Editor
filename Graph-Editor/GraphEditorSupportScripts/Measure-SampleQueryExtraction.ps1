@@ -232,6 +232,7 @@ function ConvertFrom-HttpExample {
         $normalizedBody = ''
         if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeMeetingBody($method, $url, $requestBody, [ref]$normalizedBody)) {
             $warnings.Add('meeting_example_changed_needs_review')
+            $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
         }
     }
     elseif ($Example -ceq 'Example' -and $Source -cin @(
@@ -241,6 +242,7 @@ function ConvertFrom-HttpExample {
         $normalizedBody = ''
         if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeWorkPlanBody($method, $url, $requestBody, [ref]$normalizedBody)) {
             $warnings.Add('work_plan_example_changed_needs_review')
+            $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
         }
     }
     else {

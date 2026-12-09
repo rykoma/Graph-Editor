@@ -228,6 +228,17 @@ Describe 'Confirmed meeting examples' {
 }
 
 Describe 'Reference request extraction' {
+    It 'applies text normalization when neither specialized body rule matches' {
+        $body = '{"timeZone":"Pacific Standard Time"}'
+        $normalized = ''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeMeetingBody('POST', 'https://graph.microsoft.com/v1.0/other', $body, [ref]$normalized) | Should Be $false
+        $normalized | Should Be $body
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeWorkPlanBody('POST', 'https://graph.microsoft.com/v1.0/other', $body, [ref]$normalized) | Should Be $false
+        $normalized | Should Be $body
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', 'https://graph.microsoft.com/v1.0/other', $body) |
+            Should Be '{"timeZone":"${LocalTimeZone}"}'
+    }
+
     It 'associates HTTP tabs and response blocks with the correct examples' {
         $markdown = @'
 ## Examples
