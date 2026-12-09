@@ -1,3 +1,7 @@
+using System;
+using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
 namespace Graph_Editor.Logic
@@ -12,6 +16,75 @@ namespace Graph_Editor.Logic
         public static string NormalizeText(string input)
         {
             return ReplaceProperPhrasesToPlaceholders(input);
+        }
+
+        public static string NormalizeBody(string method, string url, string body)
+        {
+            TryNormalizeWorkPlanBody(method, url, body, out string normalizedBody);
+            return normalizedBody;
+        }
+
+        public static bool TryNormalizeWorkPlanBody(string method, string url, string body, out string normalizedBody)
+        {
+            const string root = "https://graph.microsoft.com/v1.0/me/settings/workHoursAndLocations/";
+            const string occurrence = "{\"start\":{\"dateTime\":\"2025-12-15T00:00:00.0000000\",\"timeZone\":\"Pacific Standard Time\"},\"end\":{\"dateTime\":\"2025-12-15T23:59:59.0000000\",\"timeZone\":\"Pacific Standard Time\"},\"workLocationType\":\"timeOff\",\"timeOffDetails\":{\"subject\":\"Personal Day\",\"isAllDay\":false}}";
+            const string recurrence = "{\"start\":{\"dateTime\":\"2025-12-11T09:00:00.0000000\",\"timeZone\":\"Pacific Standard Time\"},\"end\":{\"dateTime\":\"2025-12-11T18:00:00.0000000\",\"timeZone\":\"Pacific Standard Time\"},\"workLocationType\":\"office\",\"recurrence\":{\"pattern\":{\"type\":\"weekly\",\"interval\":1,\"firstDayOfWeek\":\"sunday\",\"daysOfWeek\":[\"thursday\"]},\"range\":{\"type\":\"noEnd\",\"startDate\":\"2025-12-11\",\"recurrenceTimeZone\":\"Pacific Standard Time\"}}}";
+
+            bool isOccurrence = method == "POST" && url == root + "occurrences";
+            bool isRecurrence = (method == "POST" && url == root + "recurrences") ||
+                (method == "PUT" && url == root + "recurrences/AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0A62lTFlb-Zkev22NJlM7SMwADaJA3YgAA");
+
+            bool matched = false;
+            if (isOccurrence || isRecurrence)
+            {
+                try
+                {
+                    string[] requiredTokens = isOccurrence
+                        ? new[] { "\"2025-12-15T00:00:00.0000000\"", "\"2025-12-15T23:59:59.0000000\"" }
+                        : new[] { "\"2025-12-11T09:00:00.0000000\"", "\"2025-12-11T18:00:00.0000000\"", "\"2025-12-11\"", "\"thursday\"" };
+                    bool exactTokens = Array.TrueForAll(requiredTokens, token => body.Contains(token)) &&
+                        Regex.Matches(body, "\"Pacific Standard Time\"").Count == (isOccurrence ? 2 : 3);
+                    if (exactTokens && JsonNode.DeepEquals(JsonNode.Parse(body), JsonNode.Parse(isOccurrence ? occurrence : recurrence)))
+                    {
+                        matched = true;
+                        if (isOccurrence)
+                        {
+                            body = body.Replace("2025-12-15T00:00:00.0000000", "${DateTime1DayLater0}")
+                                .Replace("2025-12-15T23:59:59.0000000", "${DateTime1DayLater235959}");
+                        }
+                        else
+                        {
+                            body = body.Replace("2025-12-11T09:00:00.0000000", "${DateTime0DayLater9}")
+                                .Replace("2025-12-11T18:00:00.0000000", "${DateTime0DayLater18}")
+                                .Replace("\"2025-12-11\"", "\"${Date0DayLater}\"")
+                                .Replace("\"thursday\"", "\"${DayOfWeek0DayLater}\"");
+                        }
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Invalid request bodies remain unchanged apart from existing text normalization.
+                }
+                catch (ArgumentException)
+                {
+                    // Duplicate JSON properties are ambiguous and must not be transformed.
+                }
+            }
+
+            normalizedBody = NormalizeText(body);
+            return matched;
+        }
+
+        public static string ResolveWorkPlanDatePlaceholders(string input, DateTime now)
+        {
+            string today = now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            string tomorrow = now.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            return input.Replace("${Date0DayLater}", today)
+                .Replace("${DayOfWeek0DayLater}", now.DayOfWeek.ToString().ToLowerInvariant())
+                .Replace("${DateTime0DayLater9}", today + "T09:00:00")
+                .Replace("${DateTime0DayLater18}", today + "T18:00:00")
+                .Replace("${DateTime1DayLater0}", tomorrow + "T00:00:00")
+                .Replace("${DateTime1DayLater235959}", tomorrow + "T23:59:59");
         }
 
         private static string ReplaceProperPhrasesToPlaceholders(string Input)

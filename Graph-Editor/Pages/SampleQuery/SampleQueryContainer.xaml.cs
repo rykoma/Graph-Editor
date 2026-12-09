@@ -1059,7 +1059,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 {
                     sampleHeaders.Add(new HeaderItem { HeaderName = header.Key, Value = SampleQueryNormalizer.NormalizeText(header.Value), IsReadOnly = false });
                 }
-                CodeEditorControl_RequestBodyEditor.Editor.SetText(SampleQueryNormalizer.NormalizeText(clipboardRequest.Body));
+                CodeEditorControl_RequestBodyEditor.Editor.SetText(SampleQueryNormalizer.NormalizeBody(clipboardRequest.Method, clipboardRequest.Url, clipboardRequest.Body));
 
                 e.Handled = true; // Mark the event as handled
             }

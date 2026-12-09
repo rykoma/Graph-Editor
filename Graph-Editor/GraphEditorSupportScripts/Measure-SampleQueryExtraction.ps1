@@ -166,7 +166,7 @@ function Get-RequestExamples {
 }
 
 function ConvertFrom-HttpExample {
-    param([string[]]$Lines)
+    param([string[]]$Lines, [string]$Source, [string]$Example)
 
     if ($Lines[0] -notmatch '^(GET|POST|PUT|PATCH|DELETE)\s+(.+?)\s*$' -or
         $Lines[0] -match '\s+HTTP/\d(?:\.\d)?\s*$') {
@@ -218,8 +218,19 @@ function ConvertFrom-HttpExample {
         return [pscustomobject]@{ Status = 'binary_body_needs_review' }
     }
     $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url)
-    $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
     $warnings = [System.Collections.Generic.List[string]]::new()
+    if ($Example -ceq 'Example' -and $Source -cin @(
+        'api-reference/v1.0/api/workhoursandlocationssetting-post-occurrences.md',
+        'api-reference/v1.0/api/workhoursandlocationssetting-post-recurrences.md',
+        'api-reference/v1.0/api/workplanrecurrence-update.md')) {
+        $normalizedBody = ''
+        if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeWorkPlanBody($method, $url, $requestBody, [ref]$normalizedBody)) {
+            $warnings.Add('work_plan_example_changed_needs_review')
+        }
+    }
+    else {
+        $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
+    }
     $originalParts = ($url -split '\?', 2)[0] -split '/'
     $normalizedParts = ($normalizedUrl -split '\?', 2)[0] -split '/'
     if ($originalParts.Count -eq $normalizedParts.Count) {
@@ -232,7 +243,7 @@ function ConvertFrom-HttpExample {
             }
         }
     }
-    if ($url -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)' -or $requestBody -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)') {
+    if ($url -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)' -or $normalizedBody -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)') {
         $warnings.Add('literal_date_needs_review')
     }
     $guidPattern = '(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'
@@ -369,7 +380,7 @@ function Invoke-Measurement {
             else {
                 $result.QueryId = $candidates[0].Id
                 $result.SourceLine = $example.Blocks[0].Line
-                $actual = ConvertFrom-HttpExample $example.Blocks[0].Lines
+                $actual = ConvertFrom-HttpExample $example.Blocks[0].Lines $page.Source $example.Name
                 if ($actual.Status -ne 'ok') { $result.Status = $actual.Status }
                 elseif (($actual.Warnings -contains 'binary_content_type_needs_review') -or
                     ($candidates[0].PSObject.Properties['BinaryBodyRequired'] -and $candidates[0].BinaryBodyRequired)) {

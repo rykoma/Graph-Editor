@@ -968,13 +968,14 @@ namespace Graph_Editor.Pages.MainEditor
             CloseInfoBarTop();
 
             // Resolve placeholders in the sample query Url
-            string resolvedSampleQueryUrl = ResolveSampleQueryPlaceholder(sampleQueryItem.Url);
+            DateTime referenceTime = DateTime.Now;
+            string resolvedSampleQueryUrl = ResolveSampleQueryPlaceholder(sampleQueryItem.Url, referenceTime);
 
             // Resolve placeholders in the sample query headers
-            Dictionary<string, string> resolvedSampleQueryHeaders = ResolveSampleQueryPlaceholder(sampleQueryItem.Headers);
+            Dictionary<string, string> resolvedSampleQueryHeaders = ResolveSampleQueryPlaceholder(sampleQueryItem.Headers, referenceTime);
 
             // Resolve placeholders in the sample query body
-            string resolvedSampleQueryBody = ResolveSampleQueryPlaceholder(sampleQueryItem.Body);
+            string resolvedSampleQueryBody = ResolveSampleQueryPlaceholder(sampleQueryItem.Body, referenceTime);
 
             // Show the sample query in MainEditorRequestHeader and MainEditorRequestBody
             // FileName is always empty and IsBinaryBody is always false because the sample query does not contain binary body
@@ -994,10 +995,11 @@ namespace Graph_Editor.Pages.MainEditor
             CloseInfoBarTop();
 
             // Resolve placeholders in the sample query Url
-            string resolvedSampleQueryUrl = ResolveSampleQueryPlaceholder(sampleQueryItem.Url);
+            DateTime referenceTime = DateTime.Now;
+            string resolvedSampleQueryUrl = ResolveSampleQueryPlaceholder(sampleQueryItem.Url, referenceTime);
 
             // Resolve placeholders in the sample query headers
-            Dictionary<string, string> resolvedSampleQueryHeaders = ResolveSampleQueryPlaceholder(sampleQueryItem.Headers);
+            Dictionary<string, string> resolvedSampleQueryHeaders = ResolveSampleQueryPlaceholder(sampleQueryItem.Headers, referenceTime);
 
             // Show the sample query in MainEditorRequestHeader and MainEditorRequestBody
             // FileName is always empty and IsBinaryBody is always false because the sample query does not contain binary body
@@ -1013,7 +1015,12 @@ namespace Graph_Editor.Pages.MainEditor
 
         private string ResolveSampleQueryPlaceholder(string OriginalSampleQyeryString)
         {
-            string result = OriginalSampleQyeryString;
+            return ResolveSampleQueryPlaceholder(OriginalSampleQyeryString, DateTime.Now);
+        }
+
+        private string ResolveSampleQueryPlaceholder(string OriginalSampleQyeryString, DateTime referenceTime)
+        {
+            string result = SampleQueryNormalizer.ResolveWorkPlanDatePlaceholders(OriginalSampleQyeryString, referenceTime);
 
             foreach (var function in SampleQueryFunctions)
             {
@@ -1023,12 +1030,12 @@ namespace Graph_Editor.Pages.MainEditor
             return result;
         }
 
-        private Dictionary<string, string> ResolveSampleQueryPlaceholder(Dictionary<string, string> Headers)
+        private Dictionary<string, string> ResolveSampleQueryPlaceholder(Dictionary<string, string> Headers, DateTime referenceTime)
         {
             Dictionary<string, string> result = new Dictionary<string, string>();
             foreach (var header in Headers)
             {
-                result.Add(header.Key, ResolveSampleQueryPlaceholder(header.Value));
+                result.Add(header.Key, ResolveSampleQueryPlaceholder(header.Value, referenceTime));
             }
 
             return result;
@@ -1109,12 +1116,6 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${DayOfWeek0DayLater}", () =>
-                {
-                    return DateTime.Now.DayOfWeek.ToString().ToLower();
-                }
-            },
-            {
                 "${Date7DayAgo}", () =>
                 {
                     return DateTime.Now.AddDays(-7).ToString("yyyy-MM-dd");
@@ -1130,12 +1131,6 @@ namespace Graph_Editor.Pages.MainEditor
                 "${Date1DayAgo}", () =>
                 {
                     return DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd");
-                }
-            },
-            {
-                "${Date0DayLater}", () =>
-                {
-                    return DateTime.Now.ToString("yyyy-MM-dd");
                 }
             },
             {
@@ -1187,24 +1182,6 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${DateTime0DayLater9}", () =>
-                {
-                    return DateTime.Now.ToString("yyyy-MM-dd") + "T09:00:00";
-                }
-            },
-            {
-                "${DateTime0DayLater18}", () =>
-                {
-                    return DateTime.Now.ToString("yyyy-MM-dd") + "T18:00:00";
-                }
-            },
-            {
-                "${DateTime1DayLater0}", () =>
-                {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T00:00:00";
-                }
-            },
-            {
                 "${DateTime1DayLater8}", () =>
                 {
                     return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T08:00:00";
@@ -1244,12 +1221,6 @@ namespace Graph_Editor.Pages.MainEditor
                 "${DateTime1DayLater18}", () =>
                 {
                     return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T18:00:00";
-                }
-            },
-            {
-                "${DateTime1DayLater235959}", () =>
-                {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T23:59:59";
                 }
             },
             {

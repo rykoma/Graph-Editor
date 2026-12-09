@@ -4,6 +4,127 @@ if (-not ('Graph_Editor.Logic.SampleQueryNormalizer' -as [type])) {
     Add-Type -Path (Join-Path $PSScriptRoot '..\..\Logic\SampleQueryNormalizer.cs')
 }
 
+Describe 'Confirmed work plan examples' {
+    $root = 'https://graph.microsoft.com/v1.0/me/settings/workHoursAndLocations/'
+    $occurrence = @'
+{
+  "start": {"dateTime": "2025-12-15T00:00:00.0000000", "timeZone": "Pacific Standard Time"},
+  "end": {"dateTime": "2025-12-15T23:59:59.0000000", "timeZone": "Pacific Standard Time"},
+  "workLocationType": "timeOff",
+  "timeOffDetails": {"subject": "Personal Day", "isAllDay": false}
+}
+'@
+    $recurrence = @'
+{
+  "start": {"dateTime": "2025-12-11T09:00:00.0000000", "timeZone": "Pacific Standard Time"},
+  "end": {"dateTime": "2025-12-11T18:00:00.0000000", "timeZone": "Pacific Standard Time"},
+  "workLocationType": "office",
+  "recurrence": {
+    "pattern": {"type": "weekly", "interval": 1, "firstDayOfWeek": "sunday", "daysOfWeek": ["thursday"]},
+    "range": {"type": "noEnd", "startDate": "2025-12-11", "recurrenceTimeZone": "Pacific Standard Time"}
+  }
+}
+'@
+    $createSource = 'api-reference/v1.0/api/workhoursandlocationssetting-post-recurrences.md'
+    $updateSource = 'api-reference/v1.0/api/workplanrecurrence-update.md'
+    $occurrenceSource = 'api-reference/v1.0/api/workhoursandlocationssetting-post-occurrences.md'
+    $updateUrl = $root + 'recurrences/AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0A62lTFlb-Zkev22NJlM7SMwADaJA3YgAA'
+
+    It 'converts the entire confirmed recurrence in create and update requests' {
+        foreach ($case in @(
+            @{ Method = 'POST'; Url = $root + 'recurrences'; Source = $createSource },
+            @{ Method = 'PUT'; Url = $updateUrl; Source = $updateSource }
+        )) {
+            $expected = $recurrence.Replace('2025-12-11T09:00:00.0000000', '${DateTime0DayLater9}').
+                Replace('2025-12-11T18:00:00.0000000', '${DateTime0DayLater18}').
+                Replace('"2025-12-11"', '"${Date0DayLater}"').
+                Replace('"thursday"', '"${DayOfWeek0DayLater}"').
+                Replace('Pacific Standard Time', '${LocalTimeZone}')
+            $actual = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody($case.Method, $case.Url, $recurrence)
+            $actual | Should Be $expected
+            $request = ConvertFrom-HttpExample @("$($case.Method) $($case.Url)", '', $recurrence) $case.Source 'Example'
+            $request.Body | Should Be $expected
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+        }
+    }
+
+    It 'converts the confirmed time off occurrence together' {
+        $expected = $occurrence.Replace('2025-12-15T00:00:00.0000000', '${DateTime1DayLater0}').
+            Replace('2025-12-15T23:59:59.0000000', '${DateTime1DayLater235959}').
+            Replace('Pacific Standard Time', '${LocalTimeZone}')
+        $request = ConvertFrom-HttpExample @("POST $($root)occurrences", '', $occurrence) $occurrenceSource 'Example'
+        $request.Body | Should Be $expected
+        ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+    }
+
+    It 'leaves all dates and weekdays fixed when the example or related fields change' {
+        $cases = @(
+            $recurrence.Replace('"thursday"', '"monday"'),
+            $recurrence.Replace('"thursday"', '"thursday", "friday"'),
+            $recurrence.Replace('"noEnd"', '"endDate"'),
+            $recurrence.Replace('"interval": 1', '"interval": 2'),
+            $recurrence.Replace('"sunday"', '"monday"'),
+            $recurrence.Replace('"office"', '"home"'),
+            $recurrence.Replace('2025-12-11T18:00:00.0000000', '2025-12-12T18:00:00.0000000'),
+            $recurrence.Replace('"recurrenceTimeZone": "Pacific Standard Time"', '"recurrenceTimeZone": "UTC"'),
+            $recurrence.Replace('"workLocationType": "office"', '"workLocationType": "office", "note": "thursday"'),
+            $recurrence.Replace('"thursday"', '"thurs\u0064ay"'),
+            $recurrence.Replace('"workLocationType": "office"', '"workLocationType": "office", "workLocationType": "office"')
+        )
+        foreach ($body in $cases) {
+            $actual = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', ($root + 'recurrences'), $body)
+            $actual | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($body))
+            $request = ConvertFrom-HttpExample @("POST $($root)recurrences", '', $body) $createSource 'Example'
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $true
+            ($request.Warnings -contains 'work_plan_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'leaves occurrence dates fixed if the meaning, time zone or JSON changes' {
+        $cases = @(
+            $occurrence.Replace('"isAllDay": false', '"isAllDay": true'),
+            $occurrence.Replace('Personal Day', 'Holiday'),
+            $occurrence.Replace('2025-12-15T23:59:59.0000000', '2025-12-16T23:59:59.0000000'),
+            $occurrence.Replace('"timeZone": "Pacific Standard Time"', '"timeZone": "UTC"'),
+            $occurrence.Substring(0, $occurrence.Length - 1)
+        )
+        foreach ($body in $cases) {
+            $request = ConvertFrom-HttpExample @("POST $($root)occurrences", '', $body) $occurrenceSource 'Example'
+            $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($body))
+            ($request.Warnings -contains 'work_plan_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'flags a changed confirmed example even when it contains no literal date' {
+        $request = ConvertFrom-HttpExample @("POST $($root)recurrences", '', '{"workLocationType":"home"}') $createSource 'Example'
+        ($request.Warnings -contains 'work_plan_example_changed_needs_review') | Should Be $true
+    }
+
+    It 'does not apply the rule to a different source, example, method or URL' {
+        foreach ($case in @(
+            @{ Source = 'api-reference/v1.0/api/other.md'; Example = 'Example'; Method = 'POST'; Url = $root + 'recurrences' },
+            @{ Source = $createSource; Example = 'Another example'; Method = 'POST'; Url = $root + 'recurrences' },
+            @{ Source = $createSource; Example = 'Example'; Method = 'PATCH'; Url = $root + 'recurrences' },
+            @{ Source = $createSource; Example = 'Example'; Method = 'POST'; Url = $root + 'other' }
+        )) {
+            $request = ConvertFrom-HttpExample @("$($case.Method) $($case.Url)", '', $recurrence) $case.Source $case.Example
+            $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($recurrence))
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $true
+        }
+    }
+
+    It 'resolves linked placeholders from one reference date across leap day and year end' {
+        $tokens = '${Date0DayLater}|${DayOfWeek0DayLater}|${DateTime0DayLater9}|${DateTime0DayLater18}|${DateTime1DayLater0}|${DateTime1DayLater235959}'
+        $cases = @(
+            @{ Now = [datetime]'2024-02-29T23:59:59'; Expected = '2024-02-29|thursday|2024-02-29T09:00:00|2024-02-29T18:00:00|2024-03-01T00:00:00|2024-03-01T23:59:59' },
+            @{ Now = [datetime]'2025-12-31T23:59:59'; Expected = '2025-12-31|wednesday|2025-12-31T09:00:00|2025-12-31T18:00:00|2026-01-01T00:00:00|2026-01-01T23:59:59' }
+        )
+        foreach ($case in $cases) {
+            [Graph_Editor.Logic.SampleQueryNormalizer]::ResolveWorkPlanDatePlaceholders($tokens, $case.Now) | Should Be $case.Expected
+        }
+    }
+}
+
 Describe 'Reference request extraction' {
     It 'associates HTTP tabs and response blocks with the correct examples' {
         $markdown = @'
