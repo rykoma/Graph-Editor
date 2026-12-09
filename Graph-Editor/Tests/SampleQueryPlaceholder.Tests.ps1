@@ -52,4 +52,20 @@ Describe 'Sample query placeholder resolution' {
         $resolver.ResolveHeaders($headers, $now)['Date'] | Should Be '2025-12-31'
         $resolver.Resolve('${DayOfWeek0DayLater} ${DateTime1DayLater0}', $now) | Should Be 'wednesday 2026-01-01T00:00:00'
     }
+
+    It 'resolves a 30-minute booking across leap day and year end' {
+        $resolver = [SampleQueryPlaceholderTestAdapter]::new()
+        $tokens = '${DateTime1DayLater12}|${DateTime1DayLater1230}'
+        $resolver.Resolve($tokens, [datetime]'2024-02-28T23:59:59') |
+            Should Be '2024-02-29T12:00:00|2024-02-29T12:30:00'
+        $resolver.Resolve($tokens, [datetime]'2025-12-31T23:59:59') |
+            Should Be '2026-01-01T12:00:00|2026-01-01T12:30:00'
+    }
+
+    It 'resolves the confirmed meeting windows from a single reference date' {
+        $resolver = [SampleQueryPlaceholderTestAdapter]::new()
+        $tokens = '${DateTime7DayLater18}|${DateTime7DayLater19}|${DateTime1DayLater12}|${DateTime1DayLater14}|${DateTime1DayLater9}|${DateTime3DayLater17}'
+        $resolver.Resolve($tokens, [datetime]'2025-12-31T23:59:59') |
+            Should Be '2026-01-07T18:00:00|2026-01-07T19:00:00|2026-01-01T12:00:00|2026-01-01T14:00:00|2026-01-01T09:00:00|2026-01-03T17:00:00'
+    }
 }

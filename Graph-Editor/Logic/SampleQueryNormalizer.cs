@@ -1,4 +1,7 @@
 using System;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -19,8 +22,93 @@ namespace Graph_Editor.Logic
 
         public static string NormalizeBody(string method, string url, string body)
         {
+            if (TryNormalizeMeetingBody(method, url, body, out string meetingBody))
+            {
+                return meetingBody;
+            }
             TryNormalizeWorkPlanBody(method, url, body, out string normalizedBody);
             return normalizedBody;
+        }
+
+        public static bool TryNormalizeMeetingBody(string method, string url, string body, out string normalizedBody)
+        {
+            const string root = "https://graph.microsoft.com/v1.0/";
+            // SHA-256 of the complete reference JSON (microsoft-graph-docs-contrib
+            // 2ceb6e0e4c8a6d3ecf430b4eb3db582287d43638), with object properties sorted
+            // and whitespace removed. Update only after reviewing the changed example.
+            var rule = method == "POST" ? url switch
+            {
+                root + "me/events/{id}/tentativelyAccept" => ("6E19D5A252C9AFE5D62B4335F26003AC1B391858A731DC03FCE0940F36576B94", "2019-12-02T18:00:00", "2019-12-02T19:00:00", "${DateTime7DayLater18}", "${DateTime7DayLater19}", false),
+                root + "me/events/AAMkAGI1AAAt9AHjAAA=/attachments" => ("87E652A0B7BFD1AC07420CAD04748D042506BE07A0C7F1AD74A6F1A9FEA84E82", "2016-12-02T18:00:00", "2016-12-02T19:00:00", "${DateTime7DayLater18}", "${DateTime7DayLater19}", false),
+                root + "me/messages/AAMkpsDRVK/attachments" => ("87E652A0B7BFD1AC07420CAD04748D042506BE07A0C7F1AD74A6F1A9FEA84E82", "2016-12-02T18:00:00", "2016-12-02T19:00:00", "${DateTime7DayLater18}", "${DateTime7DayLater19}", false),
+                root + "groups/1848753d-185d-4c08-a4e4-6ee40521d115/threads/AAQkADJUdfolA==/reply" => ("FC83EA38DA450C3BC75D543769966723D44FD8C76BF5C02AFAF7D1058351E70B", "2019-12-02T18:00:00", "2019-12-02T19:00:00", "${DateTime7DayLater18}", "${DateTime7DayLater19}", false),
+                root + "groups/01d4ee64-15ce-491e-bad1-b91aa3223df4/events" => ("C0DEE62653B3356C71AFA916D5EB7F2F4469310FD02B2A676EFAB25F6484DA76", "2019-06-16T12:00:00", "2019-06-16T14:00:00", "${DateTime1DayLater12}", "${DateTime1DayLater14}", false),
+                root + "me/findMeetingTimes" => ("76820FCC95E8F5AE7399FE6B9925659D94B5BB60C357A282963F802FF1FAE260", "2019-04-16T09:00:00", "2019-04-18T17:00:00", "${DateTime1DayLater9}", "${DateTime3DayLater17}", false),
+                root + "solutions/bookingBusinesses/Contosolunchdelivery@contoso.com/appointments" => ("24E4AF449E15B1B011C1568F6489E979930D2F9E034057ED0900730E997AA95E", "2018-05-01T12:00:00.0000000+00:00", "2018-05-01T12:30:00.0000000+00:00", "${DateTime1DayLater12}", "${DateTime1DayLater1230}", true),
+                _ => default
+            } : default;
+
+            bool matched = false;
+            if (rule.Item1 != null)
+            {
+                try
+                {
+                    using var document = JsonDocument.Parse(body);
+                    string canonical = CanonicalizeExample(document.RootElement);
+                    string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
+                    bool exactTokens = Regex.Matches(body, Regex.Escape("\"" + rule.Item2 + "\"")).Count == 1 &&
+                        Regex.Matches(body, Regex.Escape("\"" + rule.Item3 + "\"")).Count == 1;
+                    if (rule.Item6)
+                    {
+                        exactTokens = exactTokens && Regex.Matches(body, "\"UTC\"").Count == 2 &&
+                            Regex.Matches(body, "\"America/Chicago\"").Count == 2;
+                    }
+                    else
+                    {
+                        exactTokens = exactTokens && Regex.Matches(body, "\"Pacific Standard Time\"").Count == 2;
+                    }
+                    if (hash == rule.Item1 && exactTokens)
+                    {
+                        body = body.Replace("\"" + rule.Item2 + "\"", "\"" + rule.Item4 + "\"")
+                            .Replace("\"" + rule.Item3 + "\"", "\"" + rule.Item5 + "\"");
+                        if (rule.Item6)
+                        {
+                            body = body.Replace("\"UTC\"", "\"${LocalTimeZone}\"")
+                                .Replace("\"America/Chicago\"", "\"${LocalTimeZone}\"");
+                        }
+                        matched = true;
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Invalid request bodies remain unchanged apart from existing text normalization.
+                }
+                catch (ArgumentException)
+                {
+                    // Duplicate JSON properties are ambiguous and must not be transformed.
+                }
+            }
+            normalizedBody = NormalizeText(body);
+            return matched;
+        }
+
+        private static string CanonicalizeExample(JsonElement element)
+        {
+            if (element.ValueKind == JsonValueKind.Object)
+            {
+                var properties = element.EnumerateObject().ToArray();
+                if (properties.Select(property => property.Name).Distinct(StringComparer.Ordinal).Count() != properties.Length)
+                {
+                    throw new ArgumentException("Duplicate JSON properties.");
+                }
+                return "{" + string.Join(",", properties.OrderBy(property => property.Name, StringComparer.Ordinal)
+                    .Select(property => JsonSerializer.Serialize(property.Name) + ":" + CanonicalizeExample(property.Value))) + "}";
+            }
+            if (element.ValueKind == JsonValueKind.Array)
+            {
+                return "[" + string.Join(",", element.EnumerateArray().Select(CanonicalizeExample)) + "]";
+            }
+            return JsonSerializer.Serialize(element);
         }
 
         public static bool TryNormalizeWorkPlanBody(string method, string url, string body, out string normalizedBody)

@@ -219,7 +219,22 @@ function ConvertFrom-HttpExample {
     }
     $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url)
     $warnings = [System.Collections.Generic.List[string]]::new()
-    if ($Example -ceq 'Example' -and $Source -cin @(
+    $meetingExamples = @{
+        'api-reference/v1.0/api/event-tentativelyaccept.md' = 'Example'
+        'api-reference/v1.0/api/event-post-attachments.md' = 'Item attachment'
+        'api-reference/v1.0/api/message-post-attachments.md' = 'Item attachment'
+        'api-reference/v1.0/api/post-post-attachments.md' = 'Include an item attachment'
+        'api-reference/v1.0/api/group-post-events.md' = 'Example'
+        'api-reference/v1.0/api/user-findmeetingtimes.md' = 'Example'
+        'api-reference/v1.0/api/bookingbusiness-post-appointments.md' = 'Example'
+    }
+    if ($Source -cin $meetingExamples.Keys -and $Example -ceq $meetingExamples[$Source]) {
+        $normalizedBody = ''
+        if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeMeetingBody($method, $url, $requestBody, [ref]$normalizedBody)) {
+            $warnings.Add('meeting_example_changed_needs_review')
+        }
+    }
+    elseif ($Example -ceq 'Example' -and $Source -cin @(
         'api-reference/v1.0/api/workhoursandlocationssetting-post-occurrences.md',
         'api-reference/v1.0/api/workhoursandlocationssetting-post-recurrences.md',
         'api-reference/v1.0/api/workplanrecurrence-update.md')) {

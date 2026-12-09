@@ -1235,6 +1235,12 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
+                "${DateTime1DayLater1230}", now =>
+                {
+                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T12:30:00";
+                }
+            },
+            {
                 "${DateTime1DayLater14}", now =>
                 {
                     return now.AddDays(1).ToString("yyyy-MM-dd") + "T14:00:00";

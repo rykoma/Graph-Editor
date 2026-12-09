@@ -115,6 +115,118 @@ Describe 'Confirmed work plan examples' {
 
 }
 
+Describe 'Confirmed meeting examples' {
+    # Request bodies copied from microsoft-graph-docs-contrib revision
+    # 2ceb6e0e4c8a6d3ecf430b4eb3db582287d43638.
+    $fixtureDir = Join-Path $PSScriptRoot 'Fixtures\MeetingExamples'
+    $root = 'https://graph.microsoft.com/v1.0/'
+    $cases = @(
+        @{ Name = 'event-tentativelyaccept'; Example = 'Example'; Url = 'me/events/{id}/tentativelyAccept'; Start = '2019-12-02T18:00:00'; End = '2019-12-02T19:00:00'; NewStart = '${DateTime7DayLater18}'; NewEnd = '${DateTime7DayLater19}' },
+        @{ Name = 'event-post-attachments'; Example = 'Item attachment'; Url = 'me/events/AAMkAGI1AAAt9AHjAAA=/attachments'; Start = '2016-12-02T18:00:00'; End = '2016-12-02T19:00:00'; NewStart = '${DateTime7DayLater18}'; NewEnd = '${DateTime7DayLater19}' },
+        @{ Name = 'message-post-attachments'; Example = 'Item attachment'; Url = 'me/messages/AAMkpsDRVK/attachments'; Start = '2016-12-02T18:00:00'; End = '2016-12-02T19:00:00'; NewStart = '${DateTime7DayLater18}'; NewEnd = '${DateTime7DayLater19}' },
+        @{ Name = 'post-post-attachments'; Example = 'Include an item attachment'; Url = 'groups/1848753d-185d-4c08-a4e4-6ee40521d115/threads/AAQkADJUdfolA==/reply'; Start = '2019-12-02T18:00:00'; End = '2019-12-02T19:00:00'; NewStart = '${DateTime7DayLater18}'; NewEnd = '${DateTime7DayLater19}' },
+        @{ Name = 'group-post-events'; Example = 'Example'; Url = 'groups/01d4ee64-15ce-491e-bad1-b91aa3223df4/events'; Start = '2019-06-16T12:00:00'; End = '2019-06-16T14:00:00'; NewStart = '${DateTime1DayLater12}'; NewEnd = '${DateTime1DayLater14}' },
+        @{ Name = 'user-findmeetingtimes'; Example = 'Example'; Url = 'me/findMeetingTimes'; Start = '2019-04-16T09:00:00'; End = '2019-04-18T17:00:00'; NewStart = '${DateTime1DayLater9}'; NewEnd = '${DateTime3DayLater17}' },
+        @{ Name = 'bookingbusiness-post-appointments'; Example = 'Example'; Url = 'solutions/bookingBusinesses/Contosolunchdelivery@contoso.com/appointments'; Start = '2018-05-01T12:00:00.0000000+00:00'; End = '2018-05-01T12:30:00.0000000+00:00'; NewStart = '${DateTime1DayLater12}'; NewEnd = '${DateTime1DayLater1230}'; Booking = $true }
+    )
+
+    It 'replaces both dates and all relevant time zones for each exact example' {
+        foreach ($case in $cases) {
+            $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+            $expected = $body.Replace($case.Start, $case.NewStart).Replace($case.End, $case.NewEnd)
+            if ($case.ContainsKey('Booking')) {
+                $expected = $expected.Replace('"UTC"', '"${LocalTimeZone}"').Replace('"America/Chicago"', '"${LocalTimeZone}"')
+            }
+            $expected = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($expected)
+            $source = "api-reference/v1.0/api/$($case.Name).md"
+            $url = $root + $case.Url
+            $request = ConvertFrom-HttpExample @("POST $url", '', $body) $source $case.Example
+            $request.Body | Should Be $expected
+            ($request.Warnings -contains 'meeting_example_changed_needs_review') | Should Be $false
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', $url, $body) | Should Be $expected
+        }
+    }
+
+    It 'flags changed examples without partially replacing either date or booking time zones' {
+        foreach ($case in $cases) {
+            $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+            $source = "api-reference/v1.0/api/$($case.Name).md"
+            $url = $root + $case.Url
+            foreach ($changed in @(
+                $body.Replace($case.End, '2030-01-01T00:00:00'),
+                $body.Replace($case.Start, $case.Start.Replace('T', '\u0054')),
+                $body.Insert(1, '"newProperty":true,'),
+                $body.Substring(0, $body.Length - 1),
+                $body.Insert(1, '"duplicate":1,"duplicate":1,')
+            )) {
+                $request = ConvertFrom-HttpExample @("POST $url", '', $changed) $source $case.Example
+                $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($changed))
+                ($request.Warnings -contains 'meeting_example_changed_needs_review') | Should Be $true
+            }
+        }
+    }
+
+    It 'accepts reordered properties but not altered booking time zones' {
+        $case = $cases[6]
+        $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+        $source = "api-reference/v1.0/api/$($case.Name).md"
+        $url = $root + $case.Url
+        $reordered = $body.Replace('"customerTimeZone": "America/Chicago",', '')
+        $reordered = $reordered.Insert($reordered.LastIndexOf('}'), ',"customerTimeZone": "America/Chicago"')
+        $request = ConvertFrom-HttpExample @("POST $url", '', $reordered) $source $case.Example
+        ($request.Warnings -contains 'meeting_example_changed_needs_review') | Should Be $false
+        $request.Body.Contains('${DateTime1DayLater1230}') | Should Be $true
+        $changed = $body.Replace('America/Chicago', 'Europe/London')
+        $request = ConvertFrom-HttpExample @("POST $url", '', $changed) $source $case.Example
+        $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($changed))
+        ($request.Warnings -contains 'meeting_example_changed_needs_review') | Should Be $true
+    }
+
+    It 'limits extraction to the confirmed source and heading and reports a changed method or URL' {
+        $case = $cases[0]
+        $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+        $source = "api-reference/v1.0/api/$($case.Name).md"
+        foreach ($entry in @(
+            @{ Source = 'api-reference/v1.0/api/other.md'; Example = $case.Example; Method = 'POST'; Url = $case.Url; Warning = $false },
+            @{ Source = $source; Example = 'Another example'; Method = 'POST'; Url = $case.Url; Warning = $false },
+            @{ Source = $source; Example = $case.Example; Method = 'PATCH'; Url = $case.Url; Warning = $true },
+            @{ Source = $source; Example = $case.Example; Method = 'POST'; Url = 'me/events/other/tentativelyAccept'; Warning = $true }
+        )) {
+            $request = ConvertFrom-HttpExample @("$($entry.Method) $root$($entry.Url)", '', $body) $entry.Source $entry.Example
+            $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($body))
+            ($request.Warnings -contains 'meeting_example_changed_needs_review') | Should Be $entry.Warning
+        }
+    }
+
+    It 'keeps all related built-in samples consistent with their confirmed dates' {
+        $builtIn = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+        $index = Get-QueryIndex $builtIn
+        foreach ($sample in @(
+            @{ Id = 'ae0bc906-c339-5ea9-b477-a9fe812b9ff0'; Start = '${DateTime7DayLater18}'; End = '${DateTime7DayLater19}' },
+            @{ Id = '0ac3593d-0632-5737-b67a-d699250c2407'; Start = '${DateTime7DayLater18}'; End = '${DateTime7DayLater19}' },
+            @{ Id = '99713ea4-ba87-56cf-8332-dcffdb949d73'; Start = '${DateTime7DayLater18}'; End = '${DateTime7DayLater19}' },
+            @{ Id = '32610ffb-c21d-5e00-9d7d-37e0daa8a618'; Start = '${DateTime7DayLater18}'; End = '${DateTime7DayLater19}' },
+            @{ Id = '9d1dc683-0c04-53c0-86d7-c05469ab5004'; Start = '${DateTime7DayLater18}'; End = '${DateTime7DayLater19}' },
+            @{ Id = 'b024cf89-78fe-50ad-b1d8-624c924a6b62'; Start = '${DateTime1DayLater12}'; End = '${DateTime1DayLater14}' },
+            @{ Id = 'cf87ae58-720f-54d5-b332-f8e1cbd27ca1'; Start = '${DateTime1DayLater9}'; End = '${DateTime3DayLater17}' }
+        )) {
+            $matching = @($index.Values | ForEach-Object { $_ } | Where-Object { $_.Id -eq $sample.Id })
+            $matching.Count | Should Be 1
+            $matching[0].Body.Contains($sample.Start) | Should Be $true
+            $matching[0].Body.Contains($sample.End) | Should Be $true
+        }
+        $booking = @($index.Values | ForEach-Object { $_ } | Where-Object { $_.Id -eq 'f03d87e7-ef49-5e7c-84ce-44cdecf1f37e' })
+        $booking.Count | Should Be 1
+        $body = $booking[0].Body | ConvertFrom-Json
+        $body.start.dateTime | Should Be '${DateTime1DayLater12}'
+        $body.end.dateTime | Should Be '${DateTime1DayLater1230}'
+        $body.start.timeZone | Should Be '${LocalTimeZone}'
+        $body.end.timeZone | Should Be '${LocalTimeZone}'
+        $body.customerTimeZone | Should Be '${LocalTimeZone}'
+        $body.customers[0].timeZone | Should Be '${LocalTimeZone}'
+    }
+}
+
 Describe 'Reference request extraction' {
     It 'associates HTTP tabs and response blocks with the correct examples' {
         $markdown = @'
