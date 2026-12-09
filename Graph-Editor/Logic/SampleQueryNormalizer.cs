@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -73,18 +72,6 @@ namespace Graph_Editor.Logic
 
             normalizedBody = NormalizeText(body);
             return matched;
-        }
-
-        public static string ResolveWorkPlanDatePlaceholders(string input, DateTime now)
-        {
-            string today = now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-            string tomorrow = now.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-            return input.Replace("${Date0DayLater}", today)
-                .Replace("${DayOfWeek0DayLater}", now.DayOfWeek.ToString().ToLowerInvariant())
-                .Replace("${DateTime0DayLater9}", today + "T09:00:00")
-                .Replace("${DateTime0DayLater18}", today + "T18:00:00")
-                .Replace("${DateTime1DayLater0}", tomorrow + "T00:00:00")
-                .Replace("${DateTime1DayLater235959}", tomorrow + "T23:59:59");
         }
 
         private static string ReplaceProperPhrasesToPlaceholders(string Input)

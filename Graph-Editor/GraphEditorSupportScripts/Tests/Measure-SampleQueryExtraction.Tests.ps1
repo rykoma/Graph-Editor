@@ -113,16 +113,6 @@ Describe 'Confirmed work plan examples' {
         }
     }
 
-    It 'resolves linked placeholders from one reference date across leap day and year end' {
-        $tokens = '${Date0DayLater}|${DayOfWeek0DayLater}|${DateTime0DayLater9}|${DateTime0DayLater18}|${DateTime1DayLater0}|${DateTime1DayLater235959}'
-        $cases = @(
-            @{ Now = [datetime]'2024-02-29T23:59:59'; Expected = '2024-02-29|thursday|2024-02-29T09:00:00|2024-02-29T18:00:00|2024-03-01T00:00:00|2024-03-01T23:59:59' },
-            @{ Now = [datetime]'2025-12-31T23:59:59'; Expected = '2025-12-31|wednesday|2025-12-31T09:00:00|2025-12-31T18:00:00|2026-01-01T00:00:00|2026-01-01T23:59:59' }
-        )
-        foreach ($case in $cases) {
-            [Graph_Editor.Logic.SampleQueryNormalizer]::ResolveWorkPlanDatePlaceholders($tokens, $case.Now) | Should Be $case.Expected
-        }
-    }
 }
 
 Describe 'Reference request extraction' {

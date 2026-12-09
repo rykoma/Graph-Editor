@@ -1,4 +1,4 @@
-﻿using Graph_Editor.Data.EditorAccessToken;
+using Graph_Editor.Data.EditorAccessToken;
 using Graph_Editor.Data.ExecutionRecord;
 using Graph_Editor.Data.MainEditorResponse;
 using Graph_Editor.Data.SampleQuery;
@@ -1020,11 +1020,11 @@ namespace Graph_Editor.Pages.MainEditor
 
         private string ResolveSampleQueryPlaceholder(string OriginalSampleQyeryString, DateTime referenceTime)
         {
-            string result = SampleQueryNormalizer.ResolveWorkPlanDatePlaceholders(OriginalSampleQyeryString, referenceTime);
+            string result = OriginalSampleQyeryString;
 
             foreach (var function in SampleQueryFunctions)
             {
-                result = result.Replace(function.Key, function.Value());
+                result = result.Replace(function.Key, function.Value(referenceTime));
             }
 
             return result;
@@ -1041,9 +1041,8 @@ namespace Graph_Editor.Pages.MainEditor
             return result;
         }
 
-        private static DateTime CalculateNextThanksgiving()
+        private static DateTime CalculateNextThanksgiving(DateTime now)
         {
-            var now = DateTime.Now;
             var year = now.Year;
             
             // Start with November 1st of current year
@@ -1074,16 +1073,16 @@ namespace Graph_Editor.Pages.MainEditor
             return thanksgiving;
         }
 
-        private readonly Dictionary<string, Func<string>> SampleQueryFunctions = new Dictionary<string, Func<string>>()
+        private readonly Dictionary<string, Func<DateTime, string>> SampleQueryFunctions = new Dictionary<string, Func<DateTime, string>>()
         {
             {
-                "${DomainName}", () =>
+                "${DomainName}", now =>
                 {
                     return SignInUserDomainName;
                 }
             },
             {
-                "${UserObjectId}", () =>
+                "${UserObjectId}", now =>
                 {
                     var authResult = EditorAccessToken.Instance.AuthenticationResult;
                     return authResult != null && authResult.Account != null && authResult.Account.HomeAccountId != null && authResult.Account.HomeAccountId.ObjectId != null
@@ -1092,7 +1091,7 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${ObjectId}", () =>
+                "${ObjectId}", now =>
                 {
                     var authResult = EditorAccessToken.Instance.AuthenticationResult;
                     return authResult != null && authResult.Account != null && authResult.Account.HomeAccountId != null && authResult.Account.HomeAccountId.ObjectId != null
@@ -1101,13 +1100,13 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${LocalTimeZone}", () =>
+                "${LocalTimeZone}", now =>
                 {
                     return TimeZoneInfo.Local.Id;
                 }
             },
             {
-                "${LocalTimeZoneOffset}", () =>
+                "${LocalTimeZoneOffset}", now =>
                 {
                     var offset = TimeZoneInfo.Local.BaseUtcOffset;
                     return offset.Hours >= 0
@@ -1116,373 +1115,409 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${Date7DayAgo}", () =>
+                "${DayOfWeek0DayLater}", now =>
                 {
-                    return DateTime.Now.AddDays(-7).ToString("yyyy-MM-dd");
+                    return now.DayOfWeek.ToString().ToLowerInvariant();
+                }
+            },
+            {
+                "${Date0DayLater}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+                }
+            },
+            {
+                "${DateTime0DayLater9}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T09:00:00";
+                }
+            },
+            {
+                "${DateTime0DayLater18}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T18:00:00";
+                }
+            },
+            {
+                "${DateTime1DayLater0}", now =>
+                {
+                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T00:00:00";
+                }
+            },
+            {
+                "${DateTime1DayLater235959}", now =>
+                {
+                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T23:59:59";
+                }
+            },
+            {
+                "${Date7DayAgo}", now =>
+                {
+                    return now.AddDays(-7).ToString("yyyy-MM-dd");
                 }
             },
                         {
-                "${Date4DayAgo}", () =>
+                "${Date4DayAgo}", now =>
                 {
-                    return DateTime.Now.AddDays(-4).ToString("yyyy-MM-dd");
+                    return now.AddDays(-4).ToString("yyyy-MM-dd");
                 }
             },
             {
-                "${Date1DayAgo}", () =>
+                "${Date1DayAgo}", now =>
                 {
-                    return DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd");
+                    return now.AddDays(-1).ToString("yyyy-MM-dd");
                 }
             },
             {
-                "${Date1DayLater}", () =>
+                "${Date1DayLater}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd");
+                    return now.AddDays(1).ToString("yyyy-MM-dd");
                 }
             },
             {
-                "${Date120DayLater}", () =>
+                "${Date120DayLater}", now =>
                 {
-                    return DateTime.Now.AddDays(120).ToString("yyyy-MM-dd");
+                    return now.AddDays(120).ToString("yyyy-MM-dd");
                 }
             },
             {
-                "${DateTime15DayAgo0Utc}", () =>
+                "${DateTime15DayAgo0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(-15).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(-15).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
                         {
-                "${DateTime8DayAgo0Utc}", () =>
+                "${DateTime8DayAgo0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(-8).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(-8).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
             {
-                "${DateTime2DayAgo0Utc}", () =>
+                "${DateTime2DayAgo0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(-2).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(-2).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
             {
-                "${DateTime2DayAgo235959Utc}", () =>
+                "${DateTime2DayAgo235959Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(-2).ToString("yyyy-MM-dd") + "T23:59:59Z";
+                    return now.AddDays(-2).ToString("yyyy-MM-dd") + "T23:59:59Z";
                 }
             },
             {
-                "${DateTime1DayAgo0Utc}", () =>
+                "${DateTime1DayAgo0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(-1).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
             {
-                "${DateTime0DayLater0}", () =>
+                "${DateTime0DayLater0}", now =>
                 {
-                    return DateTime.Now.ToString("yyyy-MM-dd") + "T00:00:00";
+                    return now.ToString("yyyy-MM-dd") + "T00:00:00";
                 }
             },
             {
-                "${DateTime1DayLater8}", () =>
+                "${DateTime1DayLater8}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T08:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T08:00:00";
                 }
             },
             {
-                "${DateTime1DayLater9}", () =>
+                "${DateTime1DayLater9}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T09:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T09:00:00";
                 }
             },
             {
-                "${DateTime1DayLater10}", () =>
+                "${DateTime1DayLater10}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T10:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T10:00:00";
                 }
             },
             {
-                "${DateTime1DayLater12}", () =>
+                "${DateTime1DayLater12}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T12:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T12:00:00";
                 }
             },
             {
-                "${DateTime1DayLater14}", () =>
+                "${DateTime1DayLater14}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T14:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T14:00:00";
                 }
             },
             {
-                "${DateTime1DayLater17}", () =>
+                "${DateTime1DayLater17}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T17:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T17:00:00";
                 }
             },
             {
-                "${DateTime1DayLater18}", () =>
+                "${DateTime1DayLater18}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T18:00:00";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T18:00:00";
                 }
             },
             {
-                "${DateTime2DayLater0}", () =>
+                "${DateTime2DayLater0}", now =>
                 {
-                    return DateTime.Now.AddDays(2).ToString("yyyy-MM-dd") + "T00:00:00";
+                    return now.AddDays(2).ToString("yyyy-MM-dd") + "T00:00:00";
                 }
             },
             {
-                "${DateTime8DayLater18}", () =>
+                "${DateTime8DayLater18}", now =>
                 {
-                    return DateTime.Now.AddDays(8).ToString("yyyy-MM-dd") + "T18:00:00";
+                    return now.AddDays(8).ToString("yyyy-MM-dd") + "T18:00:00";
                 }
             },
             {
-                "${DateTime3DayLater17}", () =>
+                "${DateTime3DayLater17}", now =>
                 {
-                    return DateTime.Now.AddDays(3).ToString("yyyy-MM-dd") + "T17:00:00";
+                    return now.AddDays(3).ToString("yyyy-MM-dd") + "T17:00:00";
                 }
             },
             {
-                "${DateTime7DayLater18}", () =>
+                "${DateTime7DayLater18}", now =>
                 {
-                    return DateTime.Now.AddDays(7).ToString("yyyy-MM-dd") + "T18:00:00";
+                    return now.AddDays(7).ToString("yyyy-MM-dd") + "T18:00:00";
                 }
             },
             {
-                "${DateTime7DayLater19}", () =>
+                "${DateTime7DayLater19}", now =>
                 {
-                    return DateTime.Now.AddDays(7).ToString("yyyy-MM-dd") + "T19:00:00";
+                    return now.AddDays(7).ToString("yyyy-MM-dd") + "T19:00:00";
                 }
             },
             {
-                "${DateTime30DayLater9}", () =>
+                "${DateTime30DayLater9}", now =>
                 {
-                    return DateTime.Now.AddDays(30).ToString("yyyy-MM-dd") + "T09:00:00";
+                    return now.AddDays(30).ToString("yyyy-MM-dd") + "T09:00:00";
                 }
             },
             {
-                "${DateTime1DayLater0Utc}", () =>
+                "${DateTime1DayLater0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
             {
-                "${DateTime1DayLater235959Utc}", () =>
+                "${DateTime1DayLater235959Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") + "T23:59:59";
+                    return now.AddDays(1).ToString("yyyy-MM-dd") + "T23:59:59";
                 }
             },
             {
-                "${DateTime7DayLater0Utc}", () =>
+                "${DateTime7DayLater0Utc}", now =>
                 {
-                    return DateTime.Now.AddDays(7).ToString("yyyy-MM-dd") + "T00:00:00Z";
+                    return now.AddDays(7).ToString("yyyy-MM-dd") + "T00:00:00Z";
                 }
             },
             {
-                "${DateTimeNextThanksGiving9}", () =>
+                "${DateTimeNextThanksGiving9}", now =>
                 {
-                    return CalculateNextThanksgiving().ToString("yyyy-MM-dd") + "T09:00:00";
+                    return CalculateNextThanksgiving(now).ToString("yyyy-MM-dd") + "T09:00:00";
                 }
             },
             {
-                "${DateTimeNextThanksGiving18}", () =>
+                "${DateTimeNextThanksGiving18}", now =>
                 {
-                    return CalculateNextThanksgiving().ToString("yyyy-MM-dd") + "T18:00:00";
+                    return CalculateNextThanksgiving(now).ToString("yyyy-MM-dd") + "T18:00:00";
                 }
             },
             {
-                "${DateTimeNextThanksGiving23}", () =>
+                "${DateTimeNextThanksGiving23}", now =>
                 {
-                    return CalculateNextThanksgiving().ToString("yyyy-MM-dd") + "T23:00:00";
+                    return CalculateNextThanksgiving(now).ToString("yyyy-MM-dd") + "T23:00:00";
                 }
             },
             {
-                "${DateTimeNextThanksGiving3DayLater21}", () =>
+                "${DateTimeNextThanksGiving3DayLater21}", now =>
                 {
-                    return CalculateNextThanksgiving().AddDays(3).ToString("yyyy-MM-dd") + "T21:00:00";
+                    return CalculateNextThanksgiving(now).AddDays(3).ToString("yyyy-MM-dd") + "T21:00:00";
                 }
             },
             {
-                "${SampleInternalUser1Address}", () =>
+                "${SampleInternalUser1Address}", now =>
                 {
                     return "AdeleV@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser1Name}", () =>
+                "${SampleInternalUser1Name}", now =>
                 {
                     return "Adele Vance";
                 }
             },
             {
-                "${SampleInternalUser1MailNickname}", () =>
+                "${SampleInternalUser1MailNickname}", now =>
                 {
                     return "AdeleV";
                 }
             },
             {
-                "${SampleInternalUser2Address}", () =>
+                "${SampleInternalUser2Address}", now =>
                 {
                     return "samanthab@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser2Name}", () =>
+                "${SampleInternalUser2Name}", now =>
                 {
                     return "Samantha Booth";
                 }
             },
              {
-                "${SampleInternalUser3Address}", () =>
+                "${SampleInternalUser3Address}", now =>
                 {
                     return "DanaS@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser3Name}", () =>
+                "${SampleInternalUser3Name}", now =>
                 {
                     return "Dana Swope";
                 }
             },
             {
-                "${SampleInternalUser4Address}", () =>
+                "${SampleInternalUser4Address}", now =>
                 {
                     return "AlexW@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser4Name}", () =>
+                "${SampleInternalUser4Name}", now =>
                 {
                     return "Alex Wilber";
                 }
             },
             {
-                "${SampleInternalUser5Address}", () =>
+                "${SampleInternalUser5Address}", now =>
                 {
                     return "meganb@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser6Address}", () =>
+                "${SampleInternalUser6Address}", now =>
                 {
                     return "frannis@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser7Address}", () =>
+                "${SampleInternalUser7Address}", now =>
                 {
                     return "fannyd@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser8Address}", () =>
+                "${SampleInternalUser8Address}", now =>
                 {
                     return "alexd@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser8Name}", () =>
+                "${SampleInternalUser8Name}", now =>
                 {
                     return "Alex Darrow";
                 }
             },
             {
-                "${SampleInternalUser9Address}", () =>
+                "${SampleInternalUser9Address}", now =>
                 {
                     return "johndoe@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser10Address}", () =>
+                "${SampleInternalUser10Address}", now =>
                 {
                     return "amala@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser11Address}", () =>
+                "${SampleInternalUser11Address}", now =>
                 {
                     return "conrad@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser12Address}", () =>
+                "${SampleInternalUser12Address}", now =>
                 {
                     return "lothar@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser13Address}", () =>
+                "${SampleInternalUser13Address}", now =>
                 {
                     return "Terrie@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser13Name}", () =>
+                "${SampleInternalUser13Name}", now =>
                 {
                     return "Terrie Barrera";
                 }
             },
             {
-                "${SampleInternalUser14Address}", () =>
+                "${SampleInternalUser14Address}", now =>
                 {
                     return "Lauren@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser14Name}", () =>
+                "${SampleInternalUser14Name}", now =>
                 {
                     return "Lauren Solis";
                 }
             },
             {
-                "${SampleInternalUser15Address}", () =>
+                "${SampleInternalUser15Address}", now =>
                 {
                     return "rufus@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser16Address}", () =>
+                "${SampleInternalUser16Address}", now =>
                 {
                     return "randiw@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleInternalUser16Name}", () =>
+                "${SampleInternalUser16Name}", now =>
                 {
                     return "Randi Welch";
                 }
             },
             {
-                "${SamplePlace1Address}", () =>
+                "${SamplePlace1Address}", now =>
                 {
                     return "bldg1@" + SignInUserDomainName;
                 }
             },
             {
-                "${SamplePlace2Address}", () =>
+                "${SamplePlace2Address}", now =>
                 {
                     return "bldg2@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleRoomList1Address}", () =>
+                "${SampleRoomList1Address}", now =>
                 {
                     return "Building1RroomList@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleConfRoom1Address}", () =>
+                "${SampleConfRoom1Address}", now =>
                 {
                     return "cf100@" + SignInUserDomainName;
                 }
             },
             {
-                "${SampleWorkspace1Address}", () =>
+                "${SampleWorkspace1Address}", now =>
                 {
                     return "ws100@" + SignInUserDomainName;
                 }
             },
             {
-                "${Guid}", () =>
+                "${Guid}", now =>
                 {
                     return Guid.NewGuid().ToString();
                 }
