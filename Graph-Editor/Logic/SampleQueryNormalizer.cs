@@ -343,7 +343,7 @@ namespace Graph_Editor.Logic
                 // Pattern matches: /endpoint/[anything until next / or ? or end of string]
                 // [^/\?$]+ means one or more characters that are not /, ?, or $
                 // (?!createUploadSession|delete|\$ref) ensures the captured part is not "createUploadSession", "delete", or "$ref"
-                string excludedSegments = "createUploadSession|delete|\\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add|remove|archive|unfavorite|markUnread|permanentDelete|applyHold|assignNumber|unassignNumber|microsoft.graph.user";
+                string excludedSegments = "createUploadSession|delete|\\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add|remove|archive|unfavorite|markUnread|permanentDelete|applyHold|assignNumber|unassignNumber|microsoft\\.graph\\.user";
                 if (endpoint == "mailFolders")
                 {
                     excludedSegments += "|inbox(?=/messageRules(?:/|[?]|$))";
