@@ -1121,36 +1121,6 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
-                "${Date0DayLater}", now =>
-                {
-                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
-                }
-            },
-            {
-                "${DateTime0DayLater9}", now =>
-                {
-                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T09:00:00";
-                }
-            },
-            {
-                "${DateTime0DayLater18}", now =>
-                {
-                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T18:00:00";
-                }
-            },
-            {
-                "${DateTime1DayLater0}", now =>
-                {
-                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T00:00:00";
-                }
-            },
-            {
-                "${DateTime1DayLater235959}", now =>
-                {
-                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T23:59:59";
-                }
-            },
-            {
                 "${Date7DayAgo}", now =>
                 {
                     return now.AddDays(-7).ToString("yyyy-MM-dd");
@@ -1166,6 +1136,12 @@ namespace Graph_Editor.Pages.MainEditor
                 "${Date1DayAgo}", now =>
                 {
                     return now.AddDays(-1).ToString("yyyy-MM-dd");
+                }
+            },
+            {
+                "${Date0DayLater}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
                 }
             },
             {
@@ -1217,6 +1193,24 @@ namespace Graph_Editor.Pages.MainEditor
                 }
             },
             {
+                "${DateTime0DayLater9}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T09:00:00";
+                }
+            },
+            {
+                "${DateTime0DayLater18}", now =>
+                {
+                    return now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T18:00:00";
+                }
+            },
+            {
+                "${DateTime1DayLater0}", now =>
+                {
+                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T00:00:00";
+                }
+            },
+            {
                 "${DateTime1DayLater8}", now =>
                 {
                     return now.AddDays(1).ToString("yyyy-MM-dd") + "T08:00:00";
@@ -1256,6 +1250,12 @@ namespace Graph_Editor.Pages.MainEditor
                 "${DateTime1DayLater18}", now =>
                 {
                     return now.AddDays(1).ToString("yyyy-MM-dd") + "T18:00:00";
+                }
+            },
+            {
+                "${DateTime1DayLater235959}", now =>
+                {
+                    return now.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) + "T23:59:59";
                 }
             },
             {
