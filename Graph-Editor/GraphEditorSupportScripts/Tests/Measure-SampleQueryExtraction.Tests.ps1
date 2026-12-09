@@ -227,6 +227,130 @@ Describe 'Confirmed meeting examples' {
     }
 }
 
+Describe 'Confirmed Thanksgiving examples' {
+    $fixtureDir = Join-Path $PSScriptRoot 'Fixtures\ThanksgivingExamples'
+    $root = 'https://graph.microsoft.com/v1.0/'
+    $cases = @(
+        @{
+            Name = 'multivaluelegacyextendedproperty-post-multivalueextendedproperties'
+            Example = 'Create multi-value extended property for event'
+            Url = 'me/events'
+            Start = '2015-11-26T09:00:00'
+            End = '2015-11-29T21:00:00'
+            NewStart = '${DateTimeNextThanksGiving9}'
+            NewEnd = '${DateTimeNextThanksGiving3DayLater21}'
+        },
+        @{
+            Name = 'singlevaluelegacyextendedproperty-post-singlevalueextendedproperties'
+            Example = 'Create a new event and a single-value extended property'
+            Url = 'me/events'
+            Start = '2015-11-26T18:00:00'
+            End = '2015-11-26T23:00:00'
+            NewStart = '${DateTimeNextThanksGiving18}'
+            NewEnd = '${DateTimeNextThanksGiving23}'
+        }
+    )
+
+    It 'replaces both dates only for each complete Thanksgiving event example' {
+        foreach ($case in $cases) {
+            $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+            $expected = $body.Replace('"' + $case.Start + '"', '"' + $case.NewStart + '"').
+                Replace('"' + $case.End + '"', '"' + $case.NewEnd + '"')
+            $expected = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($expected)
+            $source = "api-reference/v1.0/api/$($case.Name).md"
+            $url = $root + $case.Url
+            $request = ConvertFrom-HttpExample @("POST $url", '', $body) $source $case.Example
+            $request.Body | Should Be $expected
+            ($request.Warnings -contains 'thanksgiving_example_changed_needs_review') | Should Be $false
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', $url, $body) | Should Be $expected
+        }
+    }
+
+    It 'leaves both dates unchanged when either example date, meaning or timezone changes' {
+        foreach ($case in $cases) {
+            $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+            $source = "api-reference/v1.0/api/$($case.Name).md"
+            $url = $root + $case.Url
+            foreach ($changed in @(
+                $body.Replace($case.End, '2030-01-01T00:00:00'),
+                $body.Replace($case.Start, $case.Start.Replace('T', '\u0054')),
+                $body.Replace('Thanksgiving', 'Thursday'),
+                $body.Replace('Pacific Standard Time', 'UTC'),
+                $body.Insert(1, '"newProperty":true,'),
+                $body.Substring(0, $body.Length - 1)
+            )) {
+                $request = ConvertFrom-HttpExample @("POST $url", '', $changed) $source $case.Example
+                $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($changed))
+                ($request.Warnings -contains 'thanksgiving_example_changed_needs_review') | Should Be $true
+            }
+        }
+    }
+
+    It 'limits reference extraction to the confirmed source and heading and reports a changed request' {
+        $case = $cases[0]
+        $body = (Get-Content (Join-Path $fixtureDir "$($case.Name).json") -Raw).TrimEnd()
+        $source = "api-reference/v1.0/api/$($case.Name).md"
+        foreach ($entry in @(
+            @{ Source = $source; Example = $case.Example; Method = 'POST'; Url = $case.Url; Warning = $false },
+            @{ Source = $source; Example = $case.Example; Method = 'PATCH'; Url = $case.Url; Warning = $true },
+            @{ Source = $source; Example = $case.Example; Method = 'POST'; Url = 'users'; Warning = $true },
+            @{ Source = 'api-reference/v1.0/api/other.md'; Example = $case.Example; Method = 'POST'; Url = $case.Url; Warning = $false },
+            @{ Source = $source; Example = 'Another example'; Method = 'POST'; Url = $case.Url; Warning = $false }
+        )) {
+            $request = ConvertFrom-HttpExample @("$($entry.Method) $root$($entry.Url)", '', $body) $entry.Source $entry.Example
+            if ($entry.Warning) {
+                $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($body))
+                ($request.Warnings -contains 'thanksgiving_example_changed_needs_review') | Should Be $true
+            }
+            else {
+                ($request.Warnings -contains 'thanksgiving_example_changed_needs_review') | Should Be $false
+                if ($entry.Source -eq $source -and $entry.Example -eq $case.Example) {
+                    $request.Body.Contains('${DateTimeNextThanksGiving9}') | Should Be $true
+                    $request.Body.Contains('${DateTimeNextThanksGiving3DayLater21}') | Should Be $true
+                }
+                else {
+                    $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($body))
+                }
+            }
+        }
+    }
+
+    It 'keeps every built-in Thanksgiving sample on its matching date pair' {
+        $builtIn = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+        $index = Get-QueryIndex $builtIn
+        foreach ($sample in @(
+            @{ Id = '2e76a439-4341-596b-88d0-81eaa16c7587'; Start = '${DateTimeNextThanksGiving9}'; End = '${DateTimeNextThanksGiving3DayLater21}' },
+            @{ Id = '80c09051-4c44-5526-b16e-21a55f7ae6b9'; Start = '${DateTimeNextThanksGiving9}'; End = '${DateTimeNextThanksGiving3DayLater21}' },
+            @{ Id = '83aaf2c1-d240-5122-b2e7-375a688b1c10'; Start = '${DateTimeNextThanksGiving9}'; End = '${DateTimeNextThanksGiving3DayLater21}' },
+            @{ Id = 'd4d0ba95-0cee-5fdf-9841-3eae8a113ffd'; Start = '${DateTimeNextThanksGiving18}'; End = '${DateTimeNextThanksGiving23}' },
+            @{ Id = 'a14fd8d2-0af3-5e66-9cb0-4ae735155d6c'; Start = '${DateTimeNextThanksGiving18}'; End = '${DateTimeNextThanksGiving23}' }
+        )) {
+            $matching = @($index.Values | ForEach-Object { $_ } | Where-Object { $_.Id -eq $sample.Id })
+            $matching.Count | Should Be 1
+            $matching[0].Body.Contains($sample.Start) | Should Be $true
+            $matching[0].Body.Contains($sample.End) | Should Be $true
+        }
+    }
+
+    It 'uses sample user placeholders for Lauren in every built-in multi-value Thanksgiving sample' {
+        $builtIn = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+        $index = Get-QueryIndex $builtIn
+        foreach ($id in @(
+            '2e76a439-4341-596b-88d0-81eaa16c7587',
+            '80c09051-4c44-5526-b16e-21a55f7ae6b9',
+            '83aaf2c1-d240-5122-b2e7-375a688b1c10'
+        )) {
+            $matching = @($index.Values | ForEach-Object { $_ } | Where-Object { $_.Id -eq $id })
+            $matching.Count | Should Be 1
+            $matching[0].Body.Contains('${SampleInternalUser14Address}') | Should Be $true
+            $matching[0].Body.Contains('${SampleInternalUser14Name}') | Should Be $true
+            $matching[0].Body.Contains('Lauren@contoso.com') | Should Be $false
+            $matching[0].Body.Contains('Lauren Solis') | Should Be $false
+        }
+    }
+}
+
 Describe 'Reference request extraction' {
     It 'applies text normalization when neither specialized body rule matches' {
         $body = '{"timeZone":"Pacific Standard Time"}'

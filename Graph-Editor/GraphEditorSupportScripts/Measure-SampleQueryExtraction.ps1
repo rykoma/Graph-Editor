@@ -235,6 +235,16 @@ function ConvertFrom-HttpExample {
             $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
         }
     }
+    elseif (($Source -ceq 'api-reference/v1.0/api/multivaluelegacyextendedproperty-post-multivalueextendedproperties.md' -and
+        $Example -ceq 'Create multi-value extended property for event') -or
+        ($Source -ceq 'api-reference/v1.0/api/singlevaluelegacyextendedproperty-post-singlevalueextendedproperties.md' -and
+        $Example -ceq 'Create a new event and a single-value extended property')) {
+        $normalizedBody = ''
+        if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeThanksgivingBody($method, $url, $requestBody, [ref]$normalizedBody)) {
+            $warnings.Add('thanksgiving_example_changed_needs_review')
+            $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
+        }
+    }
     elseif ($Example -ceq 'Example' -and $Source -cin @(
         'api-reference/v1.0/api/workhoursandlocationssetting-post-occurrences.md',
         'api-reference/v1.0/api/workhoursandlocationssetting-post-recurrences.md',

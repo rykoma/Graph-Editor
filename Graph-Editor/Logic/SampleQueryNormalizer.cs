@@ -22,6 +22,10 @@ namespace Graph_Editor.Logic
 
         public static string NormalizeBody(string method, string url, string body)
         {
+            if (TryNormalizeThanksgivingBody(method, url, body, out string thanksgivingBody))
+            {
+                return thanksgivingBody;
+            }
             if (TryNormalizeMeetingBody(method, url, body, out string meetingBody))
             {
                 return meetingBody;
@@ -91,6 +95,54 @@ namespace Graph_Editor.Logic
                     // Duplicate JSON properties are ambiguous and must not be transformed.
                 }
             }
+            normalizedBody = matched ? NormalizeText(body) : body;
+            return matched;
+        }
+
+        public static bool TryNormalizeThanksgivingBody(string method, string url, string body, out string normalizedBody)
+        {
+            const string root = "https://graph.microsoft.com/v1.0/me/events";
+            // SHA-256 fingerprints of the complete reference examples at revision 337c256781c6d50283a79caf44e0de8ff82332fd.
+            var rules = method == "POST" && url == root
+                ? new[]
+                {
+                    ("B232FAB46C86CC76B48471E03FF1DE53CA9331ECE812712D9475A03397E213A1", "2015-11-26T09:00:00", "2015-11-29T21:00:00", "${DateTimeNextThanksGiving9}", "${DateTimeNextThanksGiving3DayLater21}"),
+                    ("C370D634832AC26772445440A6EE34B9AC92ADB96063BB902993C807BA0981C4", "2015-11-26T18:00:00", "2015-11-26T23:00:00", "${DateTimeNextThanksGiving18}", "${DateTimeNextThanksGiving23}")
+                }
+                : Array.Empty<(string, string, string, string, string)>();
+
+            bool matched = false;
+            if (rules.Length > 0)
+            {
+                try
+                {
+                    using var document = JsonDocument.Parse(body);
+                    string canonical = CanonicalizeExample(document.RootElement);
+                    string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
+                    foreach (var rule in rules)
+                    {
+                        bool exactTokens = Regex.Matches(body, Regex.Escape("\"" + rule.Item2 + "\"")).Count == 1 &&
+                            Regex.Matches(body, Regex.Escape("\"" + rule.Item3 + "\"")).Count == 1 &&
+                            Regex.Matches(body, "\"Pacific Standard Time\"").Count == 2;
+                        if (hash == rule.Item1 && exactTokens)
+                        {
+                            body = body.Replace("\"" + rule.Item2 + "\"", "\"" + rule.Item4 + "\"")
+                                .Replace("\"" + rule.Item3 + "\"", "\"" + rule.Item5 + "\"");
+                            matched = true;
+                            break;
+                        }
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Invalid request bodies remain unchanged apart from existing text normalization.
+                }
+                catch (ArgumentException)
+                {
+                    // Duplicate JSON properties are ambiguous and must not be transformed.
+                }
+            }
+
             normalizedBody = matched ? NormalizeText(body) : body;
             return matched;
         }
