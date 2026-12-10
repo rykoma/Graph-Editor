@@ -219,6 +219,29 @@ function ConvertFrom-HttpExample {
     }
     $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url)
     $warnings = [System.Collections.Generic.List[string]]::new()
+    $dateRangeExamples = @{
+        'api-reference/v1.0/api/user-reminderview.md' = @('Example', 'me/reminderView(')
+        'api-reference/v1.0/api/event-list-instances.md' = @('Example', 'me/events/')
+        'api-reference/v1.0/api/calendar-list-calendarview.md' = @('Example', 'me/calendar/calendarView?')
+        'api-reference/v1.0/api/user-list-calendarview.md' = @('Example', 'me/calendarView?')
+        'api-reference/v1.0/api/workhoursandlocationssetting-occurrencesview.md' = @('Example', 'me/settings/workHoursAndLocations/occurrencesView(')
+        'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' = @('getYammerGroupsActivityDetail by date', 'reports/getYammerGroupsActivityDetail(')
+        'api-reference/v1.0/api/signin-list.md' = @('List all sign-ins during a specific time period', 'auditLogs/signIns?')
+        'api-reference/v1.0/api/reportsroot-list-speakerassignmentsubmissions.md' = @('Get a list of the speaker assignment submissions for a specific date using $filter', 'education/reports/speakerAssignmentSubmissions?')
+        'api-reference/v1.0/api/reportsroot-list-reflectcheckinresponses.md' = @('Get a list of the Reflect check-in responses for a specific date using $filter', 'education/reports/reflectCheckInResponses?')
+        'api-reference/v1.0/api/itemactivitystat-getactivitybyinterval.md' = @('Example', 'drives/{drive-id}/items/{item-id}/getActivitiesByInterval(')
+    }
+    if ($Source -cin $dateRangeExamples.Keys -and $Example -ceq $dateRangeExamples[$Source][0]) {
+        $candidateUrl = ''
+        if ([Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange($method, $url, [ref]$candidateUrl) -and
+            $url.StartsWith('https://graph.microsoft.com/v1.0/' + $dateRangeExamples[$Source][1], [StringComparison]::Ordinal) -and
+            [string]::IsNullOrWhiteSpace($requestBody) -and $headers.Count -eq 0) {
+            $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($candidateUrl)
+        }
+        else {
+            $warnings.Add('date_range_example_changed_needs_review')
+        }
+    }
     $meetingExamples = @{
         'api-reference/v1.0/api/event-tentativelyaccept.md' = 'Example'
         'api-reference/v1.0/api/event-post-attachments.md' = 'Item attachment'
@@ -270,7 +293,7 @@ function ConvertFrom-HttpExample {
             }
         }
     }
-    if ($url -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)' -or $normalizedBody -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)') {
+    if ($normalizedUrl -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)' -or $normalizedBody -match '(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)') {
         $warnings.Add('literal_date_needs_review')
     }
     $guidPattern = '(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'

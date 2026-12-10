@@ -4,6 +4,109 @@ if (-not ('Graph_Editor.Logic.SampleQueryNormalizer' -as [type])) {
     Add-Type -Path (Join-Path $PSScriptRoot '..\..\Logic\SampleQueryNormalizer.cs')
 }
 
+Describe 'Confirmed viewing and history examples' {
+    $cases = @(
+        @{ Source='user-reminderview'; Example='Example'; Id='4018f074-0fe9-5905-846f-c6b5a8fdf42a'; Url="me/reminderView(startDateTime='2017-06-05T10:00:00.0000000',endDateTime='2017-06-11T11:00:00.0000000')" },
+        @{ Source='event-list-instances'; Example='Example'; Id='d1819c37-ec28-55c2-8698-1852e1ceec57'; Url='me/events/AAMkAGVmMDEzMTM4LTZmYWUtNDdkNC1hMDZiLTU1OGY5OTZhYmY4OABGAAAAAAAiQ8W967B7TKBjgx9rVEURBwAiIsqMbYjsT5e-T7KzowPTAAAAAAENAAAiIsqMbYjsT5e-T7KzowPTAAAa_WKzAAA=/instances?startDateTime=2019-04-08T09:00:00.0000000&endDateTime=2019-04-30T09:00:00.0000000&$select=subject,bodyPreview,seriesMasterId,type,recurrence,start,end' },
+        @{ Source='calendar-list-calendarview'; Example='Example'; Id='4487aeee-e8b5-5782-b926-e9128eb6b75a'; Url='me/calendar/calendarView?startDateTime=2017-01-01T19:00:00-08:00&endDateTime=2017-01-07T19:00:00-08:00' },
+        @{ Source='user-list-calendarview'; Example='Example'; Id='7ddb3407-490b-55e3-b1d7-86e386e213b3'; Url='me/calendarView?startDateTime=2020-01-01T19:00:00-08:00&endDateTime=2020-01-02T19:00:00-08:00' },
+        @{ Source='workhoursandlocationssetting-occurrencesview'; Example='Example'; Id='227dbc77-ffa6-5fa4-9837-faacb9ba29dd'; Url="me/settings/workHoursAndLocations/occurrencesView(startDateTime='2025-12-01T00:00:00Z',endDateTime='2025-12-01T23:59:59Z')" },
+        @{ Source='reportroot-getyammergroupsactivitydetail'; Example='getYammerGroupsActivityDetail by date'; Id='14920107-c2b7-5f94-877e-dfbfaa6eb475'; Url="reports/getYammerGroupsActivityDetail(date='2018-03-05')" },
+        @{ Source='signin-list'; Example='List all sign-ins during a specific time period'; Id='86f62085-1aa6-5d0f-a82c-b10ea61a52cc'; Url='auditLogs/signIns?$filter=createdDateTime ge 2024-07-01T00:00:00Z and createdDateTime le 2024-07-14T23:59:59Z' },
+        @{ Source='reportsroot-list-speakerassignmentsubmissions'; Example='Get a list of the speaker assignment submissions for a specific date using $filter'; Id='556b04fd-cda5-5229-a4e4-6bcf2783d8c4'; Url='education/reports/speakerAssignmentSubmissions?$filter=submissionDateTime gt 2025-05-28T00:00:00Z and submissionDateTime lt 2025-05-29T00:00:00Z' },
+        @{ Source='reportsroot-list-reflectcheckinresponses'; Example='Get a list of the Reflect check-in responses for a specific date using $filter'; Id='b1074c7e-7998-5bf9-950a-d603f023e254'; Url='education/reports/reflectCheckInResponses?$filter=submitDateTime gt 2025-06-11T00:00:00.000Z and submitDateTime lt 2025-06-12T00:00:00Z' },
+        @{ Source='itemactivitystat-getactivitybyinterval'; Example='Example'; Id='5b29be6f-3d9a-5434-8fe5-b1063ca8562c'; Url="drives/{drive-id}/items/{item-id}/getActivitiesByInterval(startDateTime='2017-01-01',endDateTime='2017-01-3',interval='day')" },
+        @{ Source='itemactivitystat-getactivitybyinterval'; Example='Example'; Id='07cee6bf-2591-5be8-9759-eb91de043506'; Url="drives/{drive-id}/items/{item-id}/getActivitiesByInterval(startDateTime='2017-01-01',endDateTime='2017-01-3',interval='day')" }
+    )
+    $root = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+    $index = Get-QueryIndex $root
+    $nodes = @($index.Values | ForEach-Object { $_ } | ForEach-Object { $_ })
+
+    It 'matches each confirmed reference request to its built-in URL and unchanged body' {
+        foreach ($case in $cases) {
+            $url = 'https://graph.microsoft.com/v1.0/' + $case.Url
+            $source = 'api-reference/v1.0/api/' + $case.Source + '.md'
+            $request = ConvertFrom-HttpExample @("GET $url") $source $case.Example
+            $node = @($nodes | Where-Object { $_.Id -eq $case.Id })
+            $node.Count | Should Be 1
+            $request.Url | Should Be $node[0].Url
+            $request.Body | Should Be $node[0].Body
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $false
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $node[0].Url
+        }
+    }
+
+    It 'replaces dates before applying the common URL normalization' {
+        $url = 'https://graph.microsoft.com/v1.0/' + $cases[1].Url
+        $candidate = ''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('GET', $url, [ref]$candidate) | Should Be $true
+        $expected = $url.Replace('2019-04-08T09:00:00.0000000', '${DateTimeNextMonthStart}').
+            Replace('2019-04-30T09:00:00.0000000', '${DateTimeFollowingMonthStart}')
+        $candidate | Should Be $expected
+        $normalized = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url)
+        $normalized | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($expected))
+        $normalized | Should Match '/events/\{id\}/instances'
+    }
+
+    It 'returns the original URL on a failed replacement before common normalization' {
+        $url = 'https://graph.microsoft.com/v1.0/' + $cases[1].Url + '&changed=true'
+        $candidate = ''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('GET', $url, [ref]$candidate) | Should Be $false
+        $candidate | Should Be $url
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) |
+            Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+    }
+
+    It 'applies only common normalization to non-GET requests' {
+        $url = 'https://graph.microsoft.com/v1.0/' + $cases[1].Url
+        $candidate = ''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('POST', $url, [ref]$candidate) | Should Be $false
+        $candidate | Should Be $url
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('POST', $url) |
+            Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+    }
+
+    It 'falls back and warns when a confirmed request changes' {
+        foreach ($case in $cases) {
+            $url = 'https://graph.microsoft.com/v1.0/' + $case.Url
+            $source = 'api-reference/v1.0/api/' + $case.Source + '.md'
+            foreach ($changed in @($url + '&changed=true', ($url -replace '(2017|2018|2019|2020|2024|2025)-', '2030-'))) {
+                $request = ConvertFrom-HttpExample @("GET $changed") $source $case.Example
+                $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($changed))
+                ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+            }
+            $request = ConvertFrom-HttpExample @("POST $url") $source $case.Example
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+            $request = ConvertFrom-HttpExample @("GET $url", '', '{"changed":true}') $source $case.Example
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'does not apply the extraction rule to a different source or example' {
+        $case = $cases[0]
+        $url = 'https://graph.microsoft.com/v1.0/' + $case.Url
+        foreach ($source in @('api-reference/v1.0/api/other.md', 'api-reference/v1.0/api/user-list-calendarview.md')) {
+            $request = ConvertFrom-HttpExample @("GET $url") $source 'Example'
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+        }
+        $request = ConvertFrom-HttpExample @("GET $url") 'api-reference/v1.0/api/user-reminderview.md' 'Another example'
+        $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+    }
+
+    It 'does not rewrite changed comparison operators or activity intervals' {
+        foreach ($case in @($cases[7], $cases[8], $cases[9])) {
+            $url = 'https://graph.microsoft.com/v1.0/' + $case.Url
+            $changed = $url.Replace(' gt ', ' ge ').Replace("interval='day'", "interval='week'")
+            $source = 'api-reference/v1.0/api/' + $case.Source + '.md'
+            $request = ConvertFrom-HttpExample @("GET $changed") $source $case.Example
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($changed))
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+        }
+    }
+}
+
 Describe 'Confirmed work plan examples' {
     $root = 'https://graph.microsoft.com/v1.0/me/settings/workHoursAndLocations/'
     $occurrence = @'

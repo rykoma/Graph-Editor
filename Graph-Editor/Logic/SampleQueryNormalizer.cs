@@ -15,6 +15,51 @@ namespace Graph_Editor.Logic
             return ReplaceSampleUpnToPlaceholder(ReplaceSampleEntryIdToPlaceholder(ReplaceSampleGuidToPlaceholder(ReplaceProperPhrasesToPlaceholders(input))));
         }
 
+        public static string NormalizeUrl(string method, string input)
+        {
+            TryReplaceDateRange(method, input, out string result);
+            return NormalizeUrl(result);
+        }
+
+        public static bool TryReplaceDateRange(string method, string input, out string result)
+        {
+            const string root = "https://graph.microsoft.com/v1.0/";
+            // Exact request URLs from microsoft-graph-docs revision 337c256781c6d50283a79caf44e0de8ff82332fd.
+            var rule = method == "GET" ? input switch
+            {
+                root + "me/reminderView(startDateTime='2017-06-05T10:00:00.0000000',endDateTime='2017-06-11T11:00:00.0000000')" =>
+                    ("2017-06-05T10:00:00.0000000", "2017-06-11T11:00:00.0000000", "${DateTime1DayLater10}", "${DateTime3DayLater17}"),
+                root + "me/events/AAMkAGVmMDEzMTM4LTZmYWUtNDdkNC1hMDZiLTU1OGY5OTZhYmY4OABGAAAAAAAiQ8W967B7TKBjgx9rVEURBwAiIsqMbYjsT5e-T7KzowPTAAAAAAENAAAiIsqMbYjsT5e-T7KzowPTAAAa_WKzAAA=/instances?startDateTime=2019-04-08T09:00:00.0000000&endDateTime=2019-04-30T09:00:00.0000000&$select=subject,bodyPreview,seriesMasterId,type,recurrence,start,end" =>
+                    ("2019-04-08T09:00:00.0000000", "2019-04-30T09:00:00.0000000", "${DateTimeNextMonthStart}", "${DateTimeFollowingMonthStart}"),
+                root + "me/calendar/calendarView?startDateTime=2017-01-01T19:00:00-08:00&endDateTime=2017-01-07T19:00:00-08:00" =>
+                    ("2017-01-01T19:00:00-08:00", "2017-01-07T19:00:00-08:00", "${DateTimeTomorrowStartWithLocalOffset}", "${DateTime7DaysLaterStartWithLocalOffset}"),
+                root + "me/calendarView?startDateTime=2020-01-01T19:00:00-08:00&endDateTime=2020-01-02T19:00:00-08:00" =>
+                    ("2020-01-01T19:00:00-08:00", "2020-01-02T19:00:00-08:00", "${DateTimeTomorrowStartWithLocalOffset}", "${DateTime2DaysLaterStartWithLocalOffset}"),
+                root + "me/settings/workHoursAndLocations/occurrencesView(startDateTime='2025-12-01T00:00:00Z',endDateTime='2025-12-01T23:59:59Z')" =>
+                    ("2025-12-01T00:00:00Z", "2025-12-01T23:59:59Z", "${DateTimeTomorrowLocalDayStartUtc}", "${DateTimeTomorrowLocalDayEndUtc}"),
+                root + "reports/getYammerGroupsActivityDetail(date='2018-03-05')" =>
+                    ("2018-03-05", "", "${Date7DayAgo}", ""),
+                root + "auditLogs/signIns?$filter=createdDateTime ge 2024-07-01T00:00:00Z and createdDateTime le 2024-07-14T23:59:59Z" =>
+                    ("2024-07-01T00:00:00Z", "2024-07-14T23:59:59Z", "${DateTimeUtc15DaysAgoStart}", "${DateTimeUtc2DaysAgoEnd}"),
+                root + "education/reports/speakerAssignmentSubmissions?$filter=submissionDateTime gt 2025-05-28T00:00:00Z and submissionDateTime lt 2025-05-29T00:00:00Z" =>
+                    ("2025-05-28T00:00:00Z", "2025-05-29T00:00:00Z", "${DateTimeUtc2DaysAgoStart}", "${DateTimeUtc1DayAgoStart}"),
+                root + "education/reports/reflectCheckInResponses?$filter=submitDateTime gt 2025-06-11T00:00:00.000Z and submitDateTime lt 2025-06-12T00:00:00Z" =>
+                    ("2025-06-11T00:00:00.000Z", "2025-06-12T00:00:00Z", "${DateTimeUtc2DaysAgoStart}", "${DateTimeUtc1DayAgoStart}"),
+                root + "drives/{drive-id}/items/{item-id}/getActivitiesByInterval(startDateTime='2017-01-01',endDateTime='2017-01-3',interval='day')" =>
+                    ("2017-01-01", "2017-01-3", "${LocalDate4DaysAgo}", "${LocalDate1DayAgo}"),
+                _ => default
+            } : default;
+
+            if (rule.Item1 == null)
+            {
+                result = input;
+                return false;
+            }
+            result = input.Replace(rule.Item1, rule.Item3);
+            if (rule.Item2.Length > 0) result = result.Replace(rule.Item2, rule.Item4);
+            return true;
+        }
+
         public static string NormalizeText(string input)
         {
             return ReplaceProperPhrasesToPlaceholders(input);

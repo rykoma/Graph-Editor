@@ -1053,7 +1053,7 @@ namespace Graph_Editor.Pages.SampleQuery
                 // Successfully parsed clipboard text into RequestRecord
                 // Set them to the corresponding UI elements
                 ComboBox_Method.SelectedValue = clipboardRequest.Method;
-                TextBox_Url.Text = SampleQueryNormalizer.NormalizeUrl(clipboardRequest.Url);
+                TextBox_Url.Text = SampleQueryNormalizer.NormalizeUrl(clipboardRequest.Method, clipboardRequest.Url);
                 sampleHeaders.Clear();
                 foreach (var header in clipboardRequest.Headers)
                 {

@@ -1020,8 +1020,20 @@ namespace Graph_Editor.Pages.MainEditor
 
         private string ResolveSampleQueryPlaceholder(string OriginalSampleQyeryString, DateTime referenceTime)
         {
+            return ResolveSampleQueryPlaceholder(OriginalSampleQyeryString, referenceTime, TimeZoneInfo.Local);
+        }
+
+        private string ResolveSampleQueryPlaceholder(string OriginalSampleQyeryString, DateTime referenceTime, TimeZoneInfo zone)
+        {
             string result = OriginalSampleQyeryString;
 
+            foreach (var function in TimeZoneAwareSampleQueryFunctions)
+            {
+                if (result.Contains(function.Key))
+                {
+                    result = result.Replace(function.Key, function.Value(referenceTime, zone));
+                }
+            }
             foreach (var function in SampleQueryFunctions)
             {
                 result = result.Replace(function.Key, function.Value(referenceTime));
@@ -1073,8 +1085,69 @@ namespace Graph_Editor.Pages.MainEditor
             return thanksgiving;
         }
 
+        private static DateTimeOffset ResolveLocalDayBoundary(DateTime date, bool end, TimeZoneInfo zone)
+        {
+            DateTime day = DateTime.SpecifyKind(date.Date, DateTimeKind.Unspecified);
+            DateTime boundary = end ? day.AddDays(1).AddSeconds(-1) : day;
+            while (zone.IsInvalidTime(boundary))
+            {
+                boundary = boundary.AddSeconds(end ? -1 : 1);
+                if (boundary.Date != day)
+                {
+                    throw new InvalidOperationException($"Local date {day:yyyy-MM-dd} has no valid time in time zone '{zone.Id}'.");
+                }
+            }
+
+            TimeSpan offset = zone.IsAmbiguousTime(boundary)
+                ? (end ? zone.GetAmbiguousTimeOffsets(boundary).Min() : zone.GetAmbiguousTimeOffsets(boundary).Max())
+                : zone.GetUtcOffset(boundary);
+            return new DateTimeOffset(boundary, offset);
+        }
+
+        private static string FormatLocalDayStartWithOffset(DateTime now, int daysFromToday, TimeZoneInfo zone)
+        {
+            return ResolveLocalDayBoundary(now.Date.AddDays(daysFromToday), false, zone)
+                .ToString("yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private static string ConvertTomorrowLocalDayBoundaryToUtc(DateTime now, bool end, TimeZoneInfo zone)
+        {
+            return ResolveLocalDayBoundary(now.Date.AddDays(1), end, zone).UtcDateTime
+                .ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private static string FormatUtcDayBoundary(DateTime now, int daysFromUtcToday, bool end, TimeZoneInfo zone)
+        {
+            DateTime utc = now.Kind == DateTimeKind.Local && zone.Equals(TimeZoneInfo.Local)
+                ? now.ToUniversalTime()
+                : TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(now, DateTimeKind.Unspecified), zone);
+            DateTime boundary = utc.Date.AddDays(daysFromUtcToday);
+            if (end)
+            {
+                boundary = boundary.AddDays(1).AddSeconds(-1);
+            }
+            return boundary.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private static readonly Dictionary<string, Func<DateTime, TimeZoneInfo, string>> TimeZoneAwareSampleQueryFunctions = new Dictionary<string, Func<DateTime, TimeZoneInfo, string>>()
+        {
+            { "${DateTimeTomorrowStartWithLocalOffset}", (now, zone) => FormatLocalDayStartWithOffset(now, 1, zone) },
+            { "${DateTime2DaysLaterStartWithLocalOffset}", (now, zone) => FormatLocalDayStartWithOffset(now, 2, zone) },
+            { "${DateTime7DaysLaterStartWithLocalOffset}", (now, zone) => FormatLocalDayStartWithOffset(now, 7, zone) },
+            { "${DateTimeTomorrowLocalDayStartUtc}", (now, zone) => ConvertTomorrowLocalDayBoundaryToUtc(now, false, zone) },
+            { "${DateTimeTomorrowLocalDayEndUtc}", (now, zone) => ConvertTomorrowLocalDayBoundaryToUtc(now, true, zone) },
+            { "${DateTimeUtc15DaysAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -15, false, zone) },
+            { "${DateTimeUtc2DaysAgoEnd}", (now, zone) => FormatUtcDayBoundary(now, -2, true, zone) },
+            { "${DateTimeUtc2DaysAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -2, false, zone) },
+            { "${DateTimeUtc1DayAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -1, false, zone) },
+        };
+
         private readonly Dictionary<string, Func<DateTime, string>> SampleQueryFunctions = new Dictionary<string, Func<DateTime, string>>()
         {
+            { "${DateTimeNextMonthStart}", now => new DateTime(now.Year, now.Month, 1).AddMonths(1).ToString("yyyy-MM-dd'T'HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeFollowingMonthStart}", now => new DateTime(now.Year, now.Month, 1).AddMonths(2).ToString("yyyy-MM-dd'T'HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${LocalDate4DaysAgo}", now => now.AddDays(-4).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${LocalDate1DayAgo}", now => now.AddDays(-1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) },
             {
                 "${DomainName}", now =>
                 {
