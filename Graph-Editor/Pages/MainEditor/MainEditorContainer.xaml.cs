@@ -1149,10 +1149,10 @@ namespace Graph_Editor.Pages.MainEditor
             { "${DateTimeUtc2DaysAgoEnd}", (now, zone) => FormatUtcDayBoundary(now, -2, true, zone) },
             { "${DateTimeUtc2DaysAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -2, false, zone) },
             { "${DateTimeUtc1DayAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -1, false, zone) },
-            { "${DateTimeUtc7DaysAgo}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddDays(-7).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
-            { "${DateTimeUtcNow}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
-            { "${DateTimeUtc7DaysLater}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddDays(7).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
-            { "${DateTimeUtc50MinutesLater}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddMinutes(50).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtc7DaysAgo}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddDays(-7).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtcNow}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtc7DaysLater}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddDays(7).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtc50MinutesLater}", (now, zone) => ConvertReferenceTimeToUtc(now, zone).AddMinutes(50).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture) },
         };
 
         private readonly Dictionary<string, Func<DateTime, string>> SampleQueryFunctions = new Dictionary<string, Func<DateTime, string>>()

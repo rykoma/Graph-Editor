@@ -177,13 +177,13 @@ Describe 'Sample query placeholder resolution' {
         $resolver = [SampleQueryPlaceholderTestAdapter]::new()
         $tokens = '${DateTimeUtc7DaysAgo}|${DateTimeUtcNow}|${DateTimeUtc7DaysLater}|${DateTimeUtc50MinutesLater}'
         $japan = [TimeZoneInfo]::FindSystemTimeZoneById('Tokyo Standard Time')
-        $resolver.ResolveInZone($tokens, [datetime]'2026-01-01T00:30:15', $japan) |
-            Should Be '2025-12-24T15:30:15.0000000Z|2025-12-31T15:30:15.0000000Z|2026-01-07T15:30:15.0000000Z|2025-12-31T16:20:15.0000000Z'
+        $resolver.ResolveInZone($tokens, [datetime]'2026-01-01T00:30:15.9876543', $japan) |
+            Should Be '2025-12-24T15:30:15Z|2025-12-31T15:30:15Z|2026-01-07T15:30:15Z|2025-12-31T16:20:15Z'
         $pacific = [TimeZoneInfo]::FindSystemTimeZoneById('Pacific Standard Time')
         $resolver.ResolveInZone($tokens, [datetime]'2024-03-01T00:30:00', $pacific) |
-            Should Be '2024-02-23T08:30:00.0000000Z|2024-03-01T08:30:00.0000000Z|2024-03-08T08:30:00.0000000Z|2024-03-01T09:20:00.0000000Z'
+            Should Be '2024-02-23T08:30:00Z|2024-03-01T08:30:00Z|2024-03-08T08:30:00Z|2024-03-01T09:20:00Z'
         $resolver.ResolveInZone('${DateTimeUtc50MinutesLater}', [datetime]::SpecifyKind([datetime]'2024-02-29T23:30:00', [DateTimeKind]::Utc), $japan) |
-            Should Be '2024-03-01T00:20:00.0000000Z'
+            Should Be '2024-03-01T00:20:00Z'
     }
 
     It 'resolves all built-in print ranges and subscription expiry at load time' {
@@ -197,10 +197,10 @@ Describe 'Sample query placeholder resolution' {
         $zone = [TimeZoneInfo]::FindSystemTimeZoneById('Tokyo Standard Time')
         foreach ($id in @('60914edf-1dda-5c2e-afaa-47bcb9a39416', 'dbaf8d65-d163-5081-8f7d-e1652cb4b54e', '5d08454b-d0b6-5c72-8e7c-75c6491ecef0')) {
             $url = $resolver.ResolveInZone((Find-Node $root $id).Url, $now, $zone)
-            $url | Should Match 'startDateTime=2025-12-24T15:30:15\.0000000Z,endDateTime=2025-12-31T15:30:15\.0000000Z\)$'
+            $url | Should Match 'startDateTime=2025-12-24T15:30:15Z,endDateTime=2025-12-31T15:30:15Z\)$'
         }
         $body = $resolver.ResolveInZone((Find-Node $root '4ec4f6dd-9ac9-5667-ae72-ce0f24508029').Body, $now, $zone)
-        $body | Should Match '"expirationDateTime"\s*:\s*"2025-12-31T16:20:15\.0000000Z"'
+        $body | Should Match '"expirationDateTime"\s*:\s*"2025-12-31T16:20:15Z"'
     }
 
     It 'resolves all built-in viewing URLs and bodies with one fixed clock and zone' {
