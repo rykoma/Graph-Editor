@@ -1116,11 +1116,20 @@ namespace Graph_Editor.Pages.MainEditor
                 .ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture);
         }
 
-        private static string FormatUtcDayBoundary(DateTime now, int daysFromUtcToday, bool end, TimeZoneInfo zone)
+        private static DateTime ToReferenceUtc(DateTime now, TimeZoneInfo zone)
         {
-            DateTime utc = now.Kind == DateTimeKind.Local && zone.Equals(TimeZoneInfo.Local)
+            if (now.Kind == DateTimeKind.Utc)
+            {
+                return now;
+            }
+            return now.Kind == DateTimeKind.Local && zone.Equals(TimeZoneInfo.Local)
                 ? now.ToUniversalTime()
                 : TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(now, DateTimeKind.Unspecified), zone);
+        }
+
+        private static string FormatUtcDayBoundary(DateTime now, int daysFromUtcToday, bool end, TimeZoneInfo zone)
+        {
+            DateTime utc = ToReferenceUtc(now, zone);
             DateTime boundary = utc.Date.AddDays(daysFromUtcToday);
             if (end)
             {
@@ -1140,6 +1149,10 @@ namespace Graph_Editor.Pages.MainEditor
             { "${DateTimeUtc2DaysAgoEnd}", (now, zone) => FormatUtcDayBoundary(now, -2, true, zone) },
             { "${DateTimeUtc2DaysAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -2, false, zone) },
             { "${DateTimeUtc1DayAgoStart}", (now, zone) => FormatUtcDayBoundary(now, -1, false, zone) },
+            { "${DateTimeUtc7DaysAgo}", (now, zone) => ToReferenceUtc(now, zone).AddDays(-7).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtcNow}", (now, zone) => ToReferenceUtc(now, zone).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtc7DaysLater}", (now, zone) => ToReferenceUtc(now, zone).AddDays(7).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
+            { "${DateTimeUtc50MinutesLater}", (now, zone) => ToReferenceUtc(now, zone).AddMinutes(50).ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture) },
         };
 
         private readonly Dictionary<string, Func<DateTime, string>> SampleQueryFunctions = new Dictionary<string, Func<DateTime, string>>()

@@ -4,6 +4,96 @@ if (-not ('Graph_Editor.Logic.SampleQueryNormalizer' -as [type])) {
     Add-Type -Path (Join-Path $PSScriptRoot '..\..\Logic\SampleQueryNormalizer.cs')
 }
 
+Describe 'Confirmed expiration and archived print examples' {
+    $base = 'https://graph.microsoft.com/v1.0/'
+    $extensionSource = 'api-reference/v1.0/api/opentypeextension-post-opentypeextension.md'
+    $cases = @(
+        @{ Name='Create a message and extension in the same call'; Url='me/messages'; Body='{"subject":"Annual review","body":{"contentType":"HTML","content":"You should be proud!"},"toRecipients":[{"emailAddress":{"address":"rufus@contoso.com"}}],"extensions":[{"@odata.type":"microsoft.graph.openTypeExtension","extensionName":"Com.Contoso.Referral","companyName":"Wingtip Toys","expirationDate":"2015-12-30T11:00:00.000Z","dealValue":10000}]}' },
+        @{ Name='Create an extension in the specified message'; Url='me/messages/AAMkAGE1M2IyNGNmLTI5MTktNDUyZi1iOTVl===/extensions'; Body='{"@odata.type":"microsoft.graph.openTypeExtension","extensionName":"Com.Contoso.Referral","companyName":"Wingtip Toys","dealValue":500050,"expirationDate":"2015-12-03T10:00:00.000Z"}' },
+        @{ Name='Create an extension in the specified group event'; Url='groups/f5480dfd-7d77-4d0b-ba2e-3391953cc74a/events/AAMkADVl17IsAAA=/extensions'; Body='{"@odata.type":"microsoft.graph.openTypeExtension","extensionName":"Com.Contoso.Deal","companyName":"Alpine Skis","dealValue":1010100,"expirationDate":"2015-07-03T13:04:00.000Z"}' },
+        @{ Name='Create an extension in a new group post'; Url='groups/37df2ff0-0de0-4c33-8aee-75289364aef6/threads/AAQkADJizZJpEWwqDHsEpV_KA==/posts/AAMkADJiUg96QZUkA-ICwMubAAC1heiSAAA=/reply'; Body='{"post":{"body":{"contentType":"html","content":"<html><body><div><div><div><div>When and where? </div></div></div></div></body></html>"},"extensions":[{"@odata.type":"microsoft.graph.openTypeExtension","extensionName":"Com.Contoso.HR","companyName":"Contoso","expirationDate":"2015-07-03T13:04:00.000Z","topPicks":["Employees only","Add spouse or guest","Add family"]}]}}' },
+        @{ Name='Create an extension in a new group post using POST operation'; Url='groups/37df2ff0-0de0-4c33-8aee-75289364aef6/conversations'; Body='{"Topic":"Does anyone have a second?","Threads":[{"Posts":[{"Body":{"ContentType":"HTML","Content":"This is urgent!"},"Extensions":[{"@odata.type":"microsoft.graph.openTypeExtension","extensionName":"Com.Contoso.Benefits","companyName":"Contoso","expirationDate":"2016-08-03T11:00:00.000Z","topPicks":["Employees only","Add spouse or guest","Add family"]}]}]}]}' }
+    )
+    $root = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+    $nodes = @((Get-QueryIndex $root).Values | ForEach-Object { $_ } | ForEach-Object { $_ })
+
+    It 'matches all five reference bodies in every built-in category' {
+        foreach ($case in $cases) {
+            $url = $base + $case.Url
+            $request = ConvertFrom-HttpExample @("POST $url", '', $case.Body) $extensionSource $case.Name
+            ($request.Warnings -contains 'expiration_example_changed_needs_review') | Should Be $false
+            $request.Body | Should Match '\$\{DateTimeUtc7DaysLater\}'
+            $matches = @($nodes | Where-Object { $_.Name -ceq $case.Name -and $_.Method -ceq 'POST' -and $_.Url -ceq $request.Url })
+            $matches.Count | Should Be 5
+            foreach ($node in $matches) {
+                [System.Text.Json.Nodes.JsonNode]::DeepEquals([System.Text.Json.Nodes.JsonNode]::Parse($request.Body), [System.Text.Json.Nodes.JsonNode]::Parse($node.Body)) | Should Be $true
+            }
+        }
+    }
+
+    It 'matches the subscription update and warns on changed examples' {
+        $source = 'api-reference/v1.0/api/subscription-update.md'
+        $body = '{"expirationDateTime":"2016-11-22T18:23:45.9356913Z"}'
+        $request = ConvertFrom-HttpExample @("PATCH $($base)subscriptions/{id}", '', $body) $source 'Example'
+        $request.Body | Should Be '{"expirationDateTime":"${DateTimeUtc50MinutesLater}"}'
+        $node = @($nodes | Where-Object { $_.Id -eq '4ec4f6dd-9ac9-5667-ae72-ce0f24508029' })[0]
+        [System.Text.Json.Nodes.JsonNode]::DeepEquals([System.Text.Json.Nodes.JsonNode]::Parse($request.Body), [System.Text.Json.Nodes.JsonNode]::Parse($node.Body)) | Should Be $true
+        $changed = $body.Replace('2016-', '2017-')
+        $request = ConvertFrom-HttpExample @("PATCH $($base)subscriptions/{id}", '', $changed) $source 'Example'
+        $request.Body | Should Be $changed
+        ($request.Warnings -contains 'expiration_example_changed_needs_review') | Should Be $true
+    }
+
+    It 'falls back for changed extension bodies, methods, destinations and mismatched example names' {
+        foreach ($case in $cases) {
+            $url = $base + $case.Url
+            $changed = $case.Body.Replace('companyName', 'otherCompanyName')
+            foreach ($entry in @(
+                @{ Line="POST $url"; Body=$changed; Name=$case.Name },
+                @{ Line="PATCH $url"; Body=$case.Body; Name=$case.Name },
+                @{ Line="POST $($url)?changed=true"; Body=$case.Body; Name=$case.Name },
+                @{ Line="POST $url"; Body=$case.Body; Name=$cases[($cases.IndexOf($case) + 1) % $cases.Count].Name }
+            )) {
+                $request = ConvertFrom-HttpExample @($entry.Line, '', $entry.Body) $extensionSource $entry.Name
+                $request.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($entry.Body))
+                ($request.Warnings -contains 'expiration_example_changed_needs_review') | Should Be $true
+            }
+            $nonTarget = ConvertFrom-HttpExample @("POST $url", '', $case.Body) 'api-reference/v1.0/api/other.md' $case.Name
+            $nonTarget.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($case.Body))
+            ($nonTarget.Warnings -contains 'expiration_example_changed_needs_review') | Should Be $false
+            $withHeader = ConvertFrom-HttpExample @("POST $url", 'Prefer: test', '', $case.Body) $extensionSource $case.Name
+            $withHeader.Body | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($case.Body))
+            ($withHeader.Warnings -contains 'expiration_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'matches all print URLs and warns on changes' {
+        foreach ($case in @(
+            @{ Type='User'; Param='userId'; Id='60914edf-1dda-5c2e-afaa-47bcb9a39416' },
+            @{ Type='Group'; Param='groupId'; Id='dbaf8d65-d163-5081-8f7d-e1652cb4b54e' },
+            @{ Type='Printer'; Param='printerId'; Id='5d08454b-d0b6-5c72-8e7c-75c6491ecef0' }
+        )) {
+            $source = "api-reference/v1.0/api/reports-get$($case.Type.ToLower())archivedprintjobs.md"
+            $url = "$($base)reports/get$($case.Type)ArchivedPrintJobs($($case.Param)='{id}',startDateTime=<timestamp>,endDateTime=<timestamp>)"
+            $request = ConvertFrom-HttpExample @("GET $url") $source 'Example'
+            $node = @($nodes | Where-Object { $_.Id -eq $case.Id })[0]
+            $request.Url | Should Be $node.Url
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $false
+            $changed = $url.Replace('<timestamp>', '2020-01-01T00:00:00Z')
+            $request = ConvertFrom-HttpExample @("GET $changed") $source 'Example'
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($changed))
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'preserves policy reference thresholds in order' {
+        $node = @($nodes | Where-Object { $_.Id -eq '4d52e189-3aac-51fa-bcad-ae887d505e01' })[0]
+        $policy = $node.Body | ConvertFrom-Json -DateKind String
+        ($policy.restrictions.passwordCredentials.restrictForAppsCreatedAfterDateTime -join '|') |
+            Should Be '2019-10-19T10:37:00Z|2014-10-19T10:37:00Z|2019-10-19T10:37:00Z|2014-10-19T10:37:00Z'
+    }
+}
+
 Describe 'Confirmed viewing and history examples' {
     $cases = @(
         @{ Source='user-reminderview'; Example='Example'; Id='4018f074-0fe9-5905-846f-c6b5a8fdf42a'; Url="me/reminderView(startDateTime='2017-06-05T10:00:00.0000000',endDateTime='2017-06-11T11:00:00.0000000')" },

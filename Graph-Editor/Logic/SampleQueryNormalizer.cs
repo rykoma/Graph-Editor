@@ -24,6 +24,15 @@ namespace Graph_Editor.Logic
         public static bool TryReplaceDateRange(string method, string input, out string result)
         {
             const string root = "https://graph.microsoft.com/v1.0/";
+            foreach (var target in new[] { ("User", "userId"), ("Group", "groupId"), ("Printer", "printerId") })
+            {
+                string original = root + $"reports/get{target.Item1}ArchivedPrintJobs({target.Item2}='{{id}}',startDateTime=<timestamp>,endDateTime=<timestamp>)";
+                if (method == "GET" && input == original)
+                {
+                    result = root + $"reports/get{target.Item1}ArchivedPrintJobs({target.Item2}='{{id}}',startDateTime=${{DateTimeUtc7DaysAgo}},endDateTime=${{DateTimeUtcNow}})";
+                    return true;
+                }
+            }
             // Exact request URLs from microsoft-graph-docs revision 337c256781c6d50283a79caf44e0de8ff82332fd.
             var rule = method == "GET" ? input switch
             {
@@ -67,6 +76,10 @@ namespace Graph_Editor.Logic
 
         public static string NormalizeBody(string method, string url, string body)
         {
+            if (TryNormalizeExpirationBody(method, url, body, out string expirationBody))
+            {
+                return expirationBody;
+            }
             if (TryNormalizeThanksgivingBody(method, url, body, out string thanksgivingBody))
             {
                 return thanksgivingBody;
@@ -80,6 +93,41 @@ namespace Graph_Editor.Logic
                 return workPlanBody;
             }
             return NormalizeText(body);
+        }
+
+        public static bool TryNormalizeExpirationBody(string method, string url, string body, out string normalizedBody)
+        {
+            const string root = "https://graph.microsoft.com/v1.0/";
+            // Fingerprints of complete request bodies at microsoft-graph-docs-contrib revision 337c256781c6d50283a79caf44e0de8ff82332fd.
+            var rule = (method, url) switch
+            {
+                ("POST", root + "me/messages") => ("19DB17EAA92BD7C32A6C51095CE6194DFABD141DB0FB349A1783BB38E6904314", "2015-12-30T11:00:00.000Z", "${DateTimeUtc7DaysLater}"),
+                ("POST", root + "me/messages/AAMkAGE1M2IyNGNmLTI5MTktNDUyZi1iOTVl===/extensions") => ("5BA83C76BFC90D5EC4E2F1770D2F83EA06013F8B1933574DAB1E33E97D6C1D3E", "2015-12-03T10:00:00.000Z", "${DateTimeUtc7DaysLater}"),
+                ("POST", root + "groups/f5480dfd-7d77-4d0b-ba2e-3391953cc74a/events/AAMkADVl17IsAAA=/extensions") => ("5117E35C3F28DDAF53A2E19F4284D723BBD6C5BB59D0E9DDAD4FDC6CB1AA4E65", "2015-07-03T13:04:00.000Z", "${DateTimeUtc7DaysLater}"),
+                ("POST", root + "groups/37df2ff0-0de0-4c33-8aee-75289364aef6/threads/AAQkADJizZJpEWwqDHsEpV_KA==/posts/AAMkADJiUg96QZUkA-ICwMubAAC1heiSAAA=/reply") => ("4CAD5798CE6F02308CA53602BB1EE1CC606EC74178B2014AEDEB89DA21ACBBF2", "2015-07-03T13:04:00.000Z", "${DateTimeUtc7DaysLater}"),
+                ("POST", root + "groups/37df2ff0-0de0-4c33-8aee-75289364aef6/conversations") => ("E2AAD37335547C25C24B8458122620B0BFA9314AE07EF1CBA0ECB4356B3BFBFC", "2016-08-03T11:00:00.000Z", "${DateTimeUtc7DaysLater}"),
+                ("PATCH", root + "subscriptions/{id}") => ("94233B87D8DE14F9802A154502E7994C9EBBE5E8F1A054EC0B8CDA66997B0BE5", "2016-11-22T18:23:45.9356913Z", "${DateTimeUtc50MinutesLater}"),
+                _ => default
+            };
+            bool matched = false;
+            if (rule.Item1 != null)
+            {
+                try
+                {
+                    using var document = JsonDocument.Parse(body);
+                    string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(CanonicalizeExample(document.RootElement))));
+                    string token = "\"" + rule.Item2 + "\"";
+                    if (hash == rule.Item1 && Regex.Matches(body, Regex.Escape(token)).Count == 1)
+                    {
+                        body = body.Replace(token, "\"" + rule.Item3 + "\"");
+                        matched = true;
+                    }
+                }
+                catch (JsonException) { }
+                catch (ArgumentException) { }
+            }
+            normalizedBody = matched ? NormalizeText(body) : body;
+            return matched;
         }
 
         public static bool TryNormalizeMeetingBody(string method, string url, string body, out string normalizedBody)

@@ -230,6 +230,9 @@ function ConvertFrom-HttpExample {
         'api-reference/v1.0/api/reportsroot-list-speakerassignmentsubmissions.md' = @('Get a list of the speaker assignment submissions for a specific date using $filter', 'education/reports/speakerAssignmentSubmissions?')
         'api-reference/v1.0/api/reportsroot-list-reflectcheckinresponses.md' = @('Get a list of the Reflect check-in responses for a specific date using $filter', 'education/reports/reflectCheckInResponses?')
         'api-reference/v1.0/api/itemactivitystat-getactivitybyinterval.md' = @('Example', 'drives/{drive-id}/items/{item-id}/getActivitiesByInterval(')
+        'api-reference/v1.0/api/reports-getuserarchivedprintjobs.md' = @('Example', 'reports/getUserArchivedPrintJobs(')
+        'api-reference/v1.0/api/reports-getgrouparchivedprintjobs.md' = @('Example', 'reports/getGroupArchivedPrintJobs(')
+        'api-reference/v1.0/api/reports-getprinterarchivedprintjobs.md' = @('Example', 'reports/getPrinterArchivedPrintJobs(')
     }
     if ($Source -cin $dateRangeExamples.Keys -and $Example -ceq $dateRangeExamples[$Source][0]) {
         $candidateUrl = ''
@@ -242,6 +245,15 @@ function ConvertFrom-HttpExample {
             $warnings.Add('date_range_example_changed_needs_review')
         }
     }
+    $expirationExamples = @{
+        'Create a message and extension in the same call' = 'me/messages'
+        'Create an extension in the specified message' = 'me/messages/AAMkAGE1M2IyNGNmLTI5MTktNDUyZi1iOTVl===/extensions'
+        'Create an extension in the specified group event' = 'groups/f5480dfd-7d77-4d0b-ba2e-3391953cc74a/events/AAMkADVl17IsAAA=/extensions'
+        'Create an extension in a new group post' = 'groups/37df2ff0-0de0-4c33-8aee-75289364aef6/threads/AAQkADJizZJpEWwqDHsEpV_KA==/posts/AAMkADJiUg96QZUkA-ICwMubAAC1heiSAAA=/reply'
+        'Create an extension in a new group post using POST operation' = 'groups/37df2ff0-0de0-4c33-8aee-75289364aef6/conversations'
+    }
+    $isExtensionExpiration = $Source -ceq 'api-reference/v1.0/api/opentypeextension-post-opentypeextension.md' -and $Example -cin $expirationExamples.Keys
+    $isSubscriptionExpiration = $Source -ceq 'api-reference/v1.0/api/subscription-update.md' -and $Example -ceq 'Example'
     $meetingExamples = @{
         'api-reference/v1.0/api/event-tentativelyaccept.md' = 'Example'
         'api-reference/v1.0/api/event-post-attachments.md' = 'Item attachment'
@@ -251,7 +263,15 @@ function ConvertFrom-HttpExample {
         'api-reference/v1.0/api/user-findmeetingtimes.md' = 'Example'
         'api-reference/v1.0/api/bookingbusiness-post-appointments.md' = 'Example'
     }
-    if ($Source -cin $meetingExamples.Keys -and $Example -ceq $meetingExamples[$Source]) {
+    if ($isExtensionExpiration -or $isSubscriptionExpiration) {
+        $normalizedBody = ''
+        $expectedUrl = if ($isExtensionExpiration) { 'https://graph.microsoft.com/v1.0/' + $expirationExamples[$Example] } else { 'https://graph.microsoft.com/v1.0/subscriptions/{id}' }
+        if ($url -cne $expectedUrl -or $headers.Count -ne 0 -or -not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeExpirationBody($method, $url, $requestBody, [ref]$normalizedBody)) {
+            $warnings.Add('expiration_example_changed_needs_review')
+            $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
+        }
+    }
+    elseif ($Source -cin $meetingExamples.Keys -and $Example -ceq $meetingExamples[$Source]) {
         $normalizedBody = ''
         if (-not [Graph_Editor.Logic.SampleQueryNormalizer]::TryNormalizeMeetingBody($method, $url, $requestBody, [ref]$normalizedBody)) {
             $warnings.Add('meeting_example_changed_needs_review')
