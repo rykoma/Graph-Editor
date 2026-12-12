@@ -9568,6 +9568,28 @@
                           "Body": "",
                           "Children": [],
                           "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "d6aab706-788e-5562-9e58-210a1534a04c",
+                          "Type": 1,
+                          "Name": "Browse items by using the optimized browse flow",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessBrowseSessions/{id}/browse",
+                          "Headers": {},
+                          "Body": "{\n  \u0022optimizedBrowse\u0022: true\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "d28bfa3b-29ef-5622-add4-d662d6c1d145",
+                          "Type": 1,
+                          "Name": "Search items by using the optimized browse flow with a filter",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessBrowseSessions/{id}/browse",
+                          "Headers": {},
+                          "Body": "{\n  \u0022optimizedBrowse\u0022: true,\n  \u0022filter\u0022: \u0022(name -contains \u0027Folder\u0027)\u0022\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
                         }
                       ],
                       "IsBuiltIn": true
@@ -9625,7 +9647,7 @@
                           "Method": "POST",
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointBrowseSessions/{id}/browse",
                           "Headers": {},
-                          "Body": "",
+                          "Body": "{}",
                           "Children": [],
                           "IsBuiltIn": true
                         },
@@ -9648,6 +9670,28 @@
                           "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointBrowseSessions/{id}/browse?$skiptoken=nextFetchToken",
                           "Headers": {},
                           "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "e3afb097-0758-5f56-b3b3-f3d956359fbd",
+                          "Type": 1,
+                          "Name": "Browse items by using the optimized browse flow",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointBrowseSessions/{id}/browse",
+                          "Headers": {},
+                          "Body": "{\n  \u0022optimizedBrowse\u0022: true\n}",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "141353f4-6ea5-5503-b548-770b68ba6124",
+                          "Type": 1,
+                          "Name": "Search items by using the optimized browse flow with a filter",
+                          "Method": "POST",
+                          "Url": "https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointBrowseSessions/{id}/browse",
+                          "Headers": {},
+                          "Body": "{\n  \u0022optimizedBrowse\u0022: true,\n  \u0022filter\u0022: \u0022(name -contains \u0027Folder\u0027)\u0022\n}",
                           "Children": [],
                           "IsBuiltIn": true
                         }
@@ -17530,7 +17574,7 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/report/retrieveCloudPcRecommendationReports",
                       "Headers": {},
-                      "Body": "{\n  \u0022reportType\u0022: \u0022cloudPcUsageCategoryReport\u0022,\n  \u0022select\u0022: [\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageCategory\u0022\n  ],\n  \u0022groupBy\u0022: [\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageCategory\u0022\n  ]\n}",
+                      "Body": "{\n  \u0022reportType\u0022: \u0022cloudPcUsageCategoryReport\u0022,\n  \u0022select\u0022: [\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageInsight\u0022\n  ],\n  \u0022groupBy\u0022: [\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageInsight\u0022\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
@@ -17541,7 +17585,7 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/report/retrieveCloudPcRecommendationReports",
                       "Headers": {},
-                      "Body": "{\n  \u0022reportType\u0022: \u0022cloudPcUsageCategoryReport\u0022,\n  \u0022filter\u0022: \u0022\u0022,\n  \u0022select\u0022: [\n    \u0022CloudPcId\u0022,\n    \u0022ManagedDeviceName\u0022,\n    \u0022UserPrincipalName\u0022,\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageCategory\u0022,\n    \u0022RecommendedPlanId\u0022,\n    \u0022RecommendedPlanName\u0022\n  ],\n  \u0022search\u0022: \u0022\u0022,\n  \u0022skip\u0022: 0,\n  \u0022top\u0022: 15\n}",
+                      "Body": "{\n  \u0022reportType\u0022: \u0022cloudPcUsageCategoryReport\u0022,\n  \u0022filter\u0022: \u0022\u0022,\n  \u0022select\u0022: [\n    \u0022CloudPcId\u0022,\n    \u0022ManagedDeviceName\u0022,\n    \u0022UserPrincipalName\u0022,\n    \u0022ServicePlanId\u0022,\n    \u0022ServicePlanName\u0022,\n    \u0022UsageInsight\u0022,\n    \u0022RecommendedServicePlanId\u0022,\n    \u0022RecommendedServicePlanName\u0022\n  ],\n  \u0022search\u0022: \u0022\u0022,\n  \u0022skip\u0022: 0,\n  \u0022top\u0022: 15\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
@@ -17920,6 +17964,17 @@
                       "Name": "Get a print job and its associated document data",
                       "Method": "GET",
                       "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/jobs/{id}?$expand=documents",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "87805a61-aa04-5df1-b0e2-da0a9559b5de",
+                      "Type": 1,
+                      "Name": "Get a print job from a pull print printer",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/jobs/{id}",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
@@ -18693,6 +18748,69 @@
                   "Headers": {},
                   "Body": "",
                   "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "23367611-12d1-5743-a4ba-be347530de30",
+                  "Type": 1,
+                  "Name": "List jobs",
+                  "Method": "GET",
+                  "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/jobs",
+                  "Headers": {},
+                  "Body": "",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "91d3ce33-5d31-5b1e-be42-0b6e2f7890db",
+                  "Type": 0,
+                  "Name": "Get job",
+                  "Children": [
+                    {
+                      "Id": "10ac848b-6c36-53f3-8f37-92be074d52c6",
+                      "Type": 1,
+                      "Name": "Get print job",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/jobs/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "25746965-7a25-546d-a72f-44beb7d83aa2",
+                      "Type": 1,
+                      "Name": "Get print job with task list",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/jobs/{id}?$expand=tasks",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "ffa13e14-2aa3-5b5a-bd15-2d426b651b86",
+                      "Type": 1,
+                      "Name": "Get a print job and its associated document data",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/print/printers/{id}/jobs/{id}?$expand=documents",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    },
+                    {
+                      "Id": "6ddb8bc4-0d7e-53e7-bc2a-a290217c6712",
+                      "Type": 1,
+                      "Name": "Get a print job from a pull print printer",
+                      "Method": "GET",
+                      "Url": "https://graph.microsoft.com/v1.0/print/pullPrintPrinters/{id}/jobs/{id}",
+                      "Headers": {},
+                      "Body": "",
+                      "Children": [],
+                      "IsBuiltIn": true
+                    }
+                  ],
                   "IsBuiltIn": true
                 }
               ],
@@ -32876,13 +32994,32 @@
             },
             {
               "Id": "2202f3e7-385e-59a9-bb77-07442c6436b7",
-              "Type": 1,
+              "Type": 0,
               "Name": "Update",
-              "Method": "PUT",
-              "Url": "https://graph.microsoft.com/v1.0/external/connections/{id}/items/{id}",
-              "Headers": {},
-              "Body": "{\n  \u0022acl\u0022: [\n    {\n      \u0022type\u0022: \u0022everyone\u0022,\n      \u0022value\u0022: \u002267a141d8-cf4e-4528-ba07-bed21bfacd2d\u0022,\n      \u0022accessType\u0022: \u0022grant\u0022\n    }\n  ]\n}",
-              "Children": [],
+              "Children": [
+                {
+                  "Id": "76aa97de-b11f-53e1-974d-839d09d871e5",
+                  "Type": 1,
+                  "Name": "Replace an item using PUT",
+                  "Method": "PUT",
+                  "Url": "https://graph.microsoft.com/v1.0/external/connections/{id}/items/{id}",
+                  "Headers": {},
+                  "Body": "{\n  \u0022acl\u0022: [\n    {\n      \u0022type\u0022: \u0022everyone\u0022,\n      \u0022value\u0022: \u002267a141d8-cf4e-4528-ba07-bed21bfacd2d\u0022,\n      \u0022accessType\u0022: \u0022grant\u0022\n    }\n  ],\n  \u0022properties\u0022: {\n    \u0022title\u0022: \u0022Error in the payment gateway\u0022,\n    \u0022priority\u0022: 1,\n    \u0022assignee\u0022: \u0022john@contoso.com\u0022\n  },\n  \u0022content\u0022: {\n    \u0022value\u0022: \u0022\u003Ch1\u003EError in payment gateway\u003C/h1\u003E\u003Cp\u003EError details...\u003C/p\u003E\u0022,\n    \u0022type\u0022: \u0022html\u0022\n  }\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                },
+                {
+                  "Id": "5a86c66e-da95-548c-aa68-d49ea85fe892",
+                  "Type": 1,
+                  "Name": "Update an item\u0027s ACL using PATCH",
+                  "Method": "PATCH",
+                  "Url": "https://graph.microsoft.com/v1.0/external/connections/{id}/items/{id}",
+                  "Headers": {},
+                  "Body": "{\n  \u0022acl\u0022: [\n    {\n      \u0022type\u0022: \u0022everyone\u0022,\n      \u0022value\u0022: \u002267a141d8-cf4e-4528-ba07-bed21bfacd2d\u0022,\n      \u0022accessType\u0022: \u0022grant\u0022\n    }\n  ]\n}",
+                  "Children": [],
+                  "IsBuiltIn": true
+                }
+              ],
               "IsBuiltIn": true
             },
             {
@@ -40235,13 +40372,43 @@
                     },
                     {
                       "Id": "902430c7-02d2-5ffe-af8e-9a9d0ca2bceb",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Get",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/{id}",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "5e159656-3c6a-53d6-a44c-686af96c4a99",
+                          "Type": 1,
+                          "Name": "Get an assignment request",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "005c3683-1f67-573f-86d2-2150740c1a17",
+                          "Type": 1,
+                          "Name": "Get SoD results as the stored requestor",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "56100395-15ce-5bfe-83bb-97c689cc340a",
+                          "Type": 1,
+                          "Name": "Get a request with an empty SoD collection",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/{id}",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -40268,13 +40435,43 @@
                     },
                     {
                       "Id": "d5c83800-f939-5c69-99fe-e8f15489eee5",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Filter by current user",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on=\u0027target\u0027)",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "75b307d8-e994-5ee3-85a9-331af40cfb6c",
+                          "Type": 1,
+                          "Name": "Get requests for the signed-in target",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on=\u0027target\u0027)",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "9baaff89-da9a-536c-8b9c-ac39b2589b04",
+                          "Type": 1,
+                          "Name": "Get SoD results through the approver view",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on=\u0027approver\u0027)?$filter=id eq \u0027e2332990-c64f-4596-ae27-fd394b2e9296\u0027",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "b877484d-0099-5898-9f7a-0c1235e73695",
+                          "Type": 1,
+                          "Name": "Get requests through a view that withholds SoD details",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignmentRequests/filterByCurrentUser(on=\u0027targetOrRequestor\u0027)?$filter=id eq \u0027e2332990-c64f-4596-ae27-fd394b2e9296\u0027\u0026$expand=requestor,assignment($expand=accessPackage,target)",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -76717,7 +76914,7 @@
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/directory/tenantGovernance/governanceRequests",
                   "Headers": {},
-                  "Body": "{\n  \u0022governedTenantId\u0022: \u0022bbbbcccc-1111-dddd-2222-eeee3333ffff\u0022,\n  \u0022tenantGovernancePolicyTemplate@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/d3d3d3d3-eeee-ffff-aaaa-b4b4b4b4b4b4\u0022\n}",
+                  "Body": "{\n  \u0022governedTenantId\u0022: \u0022bbbbcccc-1111-dddd-2222-eeee3333ffff\u0022,\n  \u0022governancePolicyTemplate@odata.bind\u0022: \u0022https://graph.microsoft.com/v1.0/directory/tenantGovernance/governancePolicyTemplates/d3d3d3d3-eeee-ffff-aaaa-b4b4b4b4b4b4\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },

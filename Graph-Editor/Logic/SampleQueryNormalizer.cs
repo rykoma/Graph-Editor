@@ -504,6 +504,7 @@ namespace Graph_Editor.Logic
             output = output.Replace("/relatedTenants/{relatedTenantId}", "/relatedTenants/{id}");
             output = output.Replace("/teams/19%5bd86ec7f6b247d3b9e519b0bfef5d03%40thread.v2", "/teams/{id}");
             output = output.Replace("/classes/11014", "/classes/{id}");
+            output = output.Replace("/jobs/5182", "/jobs/{id}");
             output = output.Replace("Pacific Standard Time", "${LocalTimeZone}").Replace("Eastern Standard Time", "${LocalTimeZone}");
             output = output.Replace("AdeleV@contoso.com", "${SampleInternalUser1Address}", true, null).Replace("Adele Vance", "${SampleInternalUser1Name}");
             output = output.Replace("samanthab@contoso.com", "${SampleInternalUser2Address}", true, null).Replace("Samantha Booth", "${SampleInternalUser2Name}");
