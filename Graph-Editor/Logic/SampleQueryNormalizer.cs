@@ -19,7 +19,8 @@ namespace Graph_Editor.Logic
             {
                 output = input.Substring(0, applicationExample.Length).Replace(applicationExample, "https://graph.microsoft.com/v1.0/applications(appId='{id}')") + input.Substring(applicationExample.Length);
             }
-            output = Regex.Replace(output, @"(?<=^https://graph\.microsoft\.com/v1\.0/)schemaExtensions/(?:extcivhhslh_sbtest1|exto6x7sfft_courses)(?=/|[?#]|$)", "schemaExtensions/{id}");
+            // Both documented schema extension ID formats contain a domain or generated prefix and a schema name.
+            output = Regex.Replace(output, @"(?<=^https://graph\.microsoft\.com/v1\.0/)schemaExtensions/[^/?#$\{\}_]+_[^/?#$\{\}]+(?=/|[?#]|$)", "schemaExtensions/{id}", RegexOptions.IgnoreCase);
             output = Regex.Replace(output, @"^(https://graph\.microsoft\.com/v1\.0/[^?#]*/synchronization/templates/)Slack(?=/|[?#]|$)", "$1{id}");
             return ReplaceSampleUpnToPlaceholder(ReplaceSampleEntryIdToPlaceholder(ReplaceSampleGuidToPlaceholder(ReplaceProperPhrasesToPlaceholders(output))));
         }

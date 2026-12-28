@@ -31,9 +31,14 @@ Describe 'Reference application, schema extension, synchronization, and user exa
             "applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6c')",
             "applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6b')suffix",
             "applications(appId='{id}')",
-            'schemaExtensions/extcivhhslh_sbtest1suffix',
             'schemaExtensions/{id}',
+            'schemaExtensions/{schemaExtension-id}',
             'schemaExtensions/delta',
+            'schemaExtensions/$count',
+            'schemaExtensions/nameWithoutPrefix',
+            'schemaExtensions/_missingPrefix',
+            'schemaExtensions/missingSuffix_',
+            'other/schemaExtensions/contoso_mySchema',
             'templates/multiTenantOrganizationPartnerConfiguration',
             'policies/crossTenantAccessPolicy/templates/multiTenantOrganizationPartnerConfiguration',
             'servicePrincipals/{id}/synchronization/templates/{id}',
@@ -46,6 +51,19 @@ Describe 'Reference application, schema extension, synchronization, and user exa
             Should Be ($base + 'schemaExtensions/{id}?$select=id')
         [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + 'servicePrincipals/{id}/synchronization/templates/Slack/jobs') |
             Should Be ($base + 'servicePrincipals/{id}/synchronization/templates/{id}/jobs')
+    }
+
+    It 'normalizes both documented schema extension ID formats without touching other URL segments' {
+        foreach ($id in @('contoso_mySchema', 'graphlearn_courses', 'extkvbmkofy_mySchema', 'ext1234abcd_other_schema')) {
+            $url = $base + "schemaExtensions/$id"
+            foreach ($suffix in @('', '?$select=id', '/properties')) {
+                $expected = $base + 'schemaExtensions/{id}' + $suffix
+                [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url + $suffix) | Should Be $expected
+                (ConvertFrom-HttpExample @("GET $url$suffix")).Url | Should Be $expected
+            }
+        }
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + 'schemaExtensions?$filter=id eq ''contoso_mySchema''') |
+            Should Be ($base + 'schemaExtensions?$filter=id eq ''contoso_mySchema''')
     }
 
     It 'normalizes the reference nickname in both paths and matches the built-in user body' {
