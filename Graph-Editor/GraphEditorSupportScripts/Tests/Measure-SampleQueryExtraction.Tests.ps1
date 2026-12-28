@@ -4,6 +4,79 @@ if (-not ('Graph_Editor.Logic.SampleQueryNormalizer' -as [type])) {
     Add-Type -Path (Join-Path $PSScriptRoot '..\..\Logic\SampleQueryNormalizer.cs')
 }
 
+Describe 'Reference application, schema extension, synchronization, and user examples' {
+    $base = 'https://graph.microsoft.com/v1.0/'
+    $root = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+    $nodes = @((Get-QueryIndex $root).Values | ForEach-Object { $_ } | ForEach-Object { $_ })
+
+    It 'normalizes reference URLs through both the UI and extraction paths to the built-in values' {
+        $cases = @(
+            @{ Id='4dff00b6-2ac1-52af-bc41-6a7f5fd0fcd0'; Source='application-get'; Method='GET'; Url="applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6b')?`$select=id,appId,displayName,requiredResourceAccess" },
+            @{ Id='ba19cf5f-acda-5457-9cc9-0e5293d1a30d'; Source='schemaextension-get'; Method='GET'; Url='schemaExtensions/extcivhhslh_sbtest1' },
+            @{ Id='91bf0542-f8de-5a71-80fd-def13c01bef7'; Source='schemaextension-update'; Method='PATCH'; Url='schemaExtensions/exto6x7sfft_courses' },
+            @{ Id='7133b59b-a37c-5816-b6d1-1c50038bfb8e'; Source='synchronization-synchronizationtemplate-get'; Method='GET'; Url='servicePrincipals/{id}/synchronization/templates/Slack' }
+        )
+        foreach ($case in $cases) {
+            $url = $base + $case.Url
+            $node = @($nodes | Where-Object { $_.Id -eq $case.Id })[0]
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($case.Method, $url) | Should Be $node.Url
+            $request = ConvertFrom-HttpExample @("$($case.Method) $url") ("api-reference/v1.0/api/$($case.Source).md") 'Example'
+            $request.Url | Should Be $node.Url
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($node.Url) | Should Be $node.Url
+        }
+    }
+
+    It 'leaves unrelated values, existing placeholders, and fixed API paths unchanged' {
+        foreach ($path in @(
+            "applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6c')",
+            "applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6b')suffix",
+            "applications(appId='{id}')",
+            'schemaExtensions/extcivhhslh_sbtest1suffix',
+            'schemaExtensions/{id}',
+            'schemaExtensions/delta',
+            'templates/multiTenantOrganizationPartnerConfiguration',
+            'policies/crossTenantAccessPolicy/templates/multiTenantOrganizationPartnerConfiguration',
+            'servicePrincipals/{id}/synchronization/templates/{id}',
+            'servicePrincipals/{id}/synchronization/templates/SlackExtra',
+            'servicePrincipals/{id}/other/templates/Slack'
+        )) {
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + $path) | Should Be ($base + $path)
+        }
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + 'schemaExtensions/extcivhhslh_sbtest1?$select=id') |
+            Should Be ($base + 'schemaExtensions/{id}?$select=id')
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + 'servicePrincipals/{id}/synchronization/templates/Slack/jobs') |
+            Should Be ($base + 'servicePrincipals/{id}/synchronization/templates/{id}/jobs')
+    }
+
+    It 'normalizes the reference nickname in both paths and matches the built-in user body' {
+        $body = '{"accountEnabled":true,"displayName":"Adele Vance","mailNickname":"AdeleV","userPrincipalName":"AdeleV@contoso.com","passwordProfile":{"forceChangePasswordNextSignIn":true,"password":"xWwvJ]6NMw+bWH-d"}}'
+        $url = $base + 'users'
+        $node = @($nodes | Where-Object { $_.Id -eq '07ba1dd1-246d-5774-9461-c86344d50710' })[0]
+        $normalized = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', $url, $body)
+        $request = ConvertFrom-HttpExample @("POST $url", 'Content-Type: application/json', '', $body) 'api-reference/v1.0/api/user-post-users.md' 'Example'
+        $request.Body | Should Be $normalized
+        [System.Text.Json.Nodes.JsonNode]::DeepEquals([System.Text.Json.Nodes.JsonNode]::Parse($normalized), [System.Text.Json.Nodes.JsonNode]::Parse($node.Body)) | Should Be $true
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody('POST', $url, $normalized) | Should Be $normalized
+    }
+
+    It 'does not replace standalone, nested, malformed, or unrelated nicknames' {
+        $url = $base + 'users'
+        foreach ($case in @(
+            @{ Method='PATCH'; Url=$url; Body='{"mailNickname":"AdeleV"}' },
+            @{ Method='POST'; Url=($base + 'groups'); Body='{"mailNickname":"AdeleV"}' },
+            @{ Method='POST'; Url=$url; Body='{"description":"AdeleV"}' },
+            @{ Method='POST'; Url=$url; Body='{"nested":{"mailNickname":"AdeleV"}}' },
+            @{ Method='POST'; Url=$url; Body='{"mailNickname":"AdeleV","nested":{"mailNickname":"AdeleV"}}' },
+            @{ Method='POST'; Url=$url; Body='{"mailNickname":"AdeleV"' },
+            @{ Method='POST'; Url=$url; Body='{"mailNickname":"Other"}' }
+        )) {
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeBody($case.Method, $case.Url, $case.Body) | Should Be $case.Body
+            $request = ConvertFrom-HttpExample @("$($case.Method) $($case.Url)", '', $case.Body)
+            $request.Body | Should Be $case.Body
+        }
+    }
+}
+
 Describe 'Confirmed expiration and archived print examples' {
     $base = 'https://graph.microsoft.com/v1.0/'
     $extensionSource = 'api-reference/v1.0/api/opentypeextension-post-opentypeextension.md'

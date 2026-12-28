@@ -299,7 +299,8 @@ function ConvertFrom-HttpExample {
         }
     }
     else {
-        $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText($requestBody)
+        $normalizedBody = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeText(
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUserCreationBody($method, $url, $requestBody))
     }
     $originalParts = ($url -split '\?', 2)[0] -split '/'
     $normalizedParts = ($normalizedUrl -split '\?', 2)[0] -split '/'

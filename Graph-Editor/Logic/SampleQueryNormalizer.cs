@@ -12,7 +12,16 @@ namespace Graph_Editor.Logic
     {
         public static string NormalizeUrl(string input)
         {
-            return ReplaceSampleUpnToPlaceholder(ReplaceSampleEntryIdToPlaceholder(ReplaceSampleGuidToPlaceholder(ReplaceProperPhrasesToPlaceholders(input))));
+            const string applicationExample = "https://graph.microsoft.com/v1.0/applications(appId='46e6adf4-a9cf-4b60-9390-0ba6fb00bf6b')";
+            string output = input;
+            if (input.StartsWith(applicationExample, StringComparison.Ordinal) &&
+                (input.Length == applicationExample.Length || "/?#".Contains(input[applicationExample.Length])))
+            {
+                output = input.Substring(0, applicationExample.Length).Replace(applicationExample, "https://graph.microsoft.com/v1.0/applications(appId='{id}')") + input.Substring(applicationExample.Length);
+            }
+            output = Regex.Replace(output, @"(?<=^https://graph\.microsoft\.com/v1\.0/)schemaExtensions/(?:extcivhhslh_sbtest1|exto6x7sfft_courses)(?=/|[?#]|$)", "schemaExtensions/{id}");
+            output = Regex.Replace(output, @"^(https://graph\.microsoft\.com/v1\.0/[^?#]*/synchronization/templates/)Slack(?=/|[?#]|$)", "$1{id}");
+            return ReplaceSampleUpnToPlaceholder(ReplaceSampleEntryIdToPlaceholder(ReplaceSampleGuidToPlaceholder(ReplaceProperPhrasesToPlaceholders(output))));
         }
 
         public static string NormalizeUrl(string method, string input)
@@ -76,6 +85,7 @@ namespace Graph_Editor.Logic
 
         public static string NormalizeBody(string method, string url, string body)
         {
+            body = NormalizeUserCreationBody(method, url, body);
             if (TryNormalizeExpirationBody(method, url, body, out string expirationBody))
             {
                 return expirationBody;
@@ -93,6 +103,27 @@ namespace Graph_Editor.Logic
                 return workPlanBody;
             }
             return NormalizeText(body);
+        }
+
+        public static string NormalizeUserCreationBody(string method, string url, string body)
+        {
+            if (method == "POST" && url == "https://graph.microsoft.com/v1.0/users")
+            {
+                const string pattern = "(?<!\\\\)\"mailNickname\"\\s*:\\s*\"AdeleV\"";
+                try
+                {
+                    using var document = JsonDocument.Parse(body);
+                    if (document.RootElement.ValueKind == JsonValueKind.Object &&
+                        document.RootElement.TryGetProperty("mailNickname", out var nickname) &&
+                        nickname.ValueKind == JsonValueKind.String && nickname.GetString() == "AdeleV" &&
+                        Regex.Matches(body, pattern).Count == 1)
+                    {
+                        body = Regex.Replace(body, pattern, match => match.Value.Replace("\"AdeleV\"", "\"${SampleInternalUser1MailNickname}\""));
+                    }
+                }
+                catch (JsonException) { }
+            }
+            return body;
         }
 
         public static bool TryNormalizeExpirationBody(string method, string url, string body, out string normalizedBody)
