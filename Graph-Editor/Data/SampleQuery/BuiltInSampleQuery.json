@@ -57166,13 +57166,32 @@
                   "Children": [
                     {
                       "Id": "345b4cb5-9727-56a8-89ac-4e0559d36041",
-                      "Type": 1,
+                      "Type": 0,
                       "Name": "Get user detail",
-                      "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/reports/getYammerActivityUserDetail(period=\u0027D7\u0027)",
-                      "Headers": {},
-                      "Body": "",
-                      "Children": [],
+                      "Children": [
+                        {
+                          "Id": "06087c18-2e32-5fd2-ae1f-d564cb68b601",
+                          "Type": 1,
+                          "Name": "Get Yammer activity user detail by period",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerActivityUserDetail(period=\u0027D7\u0027)",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        },
+                        {
+                          "Id": "ec8e2be1-7b74-5804-9b96-1cbe4a36a9f6",
+                          "Type": 1,
+                          "Name": "Get Yammer activity user detail by date",
+                          "Method": "GET",
+                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerActivityUserDetail(date=${Date7DayAgo})",
+                          "Headers": {},
+                          "Body": "",
+                          "Children": [],
+                          "IsBuiltIn": true
+                        }
+                      ],
                       "IsBuiltIn": true
                     },
                     {
@@ -57211,9 +57230,9 @@
                       "Name": "Get user detail",
                       "Children": [
                         {
-                          "Id": "bb893bc5-ac02-57eb-8077-876e1f11d6be",
+                          "Id": "ca9ad217-08be-5e0d-9fda-a22ee049441f",
                           "Type": 1,
-                          "Name": "getYammerDeviceUsageUserDetail by period",
+                          "Name": "Get Yammer device usage details by user for a specified period",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/reports/getYammerDeviceUsageUserDetail(period=\u0027D7\u0027)",
                           "Headers": {},
@@ -57222,11 +57241,11 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "f4dae832-9d24-56dc-95bb-4d5052b10eac",
+                          "Id": "b4a6a779-2cc5-5f11-a930-5d68411f99a6",
                           "Type": 1,
-                          "Name": "getYammerDeviceUsageUserDetail by date",
+                          "Name": "Get Yammer device usage details by user for a specific date",
                           "Method": "GET",
-                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerDeviceUsageUserDetail(date=\u0027${Date7DayAgo}\u0027)",
+                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerDeviceUsageUserDetail(date=${Date7DayAgo})",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
@@ -57271,9 +57290,9 @@
                       "Name": "Get group detail",
                       "Children": [
                         {
-                          "Id": "c3c2f165-42f8-5f76-ba94-92ea8563fb1d",
+                          "Id": "5cbd1582-af9d-5f3e-b0cf-d7ec1cf5ff54",
                           "Type": 1,
-                          "Name": "getYammerGroupsActivityDetail by period",
+                          "Name": "Get Yammer groups activity detail by period",
                           "Method": "GET",
                           "Url": "https://graph.microsoft.com/v1.0/reports/getYammerGroupsActivityDetail(period=\u0027D7\u0027)",
                           "Headers": {},
@@ -57282,11 +57301,11 @@
                           "IsBuiltIn": true
                         },
                         {
-                          "Id": "14920107-c2b7-5f94-877e-dfbfaa6eb475",
+                          "Id": "f5234e3c-5b35-5183-a313-a70e6d99faed",
                           "Type": 1,
-                          "Name": "getYammerGroupsActivityDetail by date",
+                          "Name": "Get Yammer groups activity detail by date",
                           "Method": "GET",
-                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerGroupsActivityDetail(date=\u0027${Date7DayAgo}\u0027)",
+                          "Url": "https://graph.microsoft.com/v1.0/reports/getYammerGroupsActivityDetail(date=${Date7DayAgo})",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
