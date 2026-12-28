@@ -42,7 +42,11 @@ Describe 'Reference application, schema extension, synchronization, and user exa
             'templates/multiTenantOrganizationPartnerConfiguration',
             'policies/crossTenantAccessPolicy/templates/multiTenantOrganizationPartnerConfiguration',
             'servicePrincipals/{id}/synchronization/templates/{id}',
-            'servicePrincipals/{id}/synchronization/templates/SlackExtra',
+            'servicePrincipals/{id}/synchronization/templates/{templateId}',
+            'servicePrincipals/{id}/synchronization/templates/$count',
+            'servicePrincipals/{id}/synchronization/templates/delta',
+            'servicePrincipals/{id}/synchronization/templates',
+            'other/{id}/synchronization/templates/Slack',
             'servicePrincipals/{id}/other/templates/Slack'
         )) {
             [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + $path) | Should Be ($base + $path)
@@ -51,6 +55,24 @@ Describe 'Reference application, schema extension, synchronization, and user exa
             Should Be ($base + 'schemaExtensions/{id}?$select=id')
         [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($base + 'servicePrincipals/{id}/synchronization/templates/Slack/jobs') |
             Should Be ($base + 'servicePrincipals/{id}/synchronization/templates/{id}/jobs')
+    }
+
+    It 'normalizes synchronization template IDs only for application and service principal paths' {
+        foreach ($resource in @('applications', 'servicePrincipals')) {
+            foreach ($id in @('Slack', 'SlackExtra', 'Azure2Azure', 'custom-template_123', '12345678-1234-1234-1234-123456789abc')) {
+                $url = $base + "$resource/{id}/synchronization/templates/$id"
+                foreach ($suffix in @('', '?$select=id', '/schema')) {
+                    $expected = $base + "$resource/{id}/synchronization/templates/{id}" + $suffix
+                    [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url + $suffix) | Should Be $expected
+                    (ConvertFrom-HttpExample @("GET $url$suffix")).Url | Should Be $expected
+                }
+            }
+        }
+        $url = $base + 'servicePrincipals/12345678-1234-1234-1234-123456789abc/synchronization/templates/Other'
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url) |
+            Should Be ($base + 'servicePrincipals/{id}/synchronization/templates/{id}')
+        $url = $base + 'servicePrincipals/{id}/synchronization/templates?$filter=id eq ''Slack'''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url) | Should Be $url
     }
 
     It 'normalizes both documented schema extension ID formats without touching other URL segments' {
