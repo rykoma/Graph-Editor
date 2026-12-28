@@ -232,11 +232,14 @@ Describe 'Confirmed viewing and history examples' {
             $request = ConvertFrom-HttpExample @("GET $url") $source $case.Example
             $node = @($nodes | Where-Object { $_.Id -eq $case.Id })
             $node.Count | Should Be 1
-            $request.Url | Should Be $node[0].Url
+            $expectedUrl = if ($case.Id -eq '14920107-c2b7-5f94-877e-dfbfaa6eb475') {
+                $node[0].Url.Replace("'`${Date7DayAgo}'", '${Date7DayAgo}')
+            } else { $node[0].Url }
+            $request.Url | Should Be $expectedUrl
             $request.Body | Should Be $node[0].Body
             ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
             ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $false
-            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $node[0].Url
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $expectedUrl
         }
     }
 
@@ -307,6 +310,80 @@ Describe 'Confirmed viewing and history examples' {
             $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($changed))
             ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
         }
+    }
+}
+
+Describe 'Yammer report date examples' {
+    $base = 'https://graph.microsoft.com/v1.0/reports/'
+    $endpoints = @('getYammerGroupsActivityDetail', 'getYammerDeviceUsageUserDetail', 'getYammerActivityUserDetail')
+
+    It 'normalizes each exact current reference URL without quotes and is idempotent' {
+        foreach ($endpoint in $endpoints) {
+            $url = $base + $endpoint + '(date=2018-03-05)'
+            $expected = $base + $endpoint + '(date=${Date7DayAgo})'
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $expected
+            [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $expected) | Should Be $expected
+        }
+    }
+
+    It 'keeps the previously supported quoted group example but removes its quotes' {
+        $url = $base + "getYammerGroupsActivityDetail(date='2018-03-05')"
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) |
+            Should Be ($base + 'getYammerGroupsActivityDetail(date=${Date7DayAgo})')
+    }
+
+    It 'extracts the current reference examples and warns on changed requests' {
+        foreach ($source in $yammerDateExamples.Keys) {
+            $case = $yammerDateExamples[$source]
+            $url = 'https://graph.microsoft.com/v1.0/' + $case.Prefix + 'date=2018-03-05)'
+            $request = ConvertFrom-HttpExample @("GET $url") $source $case.Example
+            $request.Status | Should Be 'ok'
+            $request.Url | Should Be $url.Replace('2018-03-05', '${Date7DayAgo}')
+            $request.Warnings.Count | Should Be 0
+
+            foreach ($lines in @(
+                ,@("GET $($url.Replace('2018-03-05', '2018-03-06'))"),
+                ,@("POST $url"),
+                ,@("GET $url", 'If-None-Match: example'),
+                ,@("GET $url", '', '{"changed":true}')
+            )) {
+                $changed = ConvertFrom-HttpExample $lines $source $case.Example
+                ($changed.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+                $changed.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($changed.OriginalUrl))
+            }
+            $other = ConvertFrom-HttpExample @("GET $url") $source 'Another example'
+            $other.Url | Should Be $url
+            ($other.Warnings -contains 'literal_date_needs_review') | Should Be $true
+        }
+    }
+
+    It 'does not replace changed requests or unsupported quoted examples' {
+        foreach ($endpoint in $endpoints) {
+            $url = $base + $endpoint + '(date=2018-03-05)'
+            $variants = @(
+                $url.Replace('2018-03-05', '2018-03-06'),
+                $url.Replace('date=2018-03-05', "period='D7'"),
+                $url.Replace('/v1.0/', '/beta/'),
+                $url.Replace('graph.microsoft.com', 'graph.microsoft.us'),
+                ($url + '?changed=true'),
+                $url.Replace('(date=', '(other=')
+            )
+            if ($endpoint -ne 'getYammerGroupsActivityDetail') {
+                $variants += $url.Replace('2018-03-05', "'2018-03-05'")
+            }
+            foreach ($variant in $variants) {
+                $candidate = ''
+                [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('GET', $variant, [ref]$candidate) | Should Be $false
+                $candidate | Should Be $variant
+            }
+            $candidate = ''
+            [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('POST', $url, [ref]$candidate) | Should Be $false
+            $candidate | Should Be $url
+        }
+        $other = $base + 'getYammerActivityUserCounts(date=2018-03-05)'
+        $candidate = ''
+        [Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange('GET', $other, [ref]$candidate) | Should Be $false
+        $candidate | Should Be $other
     }
 }
 
@@ -1038,6 +1115,48 @@ items:
 }
 
 Describe 'End-to-end comparison' {
+    It 'includes current Yammer date candidates even when the built-in example is missing' {
+        Mock Get-TocPages {
+            @(
+                [pscustomobject]@{ Path = @('v1.0', 'Reports', 'Microsoft 365 usage reports', 'Report root', 'Viva Engage groups activity', 'Get group detail'); Source = 'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' },
+                [pscustomobject]@{ Path = @('v1.0', 'Reports', 'Microsoft 365 usage reports', 'Report root', 'Viva Engage device usage', 'Get user detail'); Source = 'api-reference/v1.0/api/reportroot-getyammerdeviceusageuserdetail.md' },
+                [pscustomobject]@{ Path = @('v1.0', 'Reports', 'Microsoft 365 usage reports', 'Report root', 'Viva Engage activity', 'Get user detail'); Source = 'api-reference/v1.0/api/reportroot-getyammeractivityuserdetail.md' }
+            )
+        }
+        Mock Get-RepositoryFile {
+            param($Path, $Revision)
+            $case = $yammerDateExamples[$Path]
+            return @"
+## Examples
+### Example 1: Period
+#### Request
+``````http
+GET https://graph.microsoft.com/v1.0/$($case.Prefix)period='D7')
+``````
+### Example 2: $($case.Example)
+#### Request
+``````http
+GET https://graph.microsoft.com/v1.0/$($case.Prefix)date=2018-03-05)
+``````
+"@
+        }
+        $builtIn = Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json'
+        $before = (Get-FileHash $builtIn).Hash
+        $reportPath = Join-Path $TestDrive 'yammer-comparison.json'
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 3 -Seed 1 -Revision ('a' * 40) | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        foreach ($source in $yammerDateExamples.Keys) {
+            $case = $yammerDateExamples[$source]
+            $result = @($report.Results | Where-Object { $_.Source -ceq $source -and $_.Example -ceq $case.Example })
+            $result.Count | Should Be 1
+            $expectedStatus = if ($case.ExistingName) { 'different' } else { 'matching_query_count_0' }
+            $result[0].Status | Should Be $expectedStatus
+            $result[0].Candidate.Url | Should Be ('https://graph.microsoft.com/v1.0/' + $case.Prefix + 'date=${Date7DayAgo})')
+            $result[0].Candidate.Warnings.Count | Should Be 0
+        }
+        (Get-FileHash $builtIn).Hash | Should Be $before
+    }
+
     It 'reports matching and unmatched examples without modifying the built-in data' {
         Mock Get-TocPages {
             return [pscustomobject]@{

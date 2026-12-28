@@ -57,6 +57,10 @@ namespace Graph_Editor.Logic
                 root + "me/settings/workHoursAndLocations/occurrencesView(startDateTime='2025-12-01T00:00:00Z',endDateTime='2025-12-01T23:59:59Z')" =>
                     ("2025-12-01T00:00:00Z", "2025-12-01T23:59:59Z", "${DateTimeTomorrowLocalDayStartUtc}", "${DateTimeTomorrowLocalDayEndUtc}"),
                 root + "reports/getYammerGroupsActivityDetail(date='2018-03-05')" =>
+                    ("'2018-03-05'", "", "${Date7DayAgo}", ""),
+                root + "reports/getYammerGroupsActivityDetail(date=2018-03-05)" or
+                root + "reports/getYammerDeviceUsageUserDetail(date=2018-03-05)" or
+                root + "reports/getYammerActivityUserDetail(date=2018-03-05)" =>
                     ("2018-03-05", "", "${Date7DayAgo}", ""),
                 root + "auditLogs/signIns?$filter=createdDateTime ge 2024-07-01T00:00:00Z and createdDateTime le 2024-07-14T23:59:59Z" =>
                     ("2024-07-01T00:00:00Z", "2024-07-14T23:59:59Z", "${DateTimeUtc15DaysAgoStart}", "${DateTimeUtc2DaysAgoEnd}"),

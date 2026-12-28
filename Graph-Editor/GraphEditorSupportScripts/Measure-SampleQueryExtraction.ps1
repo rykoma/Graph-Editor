@@ -11,6 +11,24 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+$yammerDateExamples = @{
+    'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' = @{
+        Example = 'Get Yammer groups activity detail by date'
+        Prefix = 'reports/getYammerGroupsActivityDetail('
+        ExistingName = 'getYammerGroupsActivityDetail by date'
+    }
+    'api-reference/v1.0/api/reportroot-getyammerdeviceusageuserdetail.md' = @{
+        Example = 'Get Yammer device usage details by user for a specific date'
+        Prefix = 'reports/getYammerDeviceUsageUserDetail('
+        ExistingName = 'getYammerDeviceUsageUserDetail by date'
+    }
+    'api-reference/v1.0/api/reportroot-getyammeractivityuserdetail.md' = @{
+        Example = 'Get Yammer activity user detail by date'
+        Prefix = 'reports/getYammerActivityUserDetail('
+        ExistingName = ''
+    }
+}
+
 function Get-RepositoryFile {
     param([string]$Path, [string]$Revision)
 
@@ -234,10 +252,15 @@ function ConvertFrom-HttpExample {
         'api-reference/v1.0/api/reports-getgrouparchivedprintjobs.md' = @('Example', 'reports/getGroupArchivedPrintJobs(')
         'api-reference/v1.0/api/reports-getprinterarchivedprintjobs.md' = @('Example', 'reports/getPrinterArchivedPrintJobs(')
     }
-    if ($Source -cin $dateRangeExamples.Keys -and $Example -ceq $dateRangeExamples[$Source][0]) {
+    $dateRangePrefix = if ($Source -cin $dateRangeExamples.Keys -and $Example -ceq $dateRangeExamples[$Source][0]) {
+        $dateRangeExamples[$Source][1]
+    } elseif ($Source -cin $yammerDateExamples.Keys -and $Example -ceq $yammerDateExamples[$Source].Example) {
+        $yammerDateExamples[$Source].Prefix
+    } else { '' }
+    if ($dateRangePrefix) {
         $candidateUrl = ''
         if ([Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange($method, $url, [ref]$candidateUrl) -and
-            $url.StartsWith('https://graph.microsoft.com/v1.0/' + $dateRangeExamples[$Source][1], [StringComparison]::Ordinal) -and
+            $url.StartsWith('https://graph.microsoft.com/v1.0/' + $dateRangePrefix, [StringComparison]::Ordinal) -and
             [string]::IsNullOrWhiteSpace($requestBody) -and $headers.Count -eq 0) {
             $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($candidateUrl)
         }
@@ -442,11 +465,22 @@ function Invoke-Measurement {
         $node = $nodes[0]
         $used = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach ($example in $parsed.Examples) {
+            $isYammerDate = $page.Source -cin $yammerDateExamples.Keys -and
+                $example.Name -ceq $yammerDateExamples[$page.Source].Example
+            $matchingName = if ($isYammerDate -and $yammerDateExamples[$page.Source].ExistingName) {
+                $yammerDateExamples[$page.Source].ExistingName
+            } else { $example.Name }
             $candidates = @(if ($node.Type -eq 1 -and $parsed.Examples.Count -eq 1) { $node }
-                else { $node.Children | Where-Object { $_.Type -eq 1 -and $_.Name -ceq $example.Name } })
+                else { $node.Children | Where-Object { $_.Type -eq 1 -and $_.Name -ceq $matchingName } })
             $result = [ordered]@{ Path = $page.Path; Source = $page.Source; Example = $example.Name; Status = '' }
             if ($example.Blocks.Count -ne 1) { $result.Status = 'request_block_count_' + $example.Blocks.Count }
-            elseif ($candidates.Count -ne 1) { $result.Status = 'matching_query_count_' + $candidates.Count }
+            elseif ($candidates.Count -ne 1) {
+                $result.Status = 'matching_query_count_' + $candidates.Count
+                if ($isYammerDate -and $candidates.Count -eq 0) {
+                    $result.SourceLine = $example.Blocks[0].Line
+                    $result.Candidate = ConvertFrom-HttpExample $example.Blocks[0].Lines $page.Source $example.Name
+                }
+            }
             elseif (-not $used.Add([string]$candidates[0].Id)) { $result.Status = 'duplicate_query_match' }
             else {
                 $result.QueryId = $candidates[0].Id
