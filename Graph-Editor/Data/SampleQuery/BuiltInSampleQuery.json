@@ -46994,7 +46994,7 @@
                           "Type": 1,
                           "Name": "Create a fido2combinationConfiguration object",
                           "Method": "POST",
-                          "Url": "https://graph.microsoft.com/v1.0/identity/conditionalAccess/authenticationStrength/policies/{id}//combinationConfigurations",
+                          "Url": "https://graph.microsoft.com/v1.0/identity/conditionalAccess/authenticationStrength/policies/{id}/combinationConfigurations",
                           "Headers": {},
                           "Body": "{\n  \u0022@odata.type\u0022 : \u0022#microsoft.graph.fido2CombinationConfiguration\u0022,\n  \u0022allowedAAGUIDs\u0022: [\n    \u0022486c3b50-889c-480a-abc5-c04ef7c873e0\u0022,\n    \u0022c042882f-a621-40c8-94d3-9cde3a826fed\u0022,\n    \u0022ec454c08-4c77-4012-9d48-45f7f0fccdfb\u0022\n  ],\n  \u0022appliesToCombinations\u0022: [\u0022fido2\u0022]\n}",
                           "Children": [],
