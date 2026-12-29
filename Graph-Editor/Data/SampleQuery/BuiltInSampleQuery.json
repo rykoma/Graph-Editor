@@ -14648,7 +14648,7 @@
                       "Type": 1,
                       "Name": "Get a room list",
                       "Method": "GET",
-                      "Url": "https://graph.microsoft.com/v1.0/places/${SamplePlace1Address}",
+                      "Url": "https://graph.microsoft.com/v1.0/places/{id}/microsoft.graph.roomList",
                       "Headers": {},
                       "Body": "",
                       "Children": [],
