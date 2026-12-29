@@ -2049,9 +2049,7 @@
                   "Name": "Create Outlook category",
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/me/outlook/masterCategories",
-                  "Headers": {
-                    "Content-Length": "70"
-                  },
+                  "Headers": {},
                   "Body": "{\n   \u0022displayName\u0022: \u0022Project expenses\u0022,\n   \u0022color\u0022: \u0022preset9\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -14195,9 +14193,7 @@
               "Name": "Create",
               "Method": "POST",
               "Url": "https://graph.microsoft.com/v1.0/me/outlook/masterCategories",
-              "Headers": {
-                "Content-Length": "70"
-              },
+              "Headers": {},
               "Body": "{\n   \u0022displayName\u0022: \u0022Project expenses\u0022,\n   \u0022color\u0022: \u0022preset9\u0022\n}",
               "Children": [],
               "IsBuiltIn": true
@@ -16813,9 +16809,7 @@
                   "Name": "Update",
                   "Method": "PATCH",
                   "Url": "https://graph.microsoft.com/v1.0/admin/edge/internetExplorerMode/siteLists/{id}/sharedCookies/{id}",
-                  "Headers": {
-                    "Content-length": "349"
-                  },
+                  "Headers": {},
                   "Body": "{\n  \u0022hostOrDomain\u0022: \u0022www.microsoft.com\u0022,\n  \u0022sourceEnvironment\u0022: \u0022microsoftEdge\u0022,\n  \u0022displayName\u0022: \u0022Microsoft Cookie\u0022,\n  \u0022path\u0022: \u0022/\u0022,\n  \u0022hostOnly\u0022: true,\n  \u0022comment\u0022: \u0022Updating source environment.\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -16875,9 +16869,7 @@
                   "Name": "Create",
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/admin/edge/internetExplorerMode/siteLists/{id}/sites",
-                  "Headers": {
-                    "Content-length": "387"
-                  },
+                  "Headers": {},
                   "Body": "{\n    \u0022@odata.type\u0022: \u0022#microsoft.graph.browserSite\u0022,\n    \u0022webUrl\u0022: \u0022www.microsoft.com\u0022,\n    \u0022targetEnvironment\u0022: \u0022InternetExplorer11\u0022,\n    \u0022comment\u0022: \u0022A site that opens in InternetExplorer11\u0022,\n    \u0022mergeType\u0022: \u0022default\u0022,\n    \u0022compatibilityMode\u0022: \u0022default\u0022,\n    \u0022allowRedirect\u0022: true\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -16899,9 +16891,7 @@
                   "Name": "Update",
                   "Method": "PATCH",
                   "Url": "https://graph.microsoft.com/v1.0/admin/edge/internetExplorerMode/siteLists/{id}/sites/{id}",
-                  "Headers": {
-                    "Content-length": "387"
-                  },
+                  "Headers": {},
                   "Body": "{\n    \u0022webUrl\u0022: \u0022www.microsoft.com\u0022,\n    \u0022targetEnvironment\u0022: \u0022microsoftEdge\u0022,\n    \u0022mergeType\u0022: \u0022default\u0022,\n    \u0022compatibilityMode\u0022: \u0022default\u0022,\n    \u0022allowRedirect\u0022: false,\n    \u0022comment\u0022: \u0022Updating to Edge.\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -16961,9 +16951,7 @@
                   "Name": "Create",
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/admin/edge/internetExplorerMode/siteLists",
-                  "Headers": {
-                    "Content-length": "283"
-                  },
+                  "Headers": {},
                   "Body": "{\n    \u0022displayName\u0022: \u0022Production Site List A\u0022,\n    \u0022description\u0022: \u0022Production site list for team A\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -16985,9 +16973,7 @@
                   "Name": "Update",
                   "Method": "PATCH",
                   "Url": "https://graph.microsoft.com/v1.0/admin/edge/internetExplorerMode/siteLists/{id}",
-                  "Headers": {
-                    "Content-length": "283"
-                  },
+                  "Headers": {},
                   "Body": "{\n    \u0022displayName\u0022: \u0022Production Site List A\u0022,\n    \u0022description\u0022: \u0022Production site list for team A\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -17134,9 +17120,7 @@
                       "Name": "Reprovision the cloudPC for the administrator",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/cloudPCs/{id}/reprovision",
-                      "Headers": {
-                        "Content-length": "61"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022userAccountType\u0022: \u0022administrator\u0022,\n  \u0022osVersion\u0022: \u0022windows10\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -17172,9 +17156,7 @@
                   "Name": "Restore",
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/cloudPCs/{id}/restore",
-                  "Headers": {
-                    "Content-length": "37"
-                  },
+                  "Headers": {},
                   "Body": "{\n    \u0022cloudPcSnapshotId\u0022: \u0022A00009UV000_93aff428-61f2-467f-a879-1102af6fd4a8\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
@@ -19019,9 +19001,7 @@
                       "Name": "Create androidLobApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1229"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.androidLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  },\n  \u0022versionName\u0022: \u0022Version Name value\u0022,\n  \u0022versionCode\u0022: \u0022Version Code value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19043,9 +19023,7 @@
                       "Name": "Update androidLobApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1229"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.androidLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  },\n  \u0022versionName\u0022: \u0022Version Name value\u0022,\n  \u0022versionCode\u0022: \u0022Version Code value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19086,9 +19064,7 @@
                       "Name": "Create androidStoreApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1092"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.androidStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19110,9 +19086,7 @@
                       "Name": "Update androidStoreApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1092"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.androidStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19153,9 +19127,7 @@
                       "Name": "Create deviceInstallState",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/deviceStates",
-                      "Headers": {
-                        "Content-length": "374"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.deviceInstallState\u0022,\n  \u0022deviceName\u0022: \u0022Device Name value\u0022,\n  \u0022deviceId\u0022: \u0022Device Id value\u0022,\n  \u0022lastSyncDateTime\u0022: \u00222017-01-01T00:02:49.3205976-08:00\u0022,\n  \u0022installState\u0022: \u0022installed\u0022,\n  \u0022errorCode\u0022: \u0022Error Code value\u0022,\n  \u0022osVersion\u0022: \u0022Os Version value\u0022,\n  \u0022osDescription\u0022: \u0022Os Description value\u0022,\n  \u0022userName\u0022: \u0022User Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19177,9 +19149,7 @@
                       "Name": "Update deviceInstallState",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/deviceStates/{id}",
-                      "Headers": {
-                        "Content-length": "374"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.deviceInstallState\u0022,\n  \u0022deviceName\u0022: \u0022Device Name value\u0022,\n  \u0022deviceId\u0022: \u0022Device Id value\u0022,\n  \u0022lastSyncDateTime\u0022: \u00222017-01-01T00:02:49.3205976-08:00\u0022,\n  \u0022installState\u0022: \u0022installed\u0022,\n  \u0022errorCode\u0022: \u0022Error Code value\u0022,\n  \u0022osVersion\u0022: \u0022Os Version value\u0022,\n  \u0022osDescription\u0022: \u0022Os Description value\u0022,\n  \u0022userName\u0022: \u0022User Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19209,9 +19179,7 @@
                       "Name": "Update eBookInstallSummary",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/installSummary",
-                      "Headers": {
-                        "Content-length": "236"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.eBookInstallSummary\u0022,\n  \u0022installedDeviceCount\u0022: 4,\n  \u0022failedDeviceCount\u0022: 1,\n  \u0022notInstalledDeviceCount\u0022: 7,\n  \u0022installedUserCount\u0022: 2,\n  \u0022failedUserCount\u0022: 15,\n  \u0022notInstalledUserCount\u0022: 5\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19252,9 +19220,7 @@
                       "Name": "Create enterpriseCodeSigningCertificate",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/enterpriseCodeSigningCertificates",
-                      "Headers": {
-                        "Content-length": "390"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.enterpriseCodeSigningCertificate\u0022,\n  \u0022content\u0022: \u0022Y29udGVudA==\u0022,\n  \u0022status\u0022: \u0022provisioned\u0022,\n  \u0022subjectName\u0022: \u0022Subject Name value\u0022,\n  \u0022subject\u0022: \u0022Subject value\u0022,\n  \u0022issuerName\u0022: \u0022Issuer Name value\u0022,\n  \u0022issuer\u0022: \u0022Issuer value\u0022,\n  \u0022expirationDateTime\u0022: \u00222016-12-31T23:57:57.2481234-08:00\u0022,\n  \u0022uploadDateTime\u0022: \u00222016-12-31T23:58:46.5747426-08:00\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19276,9 +19242,7 @@
                       "Name": "Update enterpriseCodeSigningCertificate",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/enterpriseCodeSigningCertificates/{id}",
-                      "Headers": {
-                        "Content-length": "390"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.enterpriseCodeSigningCertificate\u0022,\n  \u0022content\u0022: \u0022Y29udGVudA==\u0022,\n  \u0022status\u0022: \u0022provisioned\u0022,\n  \u0022subjectName\u0022: \u0022Subject Name value\u0022,\n  \u0022subject\u0022: \u0022Subject value\u0022,\n  \u0022issuerName\u0022: \u0022Issuer Name value\u0022,\n  \u0022issuer\u0022: \u0022Issuer value\u0022,\n  \u0022expirationDateTime\u0022: \u00222016-12-31T23:57:57.2481234-08:00\u0022,\n  \u0022uploadDateTime\u0022: \u00222016-12-31T23:58:46.5747426-08:00\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19319,9 +19283,7 @@
                       "Name": "Create iosiPadOSWebClip",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "655"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosiPadOSWebClip\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appUrl\u0022: \u0022https://example.com/appUrl/\u0022,\n  \u0022useManagedBrowser\u0022: true\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19343,9 +19305,7 @@
                       "Name": "Update iosiPadOSWebClip",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "655"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosiPadOSWebClip\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appUrl\u0022: \u0022https://example.com/appUrl/\u0022,\n  \u0022useManagedBrowser\u0022: true\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19386,9 +19346,7 @@
                       "Name": "Create iosLobApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1269"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosMinimumOperatingSystem\u0022,\n    \u0022v8_0\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true,\n    \u0022v14_0\u0022: true,\n    \u0022v15_0\u0022: true\n  },\n  \u0022expirationDateTime\u0022: \u00222016-12-31T23:57:57.2481234-08:00\u0022,\n  \u0022versionNumber\u0022: \u0022Version Number value\u0022,\n  \u0022buildNumber\u0022: \u0022Build Number value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19410,9 +19368,7 @@
                       "Name": "Update iosLobApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1269"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosMinimumOperatingSystem\u0022,\n    \u0022v8_0\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true,\n    \u0022v14_0\u0022: true,\n    \u0022v15_0\u0022: true\n  },\n  \u0022expirationDateTime\u0022: \u00222016-12-31T23:57:57.2481234-08:00\u0022,\n  \u0022versionNumber\u0022: \u0022Version Number value\u0022,\n  \u0022buildNumber\u0022: \u0022Build Number value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19453,9 +19409,7 @@
                       "Name": "Create iosLobAppProvisioningConfigurationAssignment",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/iosLobAppProvisioningConfigurations/{id}/assignments",
-                      "Headers": {
-                        "Content-length": "351"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosLobAppProvisioningConfigurationAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.deviceAndAppManagementAssignmentTarget\u0022,\n    \u0022deviceAndAppManagementAssignmentFilterId\u0022: \u0022Device And App Management Assignment Filter Id value\u0022,\n    \u0022deviceAndAppManagementAssignmentFilterType\u0022: \u0022include\u0022\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19477,9 +19431,7 @@
                       "Name": "Update iosLobAppProvisioningConfigurationAssignment",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/iosLobAppProvisioningConfigurations/{id}/assignments/{id}",
-                      "Headers": {
-                        "Content-length": "351"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosLobAppProvisioningConfigurationAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.deviceAndAppManagementAssignmentTarget\u0022,\n    \u0022deviceAndAppManagementAssignmentFilterId\u0022: \u0022Device And App Management Assignment Filter Id value\u0022,\n    \u0022deviceAndAppManagementAssignmentFilterType\u0022: \u0022include\u0022\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19520,9 +19472,7 @@
                       "Name": "Create iosMobileAppConfiguration",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations",
-                      "Headers": {
-                        "Content-length": "534"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosMobileAppConfiguration\u0022,\n  \u0022targetedMobileApps\u0022: [\n    \u0022Targeted Mobile Apps value\u0022\n  ],\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022version\u0022: 7,\n  \u0022encodedSettingXml\u0022: \u0022ZW5jb2RlZFNldHRpbmdYbWw=\u0022,\n  \u0022settings\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022microsoft.graph.appConfigurationSettingItem\u0022,\n      \u0022appConfigKey\u0022: \u0022App Config Key value\u0022,\n      \u0022appConfigKeyType\u0022: \u0022integerType\u0022,\n      \u0022appConfigKeyValue\u0022: \u0022App Config Key Value value\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19544,9 +19494,7 @@
                       "Name": "Update iosMobileAppConfiguration",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}",
-                      "Headers": {
-                        "Content-length": "534"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosMobileAppConfiguration\u0022,\n  \u0022targetedMobileApps\u0022: [\n    \u0022Targeted Mobile Apps value\u0022\n  ],\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022version\u0022: 7,\n  \u0022encodedSettingXml\u0022: \u0022ZW5jb2RlZFNldHRpbmdYbWw=\u0022,\n  \u0022settings\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022microsoft.graph.appConfigurationSettingItem\u0022,\n      \u0022appConfigKey\u0022: \u0022App Config Key value\u0022,\n      \u0022appConfigKeyType\u0022: \u0022integerType\u0022,\n      \u0022appConfigKeyValue\u0022: \u0022App Config Key Value value\u0022\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19587,9 +19535,7 @@
                       "Name": "Create iosStoreApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1066"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosMinimumOperatingSystem\u0022,\n    \u0022v8_0\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true,\n    \u0022v14_0\u0022: true,\n    \u0022v15_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19611,9 +19557,7 @@
                       "Name": "Update iosStoreApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1066"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosMinimumOperatingSystem\u0022,\n    \u0022v8_0\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true,\n    \u0022v14_0\u0022: true,\n    \u0022v15_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19654,9 +19598,7 @@
                       "Name": "Create iosVppApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1280"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022usedLicenseCount\u0022: 0,\n  \u0022totalLicenseCount\u0022: 1,\n  \u0022releaseDateTime\u0022: \u00222017-01-01T00:01:34.7470482-08:00\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022licensingType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.vppLicensingType\u0022,\n    \u0022supportsUserLicensing\u0022: true,\n    \u0022supportsDeviceLicensing\u0022: true\n  },\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022vppTokenOrganizationName\u0022: \u0022Vpp Token Organization Name value\u0022,\n  \u0022vppTokenAccountType\u0022: \u0022education\u0022,\n  \u0022vppTokenAppleId\u0022: \u0022Vpp Token Apple Id value\u0022,\n  \u0022vppTokenDisplayName\u0022: \u0022Vpp Token Display Name value\u0022,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19678,9 +19620,7 @@
                       "Name": "Update iosVppApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1280"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022usedLicenseCount\u0022: 0,\n  \u0022totalLicenseCount\u0022: 1,\n  \u0022releaseDateTime\u0022: \u00222017-01-01T00:01:34.7470482-08:00\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022licensingType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.vppLicensingType\u0022,\n    \u0022supportsUserLicensing\u0022: true,\n    \u0022supportsDeviceLicensing\u0022: true\n  },\n  \u0022applicableDeviceType\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.iosDeviceType\u0022,\n    \u0022iPad\u0022: true,\n    \u0022iPhoneAndIPod\u0022: true\n  },\n  \u0022vppTokenOrganizationName\u0022: \u0022Vpp Token Organization Name value\u0022,\n  \u0022vppTokenAccountType\u0022: \u0022education\u0022,\n  \u0022vppTokenAppleId\u0022: \u0022Vpp Token Apple Id value\u0022,\n  \u0022vppTokenDisplayName\u0022: \u0022Vpp Token Display Name value\u0022,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19721,9 +19661,7 @@
                       "Name": "Create iosVppEBook",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks",
-                      "Headers": {
-                        "Content-length": "792"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppEBook\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022publishedDateTime\u0022: \u00222016-12-31T23:58:16.1180489-08:00\u0022,\n  \u0022largeCover\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022vppTokenId\u0022: \u00229148ac60-ac60-9148-60ac-489160ac4891\u0022,\n  \u0022appleId\u0022: \u0022Apple Id value\u0022,\n  \u0022vppOrganizationName\u0022: \u0022Vpp Organization Name value\u0022,\n  \u0022genres\u0022: [\n    \u0022Genres value\u0022\n  ],\n  \u0022language\u0022: \u0022Language value\u0022,\n  \u0022seller\u0022: \u0022Seller value\u0022,\n  \u0022totalLicenseCount\u0022: 1,\n  \u0022usedLicenseCount\u0022: 0\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19745,9 +19683,7 @@
                       "Name": "Update iosVppEBook",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}",
-                      "Headers": {
-                        "Content-length": "792"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppEBook\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022publishedDateTime\u0022: \u00222016-12-31T23:58:16.1180489-08:00\u0022,\n  \u0022largeCover\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022vppTokenId\u0022: \u00229148ac60-ac60-9148-60ac-489160ac4891\u0022,\n  \u0022appleId\u0022: \u0022Apple Id value\u0022,\n  \u0022vppOrganizationName\u0022: \u0022Vpp Organization Name value\u0022,\n  \u0022genres\u0022: [\n    \u0022Genres value\u0022\n  ],\n  \u0022language\u0022: \u0022Language value\u0022,\n  \u0022seller\u0022: \u0022Seller value\u0022,\n  \u0022totalLicenseCount\u0022: 1,\n  \u0022usedLicenseCount\u0022: 0\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19788,9 +19724,7 @@
                       "Name": "Create iosVppEBookAssignment",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/assignments",
-                      "Headers": {
-                        "Content-length": "193"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppEBookAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.deviceAndAppManagementAssignmentTarget\u0022\n  },\n  \u0022installIntent\u0022: \u0022required\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19812,9 +19746,7 @@
                       "Name": "Update iosVppEBookAssignment",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/assignments/{id}",
-                      "Headers": {
-                        "Content-length": "193"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.iosVppEBookAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.deviceAndAppManagementAssignmentTarget\u0022\n  },\n  \u0022installIntent\u0022: \u0022required\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19855,9 +19787,7 @@
                       "Name": "Create macOSLobApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1523"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.macOSMinimumOperatingSystem\u0022,\n    \u0022v10_7\u0022: true,\n    \u0022v10_8\u0022: true,\n    \u0022v10_9\u0022: true,\n    \u0022v10_10\u0022: true,\n    \u0022v10_11\u0022: true,\n    \u0022v10_12\u0022: true,\n    \u0022v10_13\u0022: true,\n    \u0022v10_14\u0022: true,\n    \u0022v10_15\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true\n  },\n  \u0022buildNumber\u0022: \u0022Build Number value\u0022,\n  \u0022versionNumber\u0022: \u0022Version Number value\u0022,\n  \u0022childApps\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022microsoft.graph.macOSLobChildApp\u0022,\n      \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n      \u0022buildNumber\u0022: \u0022Build Number value\u0022,\n      \u0022versionNumber\u0022: \u0022Version Number value\u0022\n    }\n  ],\n  \u0022md5HashChunkSize\u0022: 0,\n  \u0022md5Hash\u0022: [\n    \u0022Md5Hash value\u0022\n  ],\n  \u0022ignoreVersionDetection\u0022: true,\n  \u0022installAsManaged\u0022: true\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19879,9 +19809,7 @@
                       "Name": "Update macOSLobApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1523"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.macOSMinimumOperatingSystem\u0022,\n    \u0022v10_7\u0022: true,\n    \u0022v10_8\u0022: true,\n    \u0022v10_9\u0022: true,\n    \u0022v10_10\u0022: true,\n    \u0022v10_11\u0022: true,\n    \u0022v10_12\u0022: true,\n    \u0022v10_13\u0022: true,\n    \u0022v10_14\u0022: true,\n    \u0022v10_15\u0022: true,\n    \u0022v11_0\u0022: true,\n    \u0022v12_0\u0022: true,\n    \u0022v13_0\u0022: true\n  },\n  \u0022buildNumber\u0022: \u0022Build Number value\u0022,\n  \u0022versionNumber\u0022: \u0022Version Number value\u0022,\n  \u0022childApps\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022microsoft.graph.macOSLobChildApp\u0022,\n      \u0022bundleId\u0022: \u0022Bundle Id value\u0022,\n      \u0022buildNumber\u0022: \u0022Build Number value\u0022,\n      \u0022versionNumber\u0022: \u0022Version Number value\u0022\n    }\n  ],\n  \u0022md5HashChunkSize\u0022: 0,\n  \u0022md5Hash\u0022: [\n    \u0022Md5Hash value\u0022\n  ],\n  \u0022ignoreVersionDetection\u0022: true,\n  \u0022installAsManaged\u0022: true\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19922,9 +19850,7 @@
                       "Name": "Create macOSMicrosoftDefenderApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "590"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSMicrosoftDefenderApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19946,9 +19872,7 @@
                       "Name": "Update macOSMicrosoftDefenderApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "590"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSMicrosoftDefenderApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -19989,9 +19913,7 @@
                       "Name": "Create macOSMicrosoftEdgeApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "608"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSMicrosoftEdgeApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022channel\u0022: \u0022beta\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20013,9 +19935,7 @@
                       "Name": "Update macOSMicrosoftEdgeApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "608"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSMicrosoftEdgeApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022channel\u0022: \u0022beta\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20056,9 +19976,7 @@
                       "Name": "Create macOSOfficeSuiteApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "584"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSOfficeSuiteApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20080,9 +19998,7 @@
                       "Name": "Update macOSOfficeSuiteApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "584"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.macOSOfficeSuiteApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20123,9 +20039,7 @@
                       "Name": "Create managedAndroidLobApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1307"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedAndroidLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appAvailability\u0022: \u0022lineOfBusiness\u0022,\n  \u0022version\u0022: \u0022Version value\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  },\n  \u0022versionName\u0022: \u0022Version Name value\u0022,\n  \u0022versionCode\u0022: \u0022Version Code value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20147,9 +20061,7 @@
                       "Name": "Update managedAndroidLobApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1307"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedAndroidLobApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appAvailability\u0022: \u0022lineOfBusiness\u0022,\n  \u0022version\u0022: \u0022Version value\u0022,\n  \u0022committedContentVersion\u0022: \u0022Committed Content Version value\u0022,\n  \u0022fileName\u0022: \u0022File Name value\u0022,\n  \u0022size\u0022: 4,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  },\n  \u0022versionName\u0022: \u0022Version Name value\u0022,\n  \u0022versionCode\u0022: \u0022Version Code value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20190,9 +20102,7 @@
                       "Name": "Create managedAndroidStoreApp",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps",
-                      "Headers": {
-                        "Content-length": "1170"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedAndroidStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appAvailability\u0022: \u0022lineOfBusiness\u0022,\n  \u0022version\u0022: \u0022Version value\u0022,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20214,9 +20124,7 @@
                       "Name": "Update managedAndroidStoreApp",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}",
-                      "Headers": {
-                        "Content-length": "1170"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedAndroidStoreApp\u0022,\n  \u0022displayName\u0022: \u0022Display Name value\u0022,\n  \u0022description\u0022: \u0022Description value\u0022,\n  \u0022publisher\u0022: \u0022Publisher value\u0022,\n  \u0022largeIcon\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.mimeContent\u0022,\n    \u0022type\u0022: \u0022Type value\u0022,\n    \u0022value\u0022: \u0022dmFsdWU=\u0022\n  },\n  \u0022isFeatured\u0022: true,\n  \u0022privacyInformationUrl\u0022: \u0022https://example.com/privacyInformationUrl/\u0022,\n  \u0022informationUrl\u0022: \u0022https://example.com/informationUrl/\u0022,\n  \u0022owner\u0022: \u0022Owner value\u0022,\n  \u0022developer\u0022: \u0022Developer value\u0022,\n  \u0022notes\u0022: \u0022Notes value\u0022,\n  \u0022publishingState\u0022: \u0022processing\u0022,\n  \u0022appAvailability\u0022: \u0022lineOfBusiness\u0022,\n  \u0022version\u0022: \u0022Version value\u0022,\n  \u0022packageId\u0022: \u0022Package Id value\u0022,\n  \u0022appStoreUrl\u0022: \u0022https://example.com/appStoreUrl/\u0022,\n  \u0022minimumSupportedOperatingSystem\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.androidMinimumOperatingSystem\u0022,\n    \u0022v4_0\u0022: true,\n    \u0022v4_0_3\u0022: true,\n    \u0022v4_1\u0022: true,\n    \u0022v4_2\u0022: true,\n    \u0022v4_3\u0022: true,\n    \u0022v4_4\u0022: true,\n    \u0022v5_0\u0022: true,\n    \u0022v5_1\u0022: true,\n    \u0022v6_0\u0022: true,\n    \u0022v7_0\u0022: true,\n    \u0022v7_1\u0022: true,\n    \u0022v8_0\u0022: true,\n    \u0022v8_1\u0022: true,\n    \u0022v9_0\u0022: true,\n    \u0022v10_0\u0022: true,\n    \u0022v11_0\u0022: true\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20328,9 +20236,7 @@
                       "Name": "Create managedDeviceMobileAppConfigurationAssignment",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/assignments",
-                      "Headers": {
-                        "Content-length": "179"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20352,9 +20258,7 @@
                       "Name": "Update managedDeviceMobileAppConfigurationAssignment",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/assignments/{id}",
-                      "Headers": {
-                        "Content-length": "179"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n  }\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20395,9 +20299,7 @@
                       "Name": "Create managedDeviceMobileAppConfigurationDeviceStatus",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/deviceStatuses",
-                      "Headers": {
-                        "Content-length": "445"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationDeviceStatus\u0022,\n  \u0022deviceDisplayName\u0022: \u0022Device Display Name value\u0022,\n  \u0022userName\u0022: \u0022User Name value\u0022,\n  \u0022deviceModel\u0022: \u0022Device Model value\u0022,\n  \u0022complianceGracePeriodExpirationDateTime\u0022: \u00222016-12-31T23:56:44.951111-08:00\u0022,\n  \u0022status\u0022: \u0022notApplicable\u0022,\n  \u0022lastReportedDateTime\u0022: \u00222017-01-01T00:00:17.7769392-08:00\u0022,\n  \u0022userPrincipalName\u0022: \u0022User Principal Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20419,9 +20321,7 @@
                       "Name": "Update managedDeviceMobileAppConfigurationDeviceStatus",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/deviceStatuses/{id}",
-                      "Headers": {
-                        "Content-length": "445"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationDeviceStatus\u0022,\n  \u0022deviceDisplayName\u0022: \u0022Device Display Name value\u0022,\n  \u0022userName\u0022: \u0022User Name value\u0022,\n  \u0022deviceModel\u0022: \u0022Device Model value\u0022,\n  \u0022complianceGracePeriodExpirationDateTime\u0022: \u00222016-12-31T23:56:44.951111-08:00\u0022,\n  \u0022status\u0022: \u0022notApplicable\u0022,\n  \u0022lastReportedDateTime\u0022: \u00222017-01-01T00:00:17.7769392-08:00\u0022,\n  \u0022userPrincipalName\u0022: \u0022User Principal Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20492,9 +20392,7 @@
                       "Name": "Create managedDeviceMobileAppConfigurationUserStatus",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/userStatuses",
-                      "Headers": {
-                        "Content-length": "306"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationUserStatus\u0022,\n  \u0022userDisplayName\u0022: \u0022User Display Name value\u0022,\n  \u0022devicesCount\u0022: 12,\n  \u0022status\u0022: \u0022notApplicable\u0022,\n  \u0022lastReportedDateTime\u0022: \u00222017-01-01T00:00:17.7769392-08:00\u0022,\n  \u0022userPrincipalName\u0022: \u0022User Principal Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20516,9 +20414,7 @@
                       "Name": "Update managedDeviceMobileAppConfigurationUserStatus",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/userStatuses/{id}",
-                      "Headers": {
-                        "Content-length": "306"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationUserStatus\u0022,\n  \u0022userDisplayName\u0022: \u0022User Display Name value\u0022,\n  \u0022devicesCount\u0022: 12,\n  \u0022status\u0022: \u0022notApplicable\u0022,\n  \u0022lastReportedDateTime\u0022: \u00222017-01-01T00:00:17.7769392-08:00\u0022,\n  \u0022userPrincipalName\u0022: \u0022User Principal Name value\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20548,9 +20444,7 @@
                       "Name": "Update managedDeviceMobileAppConfigurationUserSummary",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileAppConfigurations/{id}/userStatusSummary",
-                      "Headers": {
-                        "Content-length": "297"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedDeviceMobileAppConfigurationUserSummary\u0022,\n  \u0022pendingCount\u0022: 12,\n  \u0022notApplicableCount\u0022: 2,\n  \u0022successCount\u0022: 12,\n  \u0022errorCount\u0022: 10,\n  \u0022failedCount\u0022: 11,\n  \u0022lastUpdateDateTime\u0022: \u00222016-12-31T23:58:21.6459442-08:00\u0022,\n  \u0022configurationVersion\u0022: 4\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20632,9 +20526,7 @@
                       "Name": "Create managedEBookAssignment",
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/assignments",
-                      "Headers": {
-                        "Content-length": "188"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedEBookAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n  },\n  \u0022installIntent\u0022: \u0022required\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
@@ -20656,9 +20548,7 @@
                       "Name": "Update managedEBookAssignment",
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/managedEBooks/{id}/assignments/{id}",
-                      "Headers": {
-                        "Content-length": "188"
-                      },
+                      "Headers": {},
                       "Body": "{\n  \u0022@odata.type\u0022: \u0022#microsoft.graph.managedEBookAssignment\u0022,\n  \u0022target\u0022: {\n    \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n  },\n  \u0022installIntent\u0022: \u0022required\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
