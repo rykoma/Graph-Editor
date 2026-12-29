@@ -20919,7 +20919,7 @@
                       "Method": "POST",
                       "Url": "https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{id}/assign",
                       "Headers": {},
-                      "Body": "Content-type: application/json\nContent-length: 449\n\n{\n  \u0022mobileAppAssignments\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.mobileAppAssignment\u0022,\n      \u0022id\u0022: \u0022591620b7-20b7-5916-b720-1659b7201659\u0022,\n      \u0022intent\u0022: \u0022required\u0022,\n      \u0022target\u0022: {\n        \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n      },\n      \u0022settings\u0022: {\n        \u0022@odata.type\u0022: \u0022microsoft.graph.windowsUniversalAppXAppAssignmentSettings\u0022,\n        \u0022useDeviceContext\u0022: true\n      }\n    }\n  ]\n}",
+                      "Body": "{\n  \u0022mobileAppAssignments\u0022: [\n    {\n      \u0022@odata.type\u0022: \u0022#microsoft.graph.mobileAppAssignment\u0022,\n      \u0022id\u0022: \u0022591620b7-20b7-5916-b720-1659b7201659\u0022,\n      \u0022intent\u0022: \u0022required\u0022,\n      \u0022target\u0022: {\n        \u0022@odata.type\u0022: \u0022microsoft.graph.allLicensedUsersAssignmentTarget\u0022\n      },\n      \u0022settings\u0022: {\n        \u0022@odata.type\u0022: \u0022microsoft.graph.windowsUniversalAppXAppAssignmentSettings\u0022,\n        \u0022useDeviceContext\u0022: true\n      }\n    }\n  ]\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     }
