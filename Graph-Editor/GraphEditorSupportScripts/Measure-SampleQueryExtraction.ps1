@@ -15,17 +15,14 @@ $yammerDateExamples = @{
     'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' = @{
         Example = 'Get Yammer groups activity detail by date'
         Prefix = 'reports/getYammerGroupsActivityDetail('
-        ExistingName = 'getYammerGroupsActivityDetail by date'
     }
     'api-reference/v1.0/api/reportroot-getyammerdeviceusageuserdetail.md' = @{
         Example = 'Get Yammer device usage details by user for a specific date'
         Prefix = 'reports/getYammerDeviceUsageUserDetail('
-        ExistingName = 'getYammerDeviceUsageUserDetail by date'
     }
     'api-reference/v1.0/api/reportroot-getyammeractivityuserdetail.md' = @{
         Example = 'Get Yammer activity user detail by date'
         Prefix = 'reports/getYammerActivityUserDetail('
-        ExistingName = ''
     }
 }
 
@@ -467,11 +464,8 @@ function Invoke-Measurement {
         foreach ($example in $parsed.Examples) {
             $isYammerDate = $page.Source -cin $yammerDateExamples.Keys -and
                 $example.Name -ceq $yammerDateExamples[$page.Source].Example
-            $matchingName = if ($isYammerDate -and $yammerDateExamples[$page.Source].ExistingName) {
-                $yammerDateExamples[$page.Source].ExistingName
-            } else { $example.Name }
             $candidates = @(if ($node.Type -eq 1 -and $parsed.Examples.Count -eq 1) { $node }
-                else { $node.Children | Where-Object { $_.Type -eq 1 -and $_.Name -ceq $matchingName } })
+                else { $node.Children | Where-Object { $_.Type -eq 1 -and $_.Name -ceq $example.Name } })
             $result = [ordered]@{ Path = $page.Path; Source = $page.Source; Example = $example.Name; Status = '' }
             if ($example.Blocks.Count -ne 1) { $result.Status = 'request_block_count_' + $example.Blocks.Count }
             elseif ($candidates.Count -ne 1) {

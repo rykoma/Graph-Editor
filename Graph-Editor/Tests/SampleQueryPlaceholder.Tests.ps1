@@ -218,7 +218,7 @@ Describe 'Sample query placeholder resolution' {
             @{ Id='4487aeee-e8b5-5782-b926-e9128eb6b75a'; Url='me/calendar/calendarView?startDateTime=2024-03-10T00:00:00-08:00&endDateTime=2024-03-16T00:00:00-07:00' },
             @{ Id='7ddb3407-490b-55e3-b1d7-86e386e213b3'; Url='me/calendarView?startDateTime=2024-03-10T00:00:00-08:00&endDateTime=2024-03-11T00:00:00-07:00' },
             @{ Id='227dbc77-ffa6-5fa4-9837-faacb9ba29dd'; Url="me/settings/workHoursAndLocations/occurrencesView(startDateTime='2024-03-10T08:00:00Z',endDateTime='2024-03-11T06:59:59Z')" },
-            @{ Id='14920107-c2b7-5f94-877e-dfbfaa6eb475'; Url="reports/getYammerGroupsActivityDetail(date='2024-03-02')" },
+            @{ Id='f5234e3c-5b35-5183-a313-a70e6d99faed'; Url='reports/getYammerGroupsActivityDetail(date=2024-03-02)' },
             @{ Id='86f62085-1aa6-5d0f-a82c-b10ea61a52cc'; Url='auditLogs/signIns?$filter=createdDateTime ge 2024-02-23T00:00:00Z and createdDateTime le 2024-03-07T23:59:59Z' },
             @{ Id='556b04fd-cda5-5229-a4e4-6bcf2783d8c4'; Url='education/reports/speakerAssignmentSubmissions?$filter=submissionDateTime gt 2024-03-07T00:00:00Z and submissionDateTime lt 2024-03-08T00:00:00Z' },
             @{ Id='b1074c7e-7998-5bf9-950a-d603f023e254'; Url='education/reports/reflectCheckInResponses?$filter=submitDateTime gt 2024-03-07T00:00:00Z and submitDateTime lt 2024-03-08T00:00:00Z' },

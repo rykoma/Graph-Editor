@@ -214,7 +214,7 @@ Describe 'Confirmed viewing and history examples' {
         @{ Source='calendar-list-calendarview'; Example='Example'; Id='4487aeee-e8b5-5782-b926-e9128eb6b75a'; Url='me/calendar/calendarView?startDateTime=2017-01-01T19:00:00-08:00&endDateTime=2017-01-07T19:00:00-08:00' },
         @{ Source='user-list-calendarview'; Example='Example'; Id='7ddb3407-490b-55e3-b1d7-86e386e213b3'; Url='me/calendarView?startDateTime=2020-01-01T19:00:00-08:00&endDateTime=2020-01-02T19:00:00-08:00' },
         @{ Source='workhoursandlocationssetting-occurrencesview'; Example='Example'; Id='227dbc77-ffa6-5fa4-9837-faacb9ba29dd'; Url="me/settings/workHoursAndLocations/occurrencesView(startDateTime='2025-12-01T00:00:00Z',endDateTime='2025-12-01T23:59:59Z')" },
-        @{ Source='reportroot-getyammergroupsactivitydetail'; Example='getYammerGroupsActivityDetail by date'; Id='14920107-c2b7-5f94-877e-dfbfaa6eb475'; Url="reports/getYammerGroupsActivityDetail(date='2018-03-05')" },
+        @{ Source='reportroot-getyammergroupsactivitydetail'; Example='Get Yammer groups activity detail by date'; Id='f5234e3c-5b35-5183-a313-a70e6d99faed'; Url='reports/getYammerGroupsActivityDetail(date=2018-03-05)' },
         @{ Source='signin-list'; Example='List all sign-ins during a specific time period'; Id='86f62085-1aa6-5d0f-a82c-b10ea61a52cc'; Url='auditLogs/signIns?$filter=createdDateTime ge 2024-07-01T00:00:00Z and createdDateTime le 2024-07-14T23:59:59Z' },
         @{ Source='reportsroot-list-speakerassignmentsubmissions'; Example='Get a list of the speaker assignment submissions for a specific date using $filter'; Id='556b04fd-cda5-5229-a4e4-6bcf2783d8c4'; Url='education/reports/speakerAssignmentSubmissions?$filter=submissionDateTime gt 2025-05-28T00:00:00Z and submissionDateTime lt 2025-05-29T00:00:00Z' },
         @{ Source='reportsroot-list-reflectcheckinresponses'; Example='Get a list of the Reflect check-in responses for a specific date using $filter'; Id='b1074c7e-7998-5bf9-950a-d603f023e254'; Url='education/reports/reflectCheckInResponses?$filter=submitDateTime gt 2025-06-11T00:00:00.000Z and submitDateTime lt 2025-06-12T00:00:00Z' },
@@ -232,9 +232,7 @@ Describe 'Confirmed viewing and history examples' {
             $request = ConvertFrom-HttpExample @("GET $url") $source $case.Example
             $node = @($nodes | Where-Object { $_.Id -eq $case.Id })
             $node.Count | Should Be 1
-            $expectedUrl = if ($case.Id -eq '14920107-c2b7-5f94-877e-dfbfaa6eb475') {
-                $node[0].Url.Replace("'`${Date7DayAgo}'", '${Date7DayAgo}')
-            } else { $node[0].Url }
+            $expectedUrl = $node[0].Url
             $request.Url | Should Be $expectedUrl
             $request.Body | Should Be $node[0].Body
             ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
@@ -1114,8 +1112,8 @@ items:
     }
 }
 
-Describe 'End-to-end comparison' {
-    It 'includes current Yammer date candidates even when the built-in example is missing' {
+Describe 'Yammer end-to-end comparison' {
+    It 'matches current Yammer date examples and includes candidates when they are missing' {
         Mock Get-TocPages {
             @(
                 [pscustomobject]@{ Path = @('v1.0', 'Reports', 'Microsoft 365 usage reports', 'Report root', 'Viva Engage groups activity', 'Get group detail'); Source = 'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' },
@@ -1145,18 +1143,46 @@ GET https://graph.microsoft.com/v1.0/$($case.Prefix)date=2018-03-05)
         $reportPath = Join-Path $TestDrive 'yammer-comparison.json'
         Invoke-Measurement -ReportPath $reportPath -MaxPages 3 -Seed 1 -Revision ('a' * 40) | Out-Null
         $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        $expectedIds = @{
+            'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' = 'f5234e3c-5b35-5183-a313-a70e6d99faed'
+            'api-reference/v1.0/api/reportroot-getyammerdeviceusageuserdetail.md' = 'b4a6a779-2cc5-5f11-a930-5d68411f99a6'
+            'api-reference/v1.0/api/reportroot-getyammeractivityuserdetail.md' = 'ec8e2be1-7b74-5804-9b96-1cbe4a36a9f6'
+        }
         foreach ($source in $yammerDateExamples.Keys) {
             $case = $yammerDateExamples[$source]
             $result = @($report.Results | Where-Object { $_.Source -ceq $source -and $_.Example -ceq $case.Example })
             $result.Count | Should Be 1
-            $expectedStatus = if ($case.ExistingName) { 'different' } else { 'matching_query_count_0' }
-            $result[0].Status | Should Be $expectedStatus
+            $result[0].Status | Should Be 'match'
+            $result[0].QueryId | Should Be $expectedIds[$source]
+            $result[0].Candidate.Url | Should Be ('https://graph.microsoft.com/v1.0/' + $case.Prefix + 'date=${Date7DayAgo})')
+            $result[0].Candidate.Warnings.Count | Should Be 0
+            @($report.Results | Where-Object { $_.Status -eq 'existing_query_unmatched' -and $_.QueryId -eq $expectedIds[$source] }).Count | Should Be 0
+        }
+
+        $index = Get-QueryIndex (Get-Content $builtIn -Raw | ConvertFrom-Json)
+        foreach ($nodes in $index.Values) {
+            foreach ($node in $nodes) {
+                if ($node.Children) {
+                    $node.Children = @($node.Children | Where-Object { $_.Id -notin $expectedIds.Values })
+                }
+            }
+        }
+        Mock Get-QueryIndex { return $index }
+        Invoke-Measurement -ReportPath $reportPath -MaxPages 3 -Seed 1 -Revision ('a' * 40) | Out-Null
+        $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+        foreach ($source in $yammerDateExamples.Keys) {
+            $case = $yammerDateExamples[$source]
+            $result = @($report.Results | Where-Object { $_.Source -ceq $source -and $_.Example -ceq $case.Example })
+            $result.Count | Should Be 1
+            $result[0].Status | Should Be 'matching_query_count_0'
             $result[0].Candidate.Url | Should Be ('https://graph.microsoft.com/v1.0/' + $case.Prefix + 'date=${Date7DayAgo})')
             $result[0].Candidate.Warnings.Count | Should Be 0
         }
         (Get-FileHash $builtIn).Hash | Should Be $before
     }
+}
 
+Describe 'End-to-end comparison' {
     It 'reports matching and unmatched examples without modifying the built-in data' {
         Mock Get-TocPages {
             return [pscustomobject]@{
