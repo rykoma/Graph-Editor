@@ -7169,7 +7169,7 @@
                           "Type": 1,
                           "Name": "Delete",
                           "Method": "DELETE",
-                          "Url": "https://graph.microsoft.com/v1.0/servicePrincipals/{id}/remoteDesktopSecurityConfiguration",
+                          "Url": "https://graph.microsoft.com/v1.0/servicePrincipals/{id}/remoteDesktopSecurityConfiguration/$ref",
                           "Headers": {},
                           "Body": "",
                           "Children": [],
