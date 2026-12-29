@@ -59214,7 +59214,7 @@
                   "Method": "POST",
                   "Url": "https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{id}/custodians",
                   "Headers": {},
-                  "Body": "{\n    \u0022email\u0022:\u0022${SampleInternalUser1Address}\u0022,\n}",
+                  "Body": "{\n    \u0022email\u0022:\u0022${SampleInternalUser1Address}\u0022\n}",
                   "Children": [],
                   "IsBuiltIn": true
                 },
@@ -64386,7 +64386,7 @@
                       "Method": "PATCH",
                       "Url": "https://graph.microsoft.com/v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/canvasLayout/horizontalSections/{id}",
                       "Headers": {},
-                      "Body": "{\n  \u0022emphasis\u0022: \u0022strong\u0022,\n  \u0022layout\u0022: \u0022twoColumns\u0022,\n}",
+                      "Body": "{\n  \u0022emphasis\u0022: \u0022strong\u0022,\n  \u0022layout\u0022: \u0022twoColumns\u0022\n}",
                       "Children": [],
                       "IsBuiltIn": true
                     },
