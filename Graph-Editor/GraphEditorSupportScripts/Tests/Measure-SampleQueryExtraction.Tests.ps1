@@ -358,6 +358,54 @@ Describe 'Group calendar view date range' {
     }
 }
 
+Describe 'Lifecycle subject processing summary date range' {
+    $source = 'api-reference/v1.0/api/identitygovernance-subjectprocessingresult-summary.md'
+    $url = 'https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows/14879e66-9ea9-48d0-804d-8fea672d0341/runs/40efc576-8100-46eb-92c1-73eb43bb09a4/subjectProcessingResults/summary(startDateTime=2026-05-06T00:00:00Z,endDateTime=2026-05-13T00:00:00Z)'
+    $expected = 'https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows/{id}/runs/{id}/subjectProcessingResults/summary(startDateTime=${DateTime8DayAgo0Utc},endDateTime=${DateTime1DayAgo0Utc})'
+
+    It 'matches the existing sample query through both normalization paths' {
+        $root = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+        $nodes = @((Get-QueryIndex $root).Values | ForEach-Object { $_ } | ForEach-Object { $_ })
+        $node = @($nodes | Where-Object { $_.Id -eq '6ccf995b-50ef-50c8-9ea0-19dbcbffacb6' })
+        $node.Count | Should Be 1
+        $node[0].Url | Should Be $expected
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $expected
+        $request = ConvertFrom-HttpExample @("GET $url") $source 'Example'
+        $request.Url | Should Be $expected
+        $request.Body | Should Be $node[0].Body
+        ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+        ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $false
+    }
+
+    It 'leaves changed requests unchanged and warns' {
+        foreach ($lines in @(
+            ,@("GET $($url.Replace('2026-05-06', '2026-05-07'))"),
+            ,@("GET $($url.Replace('2026-05-13', '2026-05-14'))"),
+            ,@("GET $($url.Replace('14879e66-9ea9-48d0-804d-8fea672d0341', '14879e66-9ea9-48d0-804d-8fea672d0342'))"),
+            ,@("GET $($url.Replace('subjectProcessingResults/summary', 'taskProcessingResults/summary'))"),
+            ,@("GET $url`?changed=true"),
+            ,@("POST $url"),
+            ,@("GET $url", 'If-None-Match: example'),
+            ,@("GET $url", '', '{"changed":true}')
+        )) {
+            $request = ConvertFrom-HttpExample $lines $source 'Example'
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($request.OriginalUrl))
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'does not apply the extraction rule to another source or example' {
+        foreach ($case in @(
+            @{ Source='api-reference/v1.0/api/other.md'; Example='Example' },
+            @{ Source=$source; Example='Another example' }
+        )) {
+            $request = ConvertFrom-HttpExample @("GET $url") $case.Source $case.Example
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+            ($request.Warnings -contains 'literal_date_needs_review') | Should Be $true
+        }
+    }
+}
+
 Describe 'Yammer report date examples' {
     $base = 'https://graph.microsoft.com/v1.0/reports/'
     $endpoints = @('getYammerGroupsActivityDetail', 'getYammerDeviceUsageUserDetail', 'getYammerActivityUserDetail')

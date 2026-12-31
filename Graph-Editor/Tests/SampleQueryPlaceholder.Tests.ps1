@@ -171,6 +171,8 @@ Describe 'Sample query placeholder resolution' {
         $resolver = [SampleQueryPlaceholderTestAdapter]::new()
         $resolver.Resolve('${DateTime1DayLater0Utc}|${DateTime1DayLater235959Utc}|${DateTime2DayAgo0Utc}', [datetime]'2026-01-01T00:30:00') |
             Should Be '2026-01-02T00:00:00Z|2026-01-02T23:59:59|2025-12-30T00:00:00Z'
+        $resolver.Resolve('${DateTime8DayAgo0Utc}|${DateTime1DayAgo0Utc}', [datetime]'2026-01-01T00:30:00') |
+            Should Be '2025-12-24T00:00:00Z|2025-12-31T00:00:00Z'
     }
 
     It 'resolves expiry and inclusive print history from the same UTC instant' {

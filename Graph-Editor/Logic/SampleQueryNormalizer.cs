@@ -70,6 +70,8 @@ namespace Graph_Editor.Logic
                     ("2025-05-28T00:00:00Z", "2025-05-29T00:00:00Z", "${DateTimeUtc2DaysAgoStart}", "${DateTimeUtc1DayAgoStart}"),
                 root + "education/reports/reflectCheckInResponses?$filter=submitDateTime gt 2025-06-11T00:00:00.000Z and submitDateTime lt 2025-06-12T00:00:00Z" =>
                     ("2025-06-11T00:00:00.000Z", "2025-06-12T00:00:00Z", "${DateTimeUtc2DaysAgoStart}", "${DateTimeUtc1DayAgoStart}"),
+                root + "identityGovernance/lifecycleWorkflows/workflows/14879e66-9ea9-48d0-804d-8fea672d0341/runs/40efc576-8100-46eb-92c1-73eb43bb09a4/subjectProcessingResults/summary(startDateTime=2026-05-06T00:00:00Z,endDateTime=2026-05-13T00:00:00Z)" =>
+                    ("2026-05-06T00:00:00Z", "2026-05-13T00:00:00Z", "${DateTime8DayAgo0Utc}", "${DateTime1DayAgo0Utc}"),
                 root + "drives/{drive-id}/items/{item-id}/getActivitiesByInterval(startDateTime='2017-01-01',endDateTime='2017-01-3',interval='day')" =>
                     ("2017-01-01", "2017-01-3", "${LocalDate4DaysAgo}", "${LocalDate1DayAgo}"),
                 _ => default

@@ -245,6 +245,7 @@ function ConvertFrom-HttpExample {
         'api-reference/v1.0/api/signin-list.md' = @('List all sign-ins during a specific time period', 'auditLogs/signIns?')
         'api-reference/v1.0/api/reportsroot-list-speakerassignmentsubmissions.md' = @('Get a list of the speaker assignment submissions for a specific date using $filter', 'education/reports/speakerAssignmentSubmissions?')
         'api-reference/v1.0/api/reportsroot-list-reflectcheckinresponses.md' = @('Get a list of the Reflect check-in responses for a specific date using $filter', 'education/reports/reflectCheckInResponses?')
+        'api-reference/v1.0/api/identitygovernance-subjectprocessingresult-summary.md' = @('Example', 'identityGovernance/lifecycleWorkflows/workflows/')
         'api-reference/v1.0/api/itemactivitystat-getactivitybyinterval.md' = @('Example', 'drives/{drive-id}/items/{item-id}/getActivitiesByInterval(')
         'api-reference/v1.0/api/reports-getuserarchivedprintjobs.md' = @('Example', 'reports/getUserArchivedPrintJobs(')
         'api-reference/v1.0/api/reports-getgrouparchivedprintjobs.md' = @('Example', 'reports/getGroupArchivedPrintJobs(')
