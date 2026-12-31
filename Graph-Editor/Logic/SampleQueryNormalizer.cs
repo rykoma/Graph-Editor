@@ -54,6 +54,8 @@ namespace Graph_Editor.Logic
                     ("2017-01-01T19:00:00-08:00", "2017-01-07T19:00:00-08:00", "${DateTimeTomorrowStartWithLocalOffset}", "${DateTime7DaysLaterStartWithLocalOffset}"),
                 root + "me/calendarView?startDateTime=2020-01-01T19:00:00-08:00&endDateTime=2020-01-02T19:00:00-08:00" =>
                     ("2020-01-01T19:00:00-08:00", "2020-01-02T19:00:00-08:00", "${DateTimeTomorrowStartWithLocalOffset}", "${DateTime2DaysLaterStartWithLocalOffset}"),
+                root + "groups/02bd9fd6-8f93-4758-87c3-1fb73740a315/calendarView?startDateTime=2017-01-01T19:00:00-08:00&endDateTime=2017-10-01T19:00:00.00-08:00" =>
+                    ("2017-01-01T19:00:00-08:00", "2017-10-01T19:00:00.00-08:00", "${DateTime1DayLater0}${LocalTimeZoneOffset}", "${DateTime2DayLater0}${LocalTimeZoneOffset}"),
                 root + "me/settings/workHoursAndLocations/occurrencesView(startDateTime='2025-12-01T00:00:00Z',endDateTime='2025-12-01T23:59:59Z')" =>
                     ("2025-12-01T00:00:00Z", "2025-12-01T23:59:59Z", "${DateTimeTomorrowLocalDayStartUtc}", "${DateTimeTomorrowLocalDayEndUtc}"),
                 root + "reports/getYammerGroupsActivityDetail(date='2018-03-05')" =>

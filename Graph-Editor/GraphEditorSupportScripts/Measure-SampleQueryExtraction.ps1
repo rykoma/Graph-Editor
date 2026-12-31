@@ -239,6 +239,7 @@ function ConvertFrom-HttpExample {
         'api-reference/v1.0/api/event-list-instances.md' = @('Example', 'me/events/')
         'api-reference/v1.0/api/calendar-list-calendarview.md' = @('Example', 'me/calendar/calendarView?')
         'api-reference/v1.0/api/user-list-calendarview.md' = @('Example', 'me/calendarView?')
+        'api-reference/v1.0/api/group-list-calendarview.md' = @('Example', 'groups/02bd9fd6-8f93-4758-87c3-1fb73740a315/calendarView?')
         'api-reference/v1.0/api/workhoursandlocationssetting-occurrencesview.md' = @('Example', 'me/settings/workHoursAndLocations/occurrencesView(')
         'api-reference/v1.0/api/reportroot-getyammergroupsactivitydetail.md' = @('getYammerGroupsActivityDetail by date', 'reports/getYammerGroupsActivityDetail(')
         'api-reference/v1.0/api/signin-list.md' = @('List all sign-ins during a specific time period', 'auditLogs/signIns?')
@@ -256,9 +257,12 @@ function ConvertFrom-HttpExample {
     } else { '' }
     if ($dateRangePrefix) {
         $candidateUrl = ''
+        $headersMatch = if ($Source -ceq 'api-reference/v1.0/api/group-list-calendarview.md') {
+            $headers.Count -eq 1 -and $headers.ContainsKey('Prefer') -and $headers['Prefer'] -ceq 'outlook.body-content-type="text"'
+        } else { $headers.Count -eq 0 }
         if ([Graph_Editor.Logic.SampleQueryNormalizer]::TryReplaceDateRange($method, $url, [ref]$candidateUrl) -and
             $url.StartsWith('https://graph.microsoft.com/v1.0/' + $dateRangePrefix, [StringComparison]::Ordinal) -and
-            [string]::IsNullOrWhiteSpace($requestBody) -and $headers.Count -eq 0) {
+            [string]::IsNullOrWhiteSpace($requestBody) -and $headersMatch) {
             $normalizedUrl = [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($candidateUrl)
         }
         else {

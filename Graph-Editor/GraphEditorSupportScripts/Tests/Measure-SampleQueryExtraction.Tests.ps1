@@ -311,6 +311,53 @@ Describe 'Confirmed viewing and history examples' {
     }
 }
 
+Describe 'Group calendar view date range' {
+    $base = 'https://graph.microsoft.com/v1.0/'
+    $url = $base + 'groups/02bd9fd6-8f93-4758-87c3-1fb73740a315/calendarView?startDateTime=2017-01-01T19:00:00-08:00&endDateTime=2017-10-01T19:00:00.00-08:00'
+    $source = 'api-reference/v1.0/api/group-list-calendarview.md'
+    $header = 'Prefer: outlook.body-content-type="text"'
+    $root = Get-Content (Join-Path $PSScriptRoot '..\..\Data\SampleQuery\BuiltInSampleQuery.json') -Raw | ConvertFrom-Json
+    $nodes = @((Get-QueryIndex $root).Values | ForEach-Object { $_ } | ForEach-Object { $_ })
+    $node = @($nodes | Where-Object { $_.Id -eq '714d10d5-fa8a-599c-9d5a-1fb9adf9ab98' })[0]
+
+    It 'matches the existing sample through both normalization paths' {
+        $request = ConvertFrom-HttpExample @("GET $url", $header) $source 'Example'
+        $request.Url | Should Be $node.Url
+        $request.Headers.Prefer | Should Be $node.Headers.Prefer
+        $request.Body | Should Be $node.Body
+        ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $false
+        ($request.Warnings -contains 'literal_date_needs_review') | Should Be $false
+        [Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl('GET', $url) | Should Be $node.Url
+    }
+
+    It 'does not replace changed requests and warns in the extraction path' {
+        foreach ($lines in @(
+            @("GET $($url.Replace('2017-10-01', '2017-10-02'))", $header),
+            @("GET $($url.Replace('02bd9fd6-8f93-4758-87c3-1fb73740a315', '12345678-1234-1234-1234-123456789abc'))", $header),
+            @("GET $url&changed=true", $header),
+            @("POST $url", $header),
+            @("GET $url"),
+            @("GET $url", 'Prefer: outlook.body-content-type="html"'),
+            @("GET $url", $header, 'X-Extra: value'),
+            @("GET $url", $header, '', '{"changed":true}')
+        )) {
+            $request = ConvertFrom-HttpExample $lines $source 'Example'
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($request.OriginalUrl))
+            ($request.Warnings -contains 'date_range_example_changed_needs_review') | Should Be $true
+        }
+    }
+
+    It 'does not apply the extraction rule to another source or example' {
+        foreach ($case in @(
+            @{ Source='api-reference/v1.0/api/other.md'; Example='Example' },
+            @{ Source=$source; Example='Another example' }
+        )) {
+            $request = ConvertFrom-HttpExample @("GET $url", $header) $case.Source $case.Example
+            $request.Url | Should Be ([Graph_Editor.Logic.SampleQueryNormalizer]::NormalizeUrl($url))
+        }
+    }
+}
+
 Describe 'Yammer report date examples' {
     $base = 'https://graph.microsoft.com/v1.0/reports/'
     $endpoints = @('getYammerGroupsActivityDetail', 'getYammerDeviceUsageUserDetail', 'getYammerActivityUserDetail')
