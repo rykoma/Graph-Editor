@@ -629,7 +629,8 @@ namespace Graph_Editor.Logic
                 "recoveryJobs", "recoveryPreviewJobs", "externalOriginResourceConnectors", "subjectProcessingResults",
                 "userConfigurations", "teamsApps", "enabledApps", "detectionRules", "crossTenantMigrationJobs", "governanceInvitations",
                 "governanceRelationships", "governanceRequests", "governancePolicyTemplates", "calls", "shares", "pullPrintPrinters",
-                "lifecyclePolicies", "presences", "participants"
+                "lifecyclePolicies", "presences", "participants", "contentSharingSessions", "sessions", "attendanceReports",
+                "recordings", "adhocCalls", "presenters", "registrations", "questions"
             };
 
             foreach (var endpoint in endpoints)
@@ -676,7 +677,8 @@ namespace Graph_Editor.Logic
                 "buckets",
                 "snapshots", "notes", "tasks",
                 "numberAssignments", "appDefinitions", "channels", "resourceAccountKeyAuthenticationMethods", "customExtensions", "installedApps",
-                "distributionLists", "chats", "callRecords"
+                "distributionLists", "chats", "callRecords", "onlineMeetings", "webinars", "townhalls",
+                "attendanceReports", "onlineMeetingConversations", "recordings", "transcripts"
             };
 
             foreach (var endpoint in endpoints)
@@ -684,7 +686,7 @@ namespace Graph_Editor.Logic
                 // Pattern matches: /endpoint/[anything until next / or ? or end of string]
                 // [^/\?$]+ means one or more characters that are not /, ?, or $
                 // (?!createUploadSession|delete|\$ref) ensures the captured part is not "createUploadSession", "delete", or "$ref"
-                string excludedSegments = "createUploadSession|delete|\\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add|remove|archive|unfavorite|markUnread|permanentDelete|applyHold|assignNumber|unassignNumber|microsoft\\.graph\\.user|removeHold|markRead|unarchive";
+                string excludedSegments = "createUploadSession|delete|\\$ref|filterByCurrentUser|delta|getOrder|setOrder|getRecentNotebooks|GetNotebookFromWebUrl|detectionRules|getPstnCalls|telephoneNumberManagement|updateNumber|getAllRetainedMessages|getAllMessages|add|remove|archive|unfavorite|markUnread|permanentDelete|applyHold|assignNumber|unassignNumber|microsoft\\.graph\\.user|removeHold|markRead|unarchive|getAllRecordings|getAllTranscripts|getByUserRole|getByUserIdAndRole";
                 if (endpoint == "mailFolders")
                 {
                     excludedSegments += "|inbox(?=/messageRules(?:/|[?]|$))";
